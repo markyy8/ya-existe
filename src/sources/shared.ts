@@ -30,3 +30,10 @@ export const rec = (v: unknown): Record<string, any> => (v && typeof v === 'obje
 export const list = (v: unknown): any[] => (Array.isArray(v) ? v : []);
 export const str = (v: unknown): string | undefined => (typeof v === 'string' && v ? v : undefined);
 export const num = (v: unknown): number | undefined => (typeof v === 'number' ? v : undefined);
+
+const INSTALLERS = [
+  'npx', 'npm', 'pnpm', 'bunx', 'deno', 'uvx', 'uv', 'pip', 'pipx', 'cargo', 'go', 'gem', 'brew', 'scoop', 'winget',
+  'composer', 'dotnet', 'docker', 'git clone', 'claude', 'codex', '/plugin',
+];
+/** One command of a known installer. People paste it in a terminal, so nothing that could chain a second one. */
+export const COMMAND = new RegExp(`^(${INSTALLERS.join('|')}) [\\w@./:=+ -]+$`);

@@ -9,7 +9,7 @@ const STOP = new Set(
 
 /** Words that say what shape a thing has, not what it is about. They count, but much less. */
 const GENERIC = new Set(
-  `mcp server cli tool app api agent ai skill library package search build create make install find index
+  `mcp server cli tool app application api agent ai skill library package search build create make install find index
   code project github python typescript javascript node npm web online assistant query read data
   buscar crear aplicacion herramienta pagina sitio ia proyecto`.split(/\s+/),
 );

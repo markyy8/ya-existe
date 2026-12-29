@@ -24,6 +24,7 @@
   },
   "files": [
     "dist",
+    "community",
     "skill"
   ],
   "engines": {
@@ -36,7 +37,8 @@
     "lint": "oxlint src test scripts web",
     "test": "vitest run",
     "web": "node web/server.ts",
-    "record": "node scripts/record.ts"
+    "record": "node scripts/record.ts",
+    "measure": "node scripts/measure.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",

@@ -59,9 +59,7 @@ export class Library {
   private async vectors(texts: string[]): Promise<{ vecs?: Float32Array[]; warning?: string }> {
     try {
       const embed = await this.embedder();
-      const vecs: Float32Array[] = [];
-      for (let i = 0; i < texts.length; i += 32) vecs.push(...(await embed(texts.slice(i, i + 32))));
-      return { vecs };
+      return { vecs: await embed(texts) };
     } catch {
       return { warning: 'Local embedding model unavailable: your own blocks were matched by keyword only.' };
     }

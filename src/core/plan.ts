@@ -60,5 +60,7 @@ export function planQueries(brief: string, phrasings: string[] = [], kinds: Kind
     skills: uniq([...short, compact(brief), subject]).slice(0, 4),
     'mcp-registry': words.slice(0, 5),
     pypi: guesses,
+    // One short file, read whole and scored like the rest.
+    community: ['*'],
   };
 }

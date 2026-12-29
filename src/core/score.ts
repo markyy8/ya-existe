@@ -1,5 +1,5 @@
 import { type Term, terms, tokens } from './text.ts';
-import type { Candidate, Evidence, RawCandidate } from './types.ts';
+import type { Candidate, Evidence, RawCandidate, Way } from './types.ts';
 
 export const WEIGHTS = { relevance: 0.6, quality: 0.25, freshness: 0.15 };
 const GENERIC_WEIGHT = 0.3;
@@ -59,7 +59,7 @@ export function dedupe(raw: RawCandidate[]): (RawCandidate & { alsoAt: string[] 
     const repo = c.repoUrl && slug(c.repoUrl);
     const name = slug(c.name);
     const same = c.source !== 'skills' && repo && name.length > 2 && (repo.includes(name) || name.includes(repo));
-    const key = same ? c.repoUrl! : c.url;
+    const key = same ? c.repoUrl! : c.url.toLowerCase();
     const old = byKey.get(key);
     if (!old) {
       byKey.set(key, { ...c, evidence: { ...c.evidence }, alsoAt: [] });
@@ -79,12 +79,30 @@ export function dedupe(raw: RawCandidate[]): (RawCandidate & { alsoAt: string[] 
 
 const stripUndefined = (e: Evidence) => Object.fromEntries(Object.entries(e).filter(([, v]) => v !== undefined));
 
-const ORDER = ['mcp', 'skill', 'cli', 'app', 'library', 'repo'];
+const OPEN = /^(MIT|ISC|0?BSD|Apache|A?GPL|LGPL|MPL|EUPL|Unlicense|CC0|Zlib|BSL-1\.0|GNU|Mozilla|The Unlicense)/i;
+
+type Facts = Pick<RawCandidate, 'evidence' | 'install' | 'homepage' | 'kinds' | 'repoUrl'>;
+
+/** Copying or adapting code needs a licence that allows it. Without one, all rights are reserved. */
+export function waysFor(c: Facts): Way[] {
+  const open = OPEN.test(c.evidence.license ?? '');
+  const ways: Way[] = [];
+  const ready = c.install || c.homepage || c.kinds.includes('app') || c.kinds.includes('api');
+  if (ready && !c.evidence.archived) ways.push('use');
+  if (open) ways.push('part');
+  if (open && c.repoUrl) ways.push('fork');
+  return ways;
+}
+
+const ORDER = ['mcp', 'skill', 'cli', 'app', 'api', 'library', 'repo'];
 const round = (n: number) => Math.round(n * 100) / 100;
+
+/** An empty repo that hardly anyone starred gives a reader nothing to judge or learn from. */
+const saysSomething = (c: RawCandidate) => c.description !== '' || c.source !== 'github' || (c.evidence.stars ?? 0) > 1;
 
 export function rank(raw: RawCandidate[], brief: string, phrasings: string[] = [], minRelevance = 0.3): Candidate[] {
   const phrases = [brief, ...phrasings].map(terms).filter((p) => p.length);
-  return dedupe(raw)
+  return dedupe(raw.filter(saysSomething))
     .map((c) => {
       const r = relevance(c, phrases);
       const q = quality(c.evidence);
@@ -94,6 +112,7 @@ export function rank(raw: RawCandidate[], brief: string, phrasings: string[] = [
         ...c,
         kinds,
         kind: kinds[0]!,
+        ways: waysFor(c),
         relevance: round(r),
         quality: round(q),
         freshness: round(f),

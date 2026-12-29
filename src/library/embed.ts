@@ -1,9 +1,13 @@
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { homeDir } from '../core/home.ts';
 
 export type Embed = (texts: string[]) => Promise<Float32Array[]>;
 
 export const MODEL = 'Xenova/paraphrase-multilingual-MiniLM-L12-v2';
+
+/** Whether using the model needs no download. */
+export const hasLocalModel = () => existsSync(join(homeDir(), 'models', MODEL));
 
 let loading: Promise<Embed> | undefined;
 
@@ -14,8 +18,12 @@ export function localEmbedder(): Promise<Embed> {
     hf.env.cacheDir = join(homeDir(), 'models');
     const run = await hf.pipeline('feature-extraction', MODEL, { dtype: 'q8' });
     return async (texts: string[]) => {
-      const out = await run(texts, { pooling: 'mean', normalize: true });
-      return (out.tolist() as number[][]).map((v) => Float32Array.from(v));
+      const vectors: Float32Array[] = [];
+      for (let i = 0; i < texts.length; i += 32) {
+        const out = await run(texts.slice(i, i + 32), { pooling: 'mean', normalize: true });
+        vectors.push(...(out.tolist() as number[][]).map((v) => Float32Array.from(v)));
+      }
+      return vectors;
     };
   })();
   loading.catch(() => (loading = undefined));
