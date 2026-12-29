@@ -1,0 +1,25 @@
+name: Una búsqueda que falla
+description: No salió algo que existe, o salieron cosas que no tienen que ver.
+labels: [búsqueda]
+body:
+  - type: input
+    id: idea
+    attributes:
+      label: ¿Qué idea escribiste?
+      placeholder: encontrar pista de pádel
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes:
+      label: ¿Qué debería haber salido?
+      description: Si conoces un proyecto que falta, pon su enlace.
+    validations: { required: true }
+  - type: textarea
+    id: salio
+    attributes:
+      label: ¿Qué salió?
+  - type: dropdown
+    id: donde
+    attributes:
+      label: ¿Dónde buscaste?
+      options: [En la web, Con mi agente, En la terminal]

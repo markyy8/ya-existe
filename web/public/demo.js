@@ -186,3 +186,15 @@ if (!calm) {
   }, { threshold: 0.45 });
   seen.observe(document.querySelector('.stage'));
 }
+
+// Three separate apps come together when the section is reached.
+const apps = document.getElementById('apps');
+if (!calm) {
+  apps.classList.add('apart');
+  const near = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    near.disconnect();
+    setTimeout(() => apps.classList.remove('apart'), 900);
+  }, { threshold: 0.8 });
+  near.observe(apps);
+}

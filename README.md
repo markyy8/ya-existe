@@ -1,14 +1,22 @@
-# ¿Ya existe?
+<div align="center">
 
-**Escribe tu idea y mira qué hay ya hecho, para no empezar de cero.**
+[![¿Ya existe? Escribe tu idea y mira qué hay ya hecho](web/public/og.png)](https://yaexiste.markyy.dev)
 
 ### [Pruébala en yaexiste.markyy.dev](https://yaexiste.markyy.dev)
 
-Mucha gente está creando lo mismo a la vez, cada uno por su lado. Esta herramienta busca en GitHub, npm, PyPI, skills.sh y el registro oficial de MCP, y te enseña qué puedes usar ya, qué puedes ampliar y qué falta por hacer.
+[Úsala con tu agente](#con-tu-agente) · [Cómo funciona](#cómo-funciona) · [Colabora](CONTRIBUTING.md) · [In English](#in-english)
 
-La idea es sencilla: reutilizar piezas, apoyarnos en el código abierto y dedicar el tiempo a lo que de verdad es nuevo.
+</div>
 
-Nació en el [Reto X](https://elretox.com) y es de código abierto. [Ayúdanos a mejorarla](CONTRIBUTING.md).
+Escribes lo que quieres crear y te enseña lo que otros ya han hecho: qué puedes usar, qué te sirve de base y de qué puedes aprender. Es gratis y de código abierto.
+
+![Un agente recibe el encargo de hacer una app para dividir gastos, consulta cinco catálogos, enseña lo que ya existe y propone partir de un proyecto en vez de empezar de cero](docs/img/demo.gif)
+
+## Por qué
+
+Hice una app para estudiar para el [Reto X](https://elretox.com), y en el mismo reto había otras dos. Mucha gente está creando lo mismo a la vez, cada uno por su lado.
+
+La idea es dejar de hacerlo: reutilizar piezas, apoyarnos en el código abierto y dedicar el tiempo a lo que de verdad es nuevo.
 
 ## Úsala en tu ordenador
 
@@ -46,6 +54,22 @@ npx prior-art-check check "app to split expenses with friends"   # antes de crea
 npx prior-art-check find "book a Renfe train"                    # algo que lo haga ya
 ```
 
+## Cómo funciona
+
+```mermaid
+flowchart LR
+  I[Tu idea] --> C{Pregunta a la vez}
+  C --> G[GitHub]
+  C --> N[npm]
+  C --> P[PyPI]
+  C --> S[skills.sh]
+  C --> M[Registro de MCP]
+  G & N & P & S & M --> F[Se queda con lo que se parece]
+  F --> R[Resultados con enlace,<br/>actividad y licencia]
+```
+
+En la web, además, traduce tu idea al inglés y compara el significado, no solo las palabras.
+
 ## Qué debes saber
 
 - Los resultados son una ayuda. Tú decides, y siempre tienes el enlace para comprobarlo.
@@ -55,7 +79,7 @@ npx prior-art-check find "book a Renfe train"                    # algo que lo h
 - En yaexiste.markyy.dev, la traducción y la comparación las hacen modelos de Cloudflare. Si abres la web en tu ordenador, las hacen modelos locales. Con tu agente o en la terminal se busca directamente desde tu ordenador.
 - GitHub limita las búsquedas. Con un `GITHUB_TOKEN` permite más. Solo se envía a GitHub.
 
-## Cómo está hecho
+## Qué hay dentro
 
 | Carpeta | Qué hay |
 | --- | --- |
@@ -67,6 +91,12 @@ npx prior-art-check find "book a Renfe train"                    # algo que lo h
 | `skill` | Instrucciones para el agente |
 
 Más detalle en [docs/arquitectura.md](docs/arquitectura.md).
+
+## Colabora
+
+Lo que más ayuda es [contar una búsqueda que falla](https://github.com/markyy8/ya-existe/issues/new?template=busqueda-que-falla.yml). No hace falta saber programar.
+
+Si programas, aquí tienes [tareas para empezar](https://github.com/markyy8/ya-existe/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) y la [guía para colaborar](CONTRIBUTING.md). Añadir un catálogo es un solo archivo.
 
 ## In English
 

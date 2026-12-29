@@ -1,0 +1,18 @@
+name: Proponer un catálogo
+description: Un sitio donde también deberíamos buscar.
+labels: [catálogo]
+body:
+  - type: input
+    id: enlace
+    attributes:
+      label: Enlace al catálogo
+    validations: { required: true }
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué se encuentra ahí que no esté en los demás?
+    validations: { required: true }
+  - type: input
+    id: api
+    attributes:
+      label: ¿Tiene API pública? Pon el enlace si lo sabes
