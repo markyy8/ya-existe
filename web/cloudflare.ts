@@ -1,9 +1,11 @@
 /** What the site gets from Cloudflare: translation, sentence vectors and a cache shared by all visitors. */
+import bundledRetoX from '../community/retox.json' with { type: 'json' };
 import bundledTools from '../community/tools.json' with { type: 'json' };
 import { createFetcher, type FetchJson } from '../src/core/http.ts';
 import type { VectorStore } from '../src/core/vectors.ts';
 import { TOOLS_FILE } from '../src/sources/community.ts';
 import { ownUrl } from '../src/sources/ownFile.ts';
+import { NOTES_FILE } from '../src/sources/retoX.ts';
 import { GITHUB_SEARCH, searchByGraphQL } from './github-graphql.ts';
 import type { Models } from './idea.ts';
 
@@ -66,12 +68,14 @@ const viaEdge = async (url: string, init?: RequestInit) => {
   return limited && url.startsWith(GITHUB_SEARCH) ? ((await searchByGraphQL(url, init).catch(() => undefined)) ?? res) : res;
 };
 
+/** There is no disk here, so the copies of our own lists travel inside the Worker. */
+const BUNDLED = new Map<string, unknown>([[ownUrl(TOOLS_FILE), bundledTools], [ownUrl(NOTES_FILE), bundledRetoX]]);
+
 /** Asks the catalogues through Cloudflare's cache, so visitors share the answers. */
 export function edgeFetcher(): FetchJson {
   const get = createFetcher(NO_CACHE, viaEdge as typeof fetch, MAX_WAIT);
   return async (url, headers, read) => {
-    if (url !== ownUrl(TOOLS_FILE)) return get(url, headers, read);
-    // There is no disk here, so the copy of the community list travels inside the Worker.
-    return (await get(url, headers, read).catch(() => undefined)) ?? bundledTools;
+    if (!BUNDLED.has(url)) return get(url, headers, read);
+    return (await get(url, headers, read).catch(() => undefined)) ?? BUNDLED.get(url);
   };
 }

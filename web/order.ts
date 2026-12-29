@@ -1,5 +1,5 @@
 /** Decides which results stay and in what order. */
-import { purchaseBonus } from '../src/core/purchase.ts';
+import { purchaseBonus, wantsToPay } from '../src/core/purchase.ts';
 import { isAlternative } from '../src/core/rival.ts';
 import { tokens } from '../src/core/text.ts';
 import type { Candidate } from '../src/core/types.ts';
@@ -25,6 +25,8 @@ export type Wanted = {
 };
 
 const ALTERNATIVE = 0.15;
+/** Somebody opened it and wrote down what it does, so it can be called close with less similarity. */
+const VOUCHED = 0.13;
 
 /**
  * Meaning counts most, but between two that fit, the one people use and somebody maintains goes first.
@@ -43,6 +45,13 @@ function worth(c: Candidate, similarity: number, fit: number, wanted: Wanted): n
 const isAlive = (c: Candidate) =>
   !c.evidence.archived && c.freshness >= 0.5 && (c.quality >= 0.15 || c.evidence.checked !== undefined);
 
+/** "Muy parecido" is a promise. To buy or book, a vouched tool that only looks things up does not keep it. */
+function isClose(c: Candidate, similarity: number, cut: Cutoffs, idea: string): boolean {
+  if (!isAlive(c)) return false;
+  const vouched = c.evidence.checked !== undefined && (!wantsToPay(idea) || purchaseBonus([idea], c) > 0);
+  return similarity >= cut.close - (vouched ? VOUCHED : 0);
+}
+
 export function order(candidates: Candidate[], similarities: number[], cut: Cutoffs, wanted: Wanted): Scored[] {
   const { brand } = wanted;
   const onBrand = (c: Candidate) => {
@@ -60,7 +69,7 @@ export function order(candidates: Candidate[], similarities: number[], cut: Cuto
     .filter(({ candidate, similarity }) => fits(candidate, similarity))
     .map((x) => ({
       ...x,
-      close: x.similarity >= cut.close && isAlive(x.candidate),
+      close: isClose(x.candidate, x.similarity, cut, wanted.idea),
       worth: worth(x.candidate, x.similarity, fit(x.similarity), wanted),
     }))
     // The site shows the close ones first, so they come first here too: one order for everybody.

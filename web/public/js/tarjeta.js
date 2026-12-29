@@ -54,12 +54,14 @@ function waysOf(ways) {
 
 export function card(match) {
   const { name, url, description, install, homepage, archived, openIssues, ways } = match;
+  // A remote MCP server has no command, only an address to paste in the agent.
+  const command = install?.replace(/^remote MCP: /, '');
   return el('li', {},
     el('div', { className: 'name' }, el('h3', {}, linkOrText(url, name)), ...tagsOf(match)),
     description && el('p', { textContent: description }),
     el('p', { className: 'facts' }, ...factsOf(match).map((fact) => el('span', { textContent: fact }))),
     waysOf(ways),
-    install && el('div', { className: 'install' }, el('code', { textContent: install }), copyButton(install, 'Copiar')),
+    command && el('div', { className: 'install' }, el('code', { textContent: command }), copyButton(command, 'Copiar')),
     projectLinks({ name, homepage, repo: githubRepo(url), canJoin: !archived, openIssues }),
   );
 }

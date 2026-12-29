@@ -17,9 +17,9 @@ function entry({ name, url, license, archived }, i) {
 export function agentText(idea, matches, page) {
   const best = matches.filter((m) => https(m.url)).slice(0, MOST);
   const lines = [
-    `Quiero crear esto: ${idea.replace(/\s+/g, ' ').trim()}`,
+    `Necesito esto: ${idea.replace(/\s+/g, ' ').trim()}`,
     '',
-    'Antes de programar, mira lo que ya existe. Esto es lo más parecido que ha encontrado ¿Ya existe?:',
+    'Antes de hacerlo desde cero, mira lo que ya existe. Esto es lo más parecido que ha encontrado ¿Ya existe?:',
     '',
     ...best.map(entry),
     '',
@@ -30,7 +30,7 @@ export function agentText(idea, matches, page) {
     '- Copiarlo y adaptarlo.',
     '- Crear solo lo que falta.',
     '',
-    'No instales nada ni empieces a programar hasta que yo elija.',
+    'No instales ni ejecutes nada, ni empieces a programar, hasta que yo elija.',
   ];
   if (https(page)) lines.push('', `Todos los resultados: ${https(page)}`);
   return lines.join('\n');

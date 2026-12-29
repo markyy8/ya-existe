@@ -15,7 +15,7 @@ const SOURCES = {
   'reto-x': 'el Reto X',
 };
 /** Results in sight before asking for more, so that people from Reto X are not buried. */
-const IN_SIGHT = 5;
+const IN_SIGHT = 4;
 
 /** In the order the API gives: it knows more about each project than the page does. */
 function list(matches) {

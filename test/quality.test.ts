@@ -80,3 +80,15 @@ test('the translation keeps names that the model drops', async () => {
   const english = await translateIdea('leer facturas Facturae', async () => 'I want an app to read invoices.');
   expect(english).toBe('read invoices facturae');
 });
+
+test('a tool the community vouches for is close with less similarity, unless it does not book what was asked', () => {
+  const checked = { checked: '2026-12-29' };
+  const books = candidate('a/books', checked, { description: 'Reserva y paga billetes de Renfe' });
+  const looks = candidate('a/looks', checked, { description: 'Horarios de Renfe. No compra billetes' });
+  const stranger = candidate('a/stranger', {}, { description: 'Reserva billetes de Renfe' });
+  const near = LOCAL.close - 0.1;
+  const close = (idea: string) =>
+    order([books, looks, stranger], [near, near, near], LOCAL, { ...wanted, idea }).filter((x) => x.close).map((x) => x.candidate.name);
+  expect(close('reservar un billete de Renfe')).toEqual(['a/books']);
+  expect(close('horarios de Renfe').sort()).toEqual(['a/books', 'a/looks']);
+});
