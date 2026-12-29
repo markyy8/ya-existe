@@ -21,6 +21,15 @@ flowchart LR
   T -->|agent writes report| R[docs/prior-art.md in the new project]
 ```
 
+## A search, step by step
+
+1. `web/idea.ts`, `mcp/server.ts` or `cli/index.ts` reads the idea and checks its length.
+2. If it is in Spanish, it is translated (`web/translate.ts`). `?en=` skips this step.
+3. `core/plan.ts` turns it into a few queries per source. `core/text.ts` tells names from ordinary words, `ecosystem.ts` leaves out catalogues that cannot have it and `rival.ts` spots "a clone of X".
+4. `core/check.ts` asks every adapter in `sources/` at once, and Reto X apart.
+5. `core/score.ts` merges duplicates, scores them and says what can be done with each.
+6. On the site, `web/order.ts` sorts them again by meaning. The terminal and the MCP keep the order of step 5.
+
 ## Stack
 
 | Part | Choice | Why |
@@ -38,6 +47,10 @@ flowchart LR
 src/
   core/
     plan.ts       brief → queries per source (keywords, phrasings, kinds)
+    text.ts  fold.ts  places.ts  words of an idea: which are names, which are filler
+    ecosystem.ts  the programming language asked for
+    rival.ts      "a clone of X", "like X"
+    purchase.ts   who buys or books, and not only looks up
     score.ts      relevance × quality × freshness → score
     types.ts      Candidate, Evidence, Block, CheckResult
     lang.ts       is this text Spanish or English?
@@ -72,7 +85,7 @@ type Candidate = {
   relevance: number; quality: number; score: number;
 };
 type Block = { id: string; path: string; name: string; summary: string; modules: { name: string; path: string; summary: string }[]; tags: string[]; updatedAt: string };
-type RetoXProject = { name: string; user: string; url: string; summary: string; post: string };
+type RetoXProject = { name: string; user: string; url: string; summary: string; post: string; repo?: string; license?: string; install?: string; agent?: boolean; status?: string; ways?: Way[] };
 type CheckResult = { brief: string; queries: Record<string, string[]>; candidates: Candidate[]; retoX?: RetoXProject[]; ownBlocks: Block[]; incomplete: string[]; warnings: string[] };
 ```
 
@@ -81,7 +94,9 @@ type CheckResult = { brief: string; queries: Record<string, string[]>; candidate
 - **Relevance** (0–1): keyword overlap between brief terms and name/description/topics, boosted for exact capability words (e.g. "mercadona", "mcp").
 - **Quality** (0–1): log-scaled stars or weekly downloads, licence present, official/verified namespace.
 - **Freshness** (0–1): 1.0 if active in the last 90 days, decaying to 0.2 at 2 years.
-- **Score** = 0.6 × relevance + 0.25 × quality + 0.15 × freshness.
+- **Score** = 0.6 × relevance + 0.25 × quality + 0.15 × freshness, plus 0.15 if the idea is to buy or book and the tool says it does. "No compra billetes" does not count.
+
+The site can compare meanings, so `web/order.ts` has its own formula. Popularity counts there only as far as the result fits. `close` also needs a project that is alive.
 
 ## Ways forward
 
@@ -99,13 +114,17 @@ Most catalogues are in English, so the site and the remote MCP translate first. 
 
 ## Reto X
 
-`retoX.ts` reads the JSON inside elretox.com/participantes once a day and keeps name, user, summary and links. Those are people to talk to, so they travel in their own `retoX` field and never among the candidates. If the page fails or changes, the field is missing, `incomplete` says `reto-x` and nothing else is affected.
+`retoX.ts` reads the JSON inside elretox.com/participantes once a day and keeps name, user, summary and links. Those are people to talk to, so they travel in their own `retoX` field and never among the candidates. `community/retox.json` adds what we found out about each one: code, licence, install command and `status`. Its entries win, and the page adds newer projects. Only what is `disponible` can be offered for use. If both fail, the field is missing, `incomplete` says `reto-x` and nothing else is affected.
 
 A project's score is the similarity of meaning plus 0.4 × the share of the idea's words it contains. Rare words count more, and actions count half. Meaning alone is not enough: right answers score as low as unrelated ones. Cutoffs differ by model, and without a model only words count. The CLI uses the local model only if it is already downloaded.
 
 ## Community list
 
 `community/tools.json` holds tools that searches miss. `readTools` checks each entry and `npm test` fails if one is wrong; see [community/README.md](../community/README.md). Installed copies read it from GitHub with the 24 h cache, and fall back to the copy in the package.
+
+## GitHub limits
+
+Without a token GitHub allows 10 searches a minute, so each check makes 3; with `GITHUB_TOKEN`, 5. The second one is short and asks for `stars:>10`, because GitHub's own order buries projects in use.
 
 ## When a source fails
 

@@ -50,7 +50,7 @@ Cada llamada a una herramienta cuenta como una búsqueda. Los mensajes pueden oc
 GET https://yaexiste.markyy.dev/api/idea?q=dividir%20gastos%20entre%20amigos
 ```
 
-`q` es la idea, de 3 a 200 caracteres. La puedes llamar desde cualquier web, porque acepta CORS.
+`q` es la idea, de 3 a 200 caracteres. `en`, opcional y con el mismo límite, es la idea en inglés: úsalo para corregir la traducción que devuelve `english`. La puedes llamar desde cualquier web, porque acepta CORS.
 
 ```json
 {
@@ -95,9 +95,13 @@ Respuesta real del 29-12-2026, con un solo elemento por lista.
 | `matches` | Hasta 15 resultados, los mejores primero. `kind` es `mcp`, `cli`, `skill`, `library`, `api`, `app` o `repo` |
 | `use` | Para agrupar: `run` (se usa ya), `build` (para construir con ello) o `learn` (para mirar cómo lo hicieron) |
 | `ways` | Lo que puedes hacer con él, [explicado arriba](#qué-hacer-con-la-respuesta) |
-| `similarity`, `close` | Parecido de 0 a 1, y si es muy alto |
-| `install`, `stars`, `weeklyDownloads`, `lastActivity`, `license`, `checked` | Solo salen si se conocen. `checked` es el día en que alguien de la comunidad lo probó |
-| `retoX` | Hasta 5 proyectos parecidos de [El Reto X](https://elretox.com/participantes). Son personas con las que hablar, no cosas que instalar. Si falta, la página no se pudo leer |
+| `source`, `community` | De qué catálogo sale, y si está en la [lista de la comunidad](../community/README.md) |
+| `similarity`, `close` | Parecido de 0 a 1, y si es muy alto y el proyecto sigue vivo |
+| `install`, `homepage`, `stars`, `weeklyDownloads`, `installs`, `lastActivity`, `license`, `language`, `openIssues`, `archived`, `checked` | Solo salen si se conocen. `checked` es el día en que alguien de la comunidad lo probó |
+| `licenseIdentified` | Sale como `false` si hay licencia pero el catálogo no sabe cuál. Léela antes de copiar nada |
+| `retoX` | Hasta 5 proyectos parecidos de [El Reto X](https://elretox.com/participantes). Son personas con las que hablar, no cosas que instalar. Si falta, no se pudieron leer |
+| `retoX[].status` | `disponible`, `en desarrollo`, `lista de espera` o `no responde`. Solo los disponibles traen `use` en `ways`. Si falta, no lo sabemos |
+| `retoX[].repo`, `install`, `license`, `agent`, `ways` | Solo en los proyectos que hemos mirado. `agent` dice si un agente puede usarlo |
 | `incomplete` | Catálogos que no respondieron. El resto de la respuesta vale |
 
 Pueden aparecer campos nuevos. Los que hay no cambian de nombre ni de significado.
