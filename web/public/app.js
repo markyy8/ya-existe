@@ -80,6 +80,7 @@ function show({ idea, matches, incomplete }) {
     ...[['Lo más parecido', matches.filter((m) => m.close)], ...GROUPS.map(([use, title]) => [title, matches.filter((m) => !m.close && m.use === use)])]
       .filter(([, list]) => list.length)
       .map(([title, list]) => el('section', { className: 'group' }, el('h2', { textContent: title }), el('ul', {}, ...list.map(row)))),
+    el('p', { className: 'help' }, '¿Echas algo en falta? ', el('a', { href: 'https://github.com/markyy8/ya-existe/issues', target: '_blank', rel: 'noopener', textContent: 'Ayúdanos a mejorarla en GitHub' }), '.'),
   );
 }
 
