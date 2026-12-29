@@ -1,0 +1,17 @@
+{
+  "name": "ya-existe",
+  "version": "0.1.0",
+  "description": "Comprueba qué existe ya antes de construir: servidor MCP, skill y comando /ya-existe.",
+  "author": {
+    "name": "markyy8"
+  },
+  "homepage": "https://yaexiste.markyy.dev",
+  "repository": "https://github.com/markyy8/ya-existe",
+  "license": "MIT",
+  "keywords": [
+    "prior-art",
+    "discovery",
+    "mcp",
+    "ya-existe"
+  ]
+}

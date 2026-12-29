@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "prior-art": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "prior-art-check",
+        "mcp"
+      ]
+    }
+  }
+}

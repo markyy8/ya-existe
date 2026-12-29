@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ya-existe",
+  "owner": {
+    "name": "markyy8",
+    "email": "134085651+markyy8@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "Plugin de ¿Ya existe? para comprobar qué hay hecho antes de programar.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "ya-existe",
+      "source": "./integrations/claude-code",
+      "description": "Comprueba GitHub, npm, PyPI, skills.sh, MCP Registry, proyectos del Reto X y el catálogo de la comunidad antes de construir.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "homepage": "https://yaexiste.markyy.dev",
+      "repository": "https://github.com/markyy8/ya-existe",
+      "keywords": [
+        "prior-art",
+        "discovery",
+        "mcp",
+        "ya-existe"
+      ]
+    }
+  ]
+}

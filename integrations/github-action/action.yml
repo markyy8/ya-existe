@@ -1,0 +1,23 @@
+name: '¿Ya existe? — Comprobar ideas'
+description: 'Comenta qué proyectos, paquetes, skills o servidores MCP existen ya al abrir una incidencia con etiqueta "idea".'
+author: 'markyy8'
+inputs:
+  github-token:
+    description: 'Token de GitHub para leer y publicar comentarios en la incidencia (por defecto github.token).'
+    required: false
+    default: ${{ github.token }}
+  label:
+    description: 'Etiqueta que activa la comprobación.'
+    required: false
+    default: 'idea'
+  api-url:
+    description: 'URL base de ¿Ya existe? (por defecto la instancia pública).'
+    required: false
+    default: 'https://yaexiste.markyy.dev'
+  max-results:
+    description: 'Número máximo de resultados que se muestran en el comentario (1-15).'
+    required: false
+    default: '5'
+runs:
+  using: 'node24'
+  main: 'index.mjs'
