@@ -2,9 +2,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { expect, test, vi } from 'vitest';
 import { HttpCache } from '../src/core/cache.ts';
 import { check } from '../src/core/check.ts';
-import { createFetcher } from '../src/core/http.ts';
+import { createFetcher, type FetchJson } from '../src/core/http.ts';
 import { planQueries } from '../src/core/plan.ts';
-import { dedupe, freshness, quality, rank } from '../src/core/score.ts';
+import { dedupe, freshness, quality, rank, waysFor } from '../src/core/score.ts';
 import { clean } from '../src/core/text.ts';
 import type { RawCandidate } from '../src/core/types.ts';
 import { replay } from './fixtures.ts';
@@ -64,6 +64,21 @@ test('check still answers when a source is down, and says so', async () => {
   });
   expect(r.candidates.length).toBeGreaterThan(3);
   expect(r.warnings.join()).toMatch(/npm: results are incomplete/);
+});
+
+test('a slow source does not hold back the others', async () => {
+  const fetchJson: FetchJson = (url) => (url.includes('npmjs') ? new Promise(() => {}) : replay(url));
+  const r = await check('mercadona mcp', {}, { patience: 50, fetchJson });
+  expect(r.candidates.length).toBeGreaterThan(3);
+  expect(r.incomplete).toContain('npm');
+});
+
+test('ways depend on the licence and on being ready to use', () => {
+  const repoUrl = 'https://github.com/a/b';
+  expect(waysFor(raw({ repoUrl, install: 'npx b', evidence: { license: 'MIT' } }))).toEqual(['use', 'part', 'fork']);
+  expect(waysFor(raw({ repoUrl }))).toEqual([]);
+  const archived = raw({ repoUrl, install: 'npx b', evidence: { license: 'Apache-2.0', archived: true } });
+  expect(waysFor(archived)).toEqual(['part', 'fork']);
 });
 
 const memoryCache = () => new HttpCache(new DatabaseSync(':memory:'));

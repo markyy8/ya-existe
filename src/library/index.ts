@@ -1,5 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite';
 import { openDb } from '../core/home.ts';
+import { inTime } from '../core/inTime.ts';
 import { terms, tokens } from '../core/text.ts';
 import type { Block, BlockMatch } from '../core/types.ts';
 import { type Embed, localEmbedder, MODEL } from './embed.ts';
@@ -7,7 +8,23 @@ import { scanProject } from './scan.ts';
 
 type Row = { block: string; module: string | null; path: string; summary: string; text: string; vec: Uint8Array | null };
 
+const NO_MODEL = 'Local embedding model unavailable: your own blocks were matched by keyword only.';
 const MIN_SCORE = 0.25;
+
+const entriesOf = (block: Block) => [
+  {
+    module: null,
+    path: block.path,
+    summary: block.summary,
+    text: `${block.name}. ${block.summary} ${block.tags.join(', ')}`,
+  },
+  ...block.modules.map((m) => ({
+    module: m.name,
+    path: m.path,
+    summary: m.summary,
+    text: `${block.name}: ${m.name}. ${m.summary}`,
+  })),
+];
 
 export class Library {
   private db: DatabaseSync;
@@ -25,14 +42,18 @@ export class Library {
       CREATE INDEX IF NOT EXISTS entries_block ON entries (block);`);
   }
 
-  /** Indexes a project folder. Returns a warning when only keyword search will work. */
-  async add(path: string): Promise<{ block: Block; warning?: string }> {
+  /**
+   * Indexes a project folder and returns at once. The first time, the model takes minutes to download, longer than
+   * an MCP client waits, so vectors come later in `ready`, with a warning when only keyword search will work.
+   */
+  async add(path: string): Promise<{ block: Block; ready: Promise<string | undefined> }> {
     const block = scanProject(path);
     const clash = this.list().find((b) => b.id === block.id && b.path !== block.path);
     if (clash) block.id += `-${this.list().filter((b) => b.id.startsWith(block.id)).length + 1}`;
     const again = this.list().find((b) => b.path === block.path);
     if (again) block.id = again.id;
-    return { block, warning: await this.save(block) };
+    this.write(block);
+    return { block, ready: this.save(block) };
   }
 
   async import(blocks: Partial<Block>[]): Promise<string | undefined> {
@@ -59,20 +80,21 @@ export class Library {
   private async vectors(texts: string[]): Promise<{ vecs?: Float32Array[]; warning?: string }> {
     try {
       const embed = await this.embedder();
-      const vecs: Float32Array[] = [];
-      for (let i = 0; i < texts.length; i += 32) vecs.push(...(await embed(texts.slice(i, i + 32))));
-      return { vecs };
+      return { vecs: await embed(texts) };
     } catch {
-      return { warning: 'Local embedding model unavailable: your own blocks were matched by keyword only.' };
+      return { warning: NO_MODEL };
     }
   }
 
   private async save(block: Block): Promise<string | undefined> {
-    const entries = [
-      { module: null, path: block.path, summary: block.summary, text: `${block.name}. ${block.summary} ${block.tags.join(', ')}` },
-      ...block.modules.map((m) => ({ module: m.name, path: m.path, summary: m.summary, text: `${block.name}: ${m.name}. ${m.summary}` })),
-    ];
+    const entries = entriesOf(block);
     const { vecs, warning } = await this.vectors(entries.map((e) => e.text));
+    this.write(block, vecs);
+    return warning;
+  }
+
+  private write(block: Block, vecs?: Float32Array[]) {
+    const entries = entriesOf(block);
     this.db.exec('BEGIN IMMEDIATE');
     try {
       this.remove(block.id);
@@ -87,14 +109,13 @@ export class Library {
       this.db.exec('ROLLBACK');
       throw e;
     }
-    return warning;
   }
 
   async search(query: string, limit = 5): Promise<{ matches: BlockMatch[]; warning?: string }> {
     const rows = this.db.prepare('SELECT * FROM entries').all() as unknown as Row[];
     if (!rows.length) return { matches: [] };
     const wanted = terms(query);
-    const { vecs, warning } = await this.vectors([query]);
+    const { vecs, warning } = await inTime(this.vectors([query]), 6_000).catch(() => ({ vecs: undefined, warning: NO_MODEL }));
     const q = vecs?.[0];
     const paths = new Map(this.list().map((b) => [b.id, b.path]));
     const matches = rows

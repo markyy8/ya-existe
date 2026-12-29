@@ -1,4 +1,7 @@
-import { fold, type Term, terms } from './text.ts';
+import { ecosystemOf } from './ecosystem.ts';
+import { fold } from './fold.ts';
+import { rivalOf } from './rival.ts';
+import { type Term, terms } from './text.ts';
 import type { Kind, SourceName } from './types.ts';
 
 export type Plan = Record<SourceName, string[]>;
@@ -6,11 +9,12 @@ export type Plan = Record<SourceName, string[]>;
 const uniq = (xs: string[]) => [...new Set(xs.filter(Boolean))];
 const join = (ts: Term[]) => ts.map((t) => t.word).join(' ');
 
-/** Drops filler and keeps a phrase short enough for engines that require every word to match. */
+/** Drops filler and, if there is enough left, words such as "platform". Keeps a phrase short enough for engines that require every word to match. */
 export function compact(phrase: string, max = 4): string {
   const all = terms(phrase);
   const specific = all.filter((t) => !t.generic);
-  const kept = new Set([...specific, ...all.filter((t) => t.generic)].slice(0, max));
+  const words = specific.length > 2 ? specific : [...specific, ...all.filter((t) => t.generic)];
+  const kept = new Set(words.slice(0, max));
   return join(all.filter((t) => kept.has(t)));
 }
 
@@ -19,6 +23,7 @@ export function compact(phrase: string, max = 4): string {
  * Caller phrasings go first: an agent knows synonyms that the brief does not contain.
  */
 export function planQueries(brief: string, phrasings: string[] = [], kinds: Kind[] = [], perSource = 5): Plan {
+  const ecosystem = ecosystemOf(brief);
   const all = terms(brief);
   const specific = all.filter((t) => !t.generic);
   // Names such as "Mercadona" identify the subject better than anything else in the brief.
@@ -54,11 +59,19 @@ export function planQueries(brief: string, phrasings: string[] = [], kinds: Kind
       .flatMap((w) => [w, `${w}-cli`, `${w}-mcp`, `mcp-${w}`]),
   );
 
-  return {
-    github: text,
+  const inLanguage = ecosystem ? ` language:${ecosystem.github}` : '';
+  // Only projects in use: GitHub's own order buries them under newer namesakes. Shorter, because every word must match.
+  const rival = rivalOf([brief, ...phrasings]);
+  const known = rival ? `${rival} alternative` : text[0]!.split(' ').slice(0, 2).join(' ');
+  const plan: Plan = {
+    github: uniq([text[0]!, `${known} stars:>10`, ...text.slice(1)]).slice(0, perSource).map((q) => q + inLanguage),
     npm: text.slice(0, 3),
     skills: uniq([...short, compact(brief), subject]).slice(0, 4),
     'mcp-registry': words.slice(0, 5),
     pypi: guesses,
+    // One short file, read whole and scored like the rest.
+    community: ['*'],
   };
+  for (const source of ecosystem?.without ?? []) plan[source] = [];
+  return plan;
 }

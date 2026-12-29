@@ -41,6 +41,12 @@ test('adding twice updates instead of duplicating', async () => {
   expect((await lib.search('spaced repetition')).matches).toEqual([]);
 });
 
+test('adding does not wait for the model', async () => {
+  const lib = new Library(new DatabaseSync(':memory:'), () => new Promise(() => {}));
+  await lib.add(dir);
+  expect(lib.list()).toHaveLength(1);
+});
+
 test('a query finds the project that has the part', async () => {
   const lib = make();
   expect(await lib.import(seed)).toMatch(/keyword only/);

@@ -4,8 +4,13 @@ export type Cache = Pick<HttpCache, 'get' | 'set'>;
 
 export class SourceError extends Error {}
 
-/** Fetches JSON; undefined means "not found". Adapters take this so tests can replay fixtures. */
-export type FetchJson = (url: string, headers?: Record<string, string>) => Promise<unknown>;
+/**
+ * Fetches JSON; undefined means "not found". Adapters take this so tests can replay fixtures.
+ * `read` turns a page that is not plain JSON into the data worth keeping. Only its result is cached.
+ */
+export type FetchJson = (url: string, headers?: Headers, read?: Read) => Promise<unknown>;
+type Headers = Record<string, string>;
+type Read = (body: string) => unknown;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const PER_HOST = 4;
@@ -31,14 +36,14 @@ export function createFetcher(cache: Cache = new HttpCache(), doFetch: typeof fe
     }
   }
 
-  async function load(url: string, host: string, headers: Record<string, string>): Promise<unknown> {
+  async function load(url: string, host: string, headers: Headers, read?: Read): Promise<unknown> {
     for (let attempt = 0; ; attempt++) {
       const stop = blocked.get(host);
       if (stop) throw new SourceError(stop);
       let res: Response;
       try {
         res = await doFetch(url, {
-          headers: { 'user-agent': 'prior-art-check/0.1', accept: 'application/json', ...headers },
+          headers: { 'user-agent': 'prior-art-check/0.1', accept: read ? '*/*' : 'application/json', ...headers },
           signal: AbortSignal.timeout(12_000),
         });
       } catch (e) {
@@ -47,8 +52,8 @@ export function createFetcher(cache: Cache = new HttpCache(), doFetch: typeof fe
       }
       if (res.ok || res.status === 404) {
         const body = await res.text();
-        const parsed = res.ok ? parse(body, host) : undefined;
-        cache.set(url, res.status, body);
+        const parsed = res.ok ? parse(body, host, read) : undefined;
+        cache.set(url, res.status, read && res.ok ? JSON.stringify(parsed) : body);
         return parsed;
       }
       const limited = res.status === 429 || (res.status === 403 && (res.headers.get('x-ratelimit-remaining') === '0' || res.headers.has('retry-after')));
@@ -71,23 +76,23 @@ export function createFetcher(cache: Cache = new HttpCache(), doFetch: typeof fe
     }
   }
 
-  return (url, headers = {}) => {
+  return (url, headers = {}, read) => {
     const hit = cache.get(url);
     if (hit) return Promise.resolve(hit.status === 404 ? undefined : JSON.parse(hit.body));
     let p = inflight.get(url);
     if (!p) {
       const host = new URL(url).host;
-      p = slot(host, () => load(url, host, headers)).finally(() => inflight.delete(url));
+      p = slot(host, () => load(url, host, headers, read)).finally(() => inflight.delete(url));
       inflight.set(url, p);
     }
     return p;
   };
 }
 
-function parse(body: string, host: string): unknown {
+function parse(body: string, host: string, read: Read = JSON.parse): unknown {
   try {
-    return JSON.parse(body);
+    return read(body);
   } catch {
-    throw new SourceError(`${host} sent something that is not JSON`);
+    throw new SourceError(`${host} sent something in a format we do not know`);
   }
 }

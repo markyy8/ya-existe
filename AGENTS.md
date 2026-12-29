@@ -9,6 +9,7 @@ Before finishing a change run `npm test`, `npm run typecheck` and `npm run lint`
 - **No LLM calls inside the tool.** It gathers and scores candidates; the calling agent does the reasoning.
 - **Every candidate carries evidence**: URL, source, stars or downloads, last activity, licence.
 - **Respect source limits**: official APIs where they exist, 24 h cache, back off on 429s, clear User-Agent.
+- Code is tidy and easy to review: one responsibility per file, no dead or repeated code, comments only for the why.
 - Mark unverified API endpoints as such.
 - Tests run offline with `fixtures/responses.json`. `npm run record` refreshes it.
 - User-facing text on the website is in Spanish.

@@ -9,12 +9,18 @@ function valid(list) {
     .filter(({ name, user }) => name && /^\w{1,15}$/.test(user));
 }
 
-function person({ name, user, url, summary, post, repo }) {
+/** Only worth saying when it cannot be used yet. */
+const NOT_YET = { 'en desarrollo': 'En desarrollo', 'lista de espera': 'Lista de espera', 'no responde': 'Su web no responde' };
+
+function person({ name, user, url, summary, post, repo, status }) {
   const profile = `https://x.com/${user}`;
   const postUrl = https(post);
   return el('li', {},
     el('div', {},
-      el('h3', {}, linkOrText(url, name)),
+      el('div', { className: 'name' },
+        el('h3', {}, linkOrText(url, name)),
+        NOT_YET[status] && el('span', { className: 'tag old', textContent: NOT_YET[status] }),
+      ),
       summary && el('p', { textContent: summary }),
       el('p', {}, 'De ', link(profile, `@${user}`), postUrl && ' · ', postUrl && link(postUrl, 'Ver su publicación')),
       projectLinks({ name, repo: githubRepo(repo) ?? githubRepo(url) }),

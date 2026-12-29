@@ -1,0 +1,8 @@
+[
+  { "idea": "quiero una app para acordarme de regar las plantas", "about": ["plant", "water", "riego", "regar"] },
+  { "idea": "montar una tienda online sencilla para mi panadería", "about": ["shop", "store", "commerce", "tienda", "bakery"] },
+  { "idea": "librería de Python para leer códigos QR", "about": ["qr"] },
+  { "idea": "escanear tickets de compra y pasarlos a Excel", "about": ["receipt", "ticket", "ocr", "recibo"] },
+  { "idea": "web para reservar pistas del polideportivo del pueblo", "about": ["court", "sport", "facility", "pista", "booking"] },
+  { "idea": "quitar el fondo de una foto", "about": ["background", "rembg", "fondo"] }
+]
