@@ -1,0 +1,63 @@
+name: Proponer una herramienta
+description: Sugiere una herramienta, proyecto o recurso útil para el catálogo de la comunidad.
+title: "[Herramienta] "
+labels: [herramienta, comunidad]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usa este formulario para recomendar algo que ya existe y te ha ahorrado trabajo. Lo revisaremos para incluirlo en el catálogo de la comunidad (`community/tools.json`).
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre
+      description: Nombre de la herramienta, paquete o proyecto.
+      placeholder: Trizum
+    validations:
+      required: true
+  - type: input
+    id: enlace
+    attributes:
+      label: Enlace
+      description: Web principal, ficha en npm o PyPI, o página donde probarla.
+      placeholder: https://ejemplo.com
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repositorio
+      description: Enlace al código fuente, si es distinto del enlace principal.
+      placeholder: https://github.com/usuario/proyecto
+    validations:
+      required: false
+  - type: textarea
+    id: que-resuelve
+    attributes:
+      label: Qué te resuelve
+      description: Explícalo en una o dos frases, con tus palabras.
+      placeholder: Dividir gastos entre amigos sin registro y funcionando sin conexión.
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      description: Elige la categoría que mejor encaja.
+      options:
+        - Servidor MCP
+        - Skill para agente
+        - Herramienta de terminal (CLI)
+        - Librería o paquete
+        - Repositorio o plantilla
+        - App o servicio web
+    validations:
+      required: true
+  - type: textarea
+    id: como-se-instala
+    attributes:
+      label: Cómo se instala
+      description: Comando para instalarla o arrancarla, o indica si se usa directamente en el navegador.
+      placeholder: npx -y nombre-del-paquete
+    validations:
+      required: false

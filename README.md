@@ -1,28 +1,209 @@
 <div align="center">
 
-[![¿Ya existe? Escribe tu idea y mira qué hay ya hecho](web/public/og.png)](https://yaexiste.markyy.dev)
+<a href="https://yaexiste.markyy.dev">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/hero-light.png">
+    <img alt="¿Ya existe? Comprueba qué hay ya hecho antes de empezar de cero." src="docs/img/hero-light.png" width="100%">
+  </picture>
+</a>
 
-### [Pruébala en yaexiste.markyy.dev](https://yaexiste.markyy.dev)
-
-[Úsala con tu agente](#con-tu-agente) · [Cómo funciona](#cómo-funciona) · [Colabora](CONTRIBUTING.md) · [In English](#in-english)
+**[Probar en yaexiste.markyy.dev](https://yaexiste.markyy.dev)** · [Con tu agente](#con-tu-agente) · [Las cuatro salidas](#las-cuatro-salidas) · [Cómo funciona](#cómo-funciona) · [Colabora](CONTRIBUTING.md) · [English](README.en.md)
 
 </div>
 
-**No reinventes la rueda.** Escribes lo que quieres crear y te enseña lo que otros ya han hecho: qué puedes usar, qué te sirve de base y de qué puedes aprender. Es gratis y de código abierto.
+**No reinventemos la rueda cada uno por su lado; juntos llegamos más lejos.**
 
-![Un agente recibe el encargo de hacer una app para dividir gastos, consulta cinco catálogos, enseña lo que ya existe y propone partir de un proyecto en vez de empezar de cero](docs/img/demo.gif)
+**¿Ya existe?** reúne varias fuentes en un solo sitio —GitHub, npm, PyPI, skills.sh y el registro oficial de MCP, y en cuanto se integren también los proyectos del [Reto X](https://elretox.com) y un catálogo de la comunidad en `community/tools.json`— para que tú o tu agente comprobéis, antes de construir, qué hay ya hecho. Es gratis y de código abierto.
 
-## Por qué
+### Pruébala en 10 segundos
 
-Hice una app para estudiar para el [Reto X](https://elretox.com), y en el mismo reto había otras dos. Mucha gente está creando lo mismo a la vez, cada uno por su lado.
+- **En la web** (en español, sin instalar nada): [yaexiste.markyy.dev](https://yaexiste.markyy.dev)
+- **Con Claude Code** (MCP local, Node 22.13+):
+  ```bash
+  claude mcp add --scope user prior-art -- npx -y prior-art-check mcp
+  ```
+- **En la terminal** (paquete `prior-art-check`, mejor en inglés):
+  ```bash
+  npx prior-art-check check "app to split expenses with friends"
+  ```
 
-La idea es dejar de hacerlo: reutilizar piezas, apoyarnos en el código abierto y dedicar el tiempo a lo que de verdad es nuevo.
+<div align="center">
+  <img src="docs/img/demo.gif" alt="Un agente recibe el encargo de hacer una app para dividir gastos, consulta cinco catálogos, enseña lo que ya existe y propone partir de Trizum en vez de empezar de cero" width="680">
+</div>
 
-## Úsala en tu ordenador
+## Con tu agente
 
-Necesitas [Node](https://nodejs.org) 22.18 o posterior.
+El paquete [`prior-art-check`](https://www.npmjs.com/package/prior-art-check) arranca un servidor MCP local en tu ordenador (requiere [Node.js](https://nodejs.org) 22.13 o posterior y ninguna clave).
 
-### La web
+<!-- mcp-remoto -->
+> **MCP remoto (en camino):** cuando esté disponible en `https://yaexiste.markyy.dev/mcp` podrás conectarlo sin instalar Node. Abajo dejamos los comandos preparados para cada cliente.
+<!-- /mcp-remoto -->
+
+### Claude Code
+
+```bash
+claude mcp add --scope user prior-art -- npx -y prior-art-check mcp
+```
+
+<!-- mcp-remoto -->
+<details>
+<summary>Con el MCP remoto (en camino)</summary>
+
+```bash
+claude mcp add --transport http --scope user prior-art https://yaexiste.markyy.dev/mcp
+```
+
+</details>
+<!-- /mcp-remoto -->
+
+### Codex
+
+```bash
+codex mcp add prior-art -- npx -y prior-art-check mcp
+```
+
+Codex guarda la configuración en `~/.codex/config.toml` bajo `[mcp_servers.prior-art]` y la comparte entre la CLI y las extensiones.
+
+<!-- mcp-remoto -->
+<details>
+<summary>Con el MCP remoto (en camino)</summary>
+
+```bash
+codex mcp add prior-art --url https://yaexiste.markyy.dev/mcp
+```
+
+</details>
+<!-- /mcp-remoto -->
+
+### Cursor
+
+Añádelo en `~/.cursor/mcp.json` (para todos tus proyectos) o en `.cursor/mcp.json` (solo en el proyecto actual):
+
+```json
+{
+  "mcpServers": {
+    "prior-art": {
+      "command": "npx",
+      "args": ["-y", "prior-art-check", "mcp"]
+    }
+  }
+}
+```
+
+<!-- mcp-remoto -->
+<details>
+<summary>Con el MCP remoto (en camino)</summary>
+
+```json
+{
+  "mcpServers": {
+    "prior-art": {
+      "url": "https://yaexiste.markyy.dev/mcp"
+    }
+  }
+}
+```
+
+</details>
+<!-- /mcp-remoto -->
+
+### Gemini CLI
+
+```bash
+gemini mcp add -s user prior-art npx -- -y prior-art-check mcp
+```
+
+También puedes añadirlo a mano en `~/.gemini/settings.json` dentro de `mcpServers`.
+
+<!-- mcp-remoto -->
+<details>
+<summary>Con el MCP remoto (en camino)</summary>
+
+```bash
+gemini mcp add --transport http --scope user prior-art https://yaexiste.markyy.dev/mcp
+```
+
+</details>
+<!-- /mcp-remoto -->
+
+<details>
+<summary>VS Code (GitHub Copilot), Claude Desktop y otros clientes MCP</summary>
+
+**VS Code** (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "prior-art": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "prior-art-check", "mcp"]
+    }
+  }
+}
+```
+
+<!-- mcp-remoto -->
+Con el MCP remoto (en camino), en `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "prior-art": {
+      "type": "http",
+      "url": "https://yaexiste.markyy.dev/mcp"
+    }
+  }
+}
+```
+<!-- /mcp-remoto -->
+
+**Claude Desktop** (`claude_desktop_config.json`, desde *Ajustes → Desarrollador → Editar configuración*):
+
+```json
+{
+  "mcpServers": {
+    "prior-art": {
+      "command": "npx",
+      "args": ["-y", "prior-art-check", "mcp"]
+    }
+  }
+}
+```
+
+**Cualquier otro cliente compatible con MCP:** usa el comando `npx -y prior-art-check mcp` por `stdio`.
+
+</details>
+
+### Que el agente mire sin que se lo pidas (skill)
+
+Si copias la carpeta [`skill/prior-art-check`](skill/prior-art-check) en `~/.claude/skills/prior-art-check` (o en la carpeta de skills de tu agente), comprobará qué existe antes de ponerse a programar, te enseñará los enlaces y podrá guardar el resumen en `docs/prior-art.md` (mira un ejemplo en [docs/ejemplo-informe.md](docs/ejemplo-informe.md)).
+
+### En la terminal y por API local
+
+En la terminal conviene buscar en inglés, porque la mayoría de los catálogos están en ese idioma:
+
+```bash
+# Antes de crear algo nuevo
+npx prior-art-check check "app to split expenses with friends"
+
+# Encontrar algo que resuelva una tarea ahora mismo
+npx prior-art-check find "book a Renfe train"
+
+# Indexar tus propios proyectos en local para reutilizar piezas
+npx prior-art-check library add ./ruta-a-tu-proyecto
+
+# Levantar una API JSON de solo lectura en tu ordenador (http://127.0.0.1:4177)
+npx prior-art-check serve
+```
+
+La API local expone `GET /check?q=`, `GET /find?q=` y `GET /blocks?q=` únicamente en `127.0.0.1`.
+
+<details>
+<summary>Abrir la web en español en tu ordenador</summary>
+
+Necesitas [Node.js](https://nodejs.org) 22.18 o posterior:
 
 ```bash
 git clone https://github.com/markyy8/ya-existe.git
@@ -31,77 +212,68 @@ npm install
 npm run web
 ```
 
-Abre http://127.0.0.1:4178 y escribe tu idea en español. La primera búsqueda tarda más porque descarga los modelos de idioma, que funcionan en tu ordenador.
+Abre `http://127.0.0.1:4178` y escribe tu idea en español. La primera búsqueda tarda un poco más porque descarga los modelos de idioma locales.
 
-### Con tu agente
+</details>
 
-Para que Claude Code mire qué existe antes de ponerse a programar:
+## Las cuatro salidas
 
-```bash
-claude mcp add --scope user prior-art -- npx -y prior-art-check mcp
-```
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/cuatro-salidas-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/cuatro-salidas-light.png">
+    <img alt="Las cuatro salidas después de buscar: usarlo tal cual, coger una parte, hacer una copia (fork) y adaptarla, o crear solo lo que falta." src="docs/img/cuatro-salidas-light.png" width="100%">
+  </picture>
+</div>
 
-En cualquier otro cliente de MCP, usa el comando `npx -y prior-art-check mcp`.
-
-Si copias la carpeta `skill/prior-art-check` en `~/.claude/skills/`, el agente lo hará sin que se lo pidas.
-
-### En la terminal
-
-Aquí funciona mejor en inglés, porque casi todos los catálogos están en inglés.
-
-```bash
-npx prior-art-check check "app to split expenses with friends"   # antes de crear algo
-npx prior-art-check find "book a Renfe train"                    # algo que lo haga ya
-```
+1. **Usarlo tal cual.** Si ya resuelve lo que buscas y sigue mantenido, instálalo y ahorra semanas.
+2. **Coger una parte.** Reutiliza un paquete, un servidor MCP, una skill o un módulo tuyo (indexado con `library add`).
+3. **Hacer una copia (fork) y adaptarla.** Si hay un proyecto cercano al que solo le falta una función o un ajuste local, parte desde ahí.
+4. **Crear solo lo que falta.** Si no existe nada parecido, guarda el informe (`docs/prior-art.md`, como en [docs/ejemplo-informe.md](docs/ejemplo-informe.md)) y construye únicamente el hueco real.
 
 ## Cómo funciona
 
-```mermaid
-flowchart LR
-  I[Tu idea] --> C{Pregunta a la vez}
-  C --> G[GitHub]
-  C --> N[npm]
-  C --> P[PyPI]
-  C --> S[skills.sh]
-  C --> M[Registro de MCP]
-  G & N & P & S & M --> F[Se queda con lo que se parece]
-  F --> R[Resultados con enlace,<br/>actividad y licencia]
-```
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/flujo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/img/flujo-light.png">
+    <img alt="Flujo interno: tu idea entra desde la web, MCP, CLI o API; el núcleo sin LLM consulta GitHub, npm, PyPI, skills.sh, el registro MCP y tus propios proyectos en paralelo; devuelve candidatos ordenados con enlace, estrellas o descargas, última actividad y licencia." src="docs/img/flujo-light.png" width="100%">
+  </picture>
+</div>
 
-En la web, además, traduce tu idea al inglés y compara el significado, no solo las palabras.
-
-## Qué debes saber
-
-- Los resultados son una ayuda. Tú decides, y siempre tienes el enlace para comprobarlo.
-- No revisamos la seguridad de lo que aparece. Míralo antes de instalarlo.
-- No cubre las apps comerciales.
-- No necesita claves. Las palabras de búsqueda se envían a los catálogos, así que no escribas nada confidencial.
-- En yaexiste.markyy.dev, la traducción y la comparación las hacen modelos de Cloudflare. Si abres la web en tu ordenador, las hacen modelos locales. Con tu agente o en la terminal se busca directamente desde tu ordenador.
-- GitHub limita las búsquedas. Con un `GITHUB_TOKEN` permite más. Solo se envía a GitHub.
-
-## Qué hay dentro
+- **Núcleo sin modelos de lenguaje.** `prior-art-check` traduce el encargo en consultas para cada fuente, pregunta a la vez, guarda las respuestas en caché local durante 24 horas y ordena los resultados combinando relevancia, señales de uso, actividad reciente y licencia. El razonamiento lo haces tú o el agente que lo llama.
+- **Búsqueda en español en la web.** En [yaexiste.markyy.dev](https://yaexiste.markyy.dev), Cloudflare traduce tu idea al inglés y compara el significado de los resultados. Si arrancas la web en tu ordenador (`npm run web`), esos modelos corren en local. Con tu agente o en la terminal no pasa nada por nuestra web.
+- **Pruebas comprobables y límites claros.**
+  - Cada candidato trae su enlace, fuente, estrellas o descargas, última actividad y licencia.
+  - No auditamos la seguridad de los proyectos que aparecen: revísalos antes de instalarlos.
+  - No busca apps comerciales cerradas ni tiendas privadas.
+  - No requiere claves. Como las palabras de búsqueda salen hacia catálogos públicos, no escribas información confidencial. Si defines `GITHUB_TOKEN`, GitHub te concede más margen de consultas (solo se envía a GitHub).
 
 | Carpeta | Qué hay |
 | --- | --- |
-| `src/core` | Preparar la búsqueda, puntuar y ordenar |
-| `src/sources` | Un archivo por cada catálogo |
-| `src/library` | Índice de tus propios proyectos, guardado en tu ordenador |
-| `src/cli`, `src/mcp`, `src/http` | Terminal, agentes y API local |
-| `web` | La web en español. `server.ts` la abre en tu ordenador y `worker.ts` en Cloudflare |
-| `skill` | Instrucciones para el agente |
+| `src/core` | Plan de consulta, puntuación, ordenación y caché SQLite de 24 h |
+| `src/sources` | Un adaptador por cada catálogo (`github`, `npm`, `pypi`, `skills`, `mcpRegistry`) |
+| `src/library` | Índice local de tus propios proyectos y módulos reutilizables |
+| `src/cli`, `src/mcp`, `src/http` | Interfaz de terminal, servidor MCP (`stdio`) y API JSON local |
+| `web` | Web en español (`server.ts` en local, `worker.ts` en Cloudflare) |
+| `skill` | Instrucciones para que el agente compruebe antes de construir |
 
-Más detalle en [docs/arquitectura.md](docs/arquitectura.md).
+Tienes el detalle técnico completo en [docs/arquitectura.md](docs/arquitectura.md).
+
+## Por qué nació
+
+En el [Reto X](https://elretox.com) coincidimos haciendo la misma app para estudiar varias personas a la vez, cada uno por su lado. **¿Ya existe?** nace para cortar ese trabajo duplicado: aprovechar lo que la comunidad ya ha construido y reservar las horas para lo que de verdad falta.
 
 ## Colabora
 
-Lo que más ayuda es [contar una búsqueda que falla](https://github.com/markyy8/ya-existe/issues/new?template=busqueda-que-falla.yml). No hace falta saber programar.
+No hace falta saber programar para echar una mano en cinco minutos:
 
-Si programas, aquí tienes [tareas para empezar](https://github.com/markyy8/ya-existe/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) y la [guía para colaborar](CONTRIBUTING.md). Añadir un catálogo es un solo archivo.
+- [Contar una búsqueda que falla](https://github.com/markyy8/ya-existe/issues/new?template=busqueda-que-falla.yml)
+- [Proponer una herramienta para la comunidad](https://github.com/markyy8/ya-existe/issues/new?template=proponer-herramienta.yml)
+- [Proponer un catálogo que falte](https://github.com/markyy8/ya-existe/issues/new?template=proponer-catalogo.yml)
 
-## In English
-
-Check what already exists before you build. Searches GitHub, npm, PyPI, skills.sh and the MCP Registry, from your agent (MCP), your terminal or the [website](https://yaexiste.markyy.dev). Run `npx prior-art-check --help` to start. Issues and pull requests in English are welcome.
+Si programas, mira las [tareas para empezar](https://github.com/markyy8/ya-existe/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) y la [guía para colaborar](CONTRIBUTING.md). Añadir una fuente nueva es un solo archivo en `src/sources/`.
 
 ## Licencia
 
-[MIT](LICENSE). La letra de la web, Bricolage Grotesque, tiene [su propia licencia](web/public/bricolage-LICENSE.txt).
+[MIT](LICENSE). La tipografía Bricolage Grotesque tiene [su propia licencia](web/public/bricolage-LICENSE.txt).
