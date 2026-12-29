@@ -3,10 +3,11 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { check, type Deps, findTool, searchSource } from '../core/check.ts';
 import { saveReport } from '../core/report.ts';
+import { plainText } from '../core/text.ts';
 import { KINDS, SOURCES } from '../core/types.ts';
 import { FIND_TOOL, INSTRUCTIONS, PHRASINGS, PRIOR_ART_CHECK, UNTRUSTED } from './descriptions.ts';
 
-const text = z.string().trim().min(3).max(2000);
+const text = z.string().max(2000).overwrite(plainText).min(3);
 const phrasings = z.array(z.string().max(200)).max(5).optional().describe(PHRASINGS);
 const kinds = z.array(z.enum(KINDS)).max(KINDS.length).optional()
   .describe('Only return these kinds. Leave out for all.');
@@ -78,8 +79,10 @@ export function createServer(deps: Deps): McpServer {
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async ({ path }) => {
-      const { block, warning } = await library.add(path);
-      return json({ id: block.id, name: block.name, summary: block.summary, modules: block.modules.length, warning });
+      const { block, ready } = await library.add(path);
+      ready.catch((e: Error) => console.error(`Vectors of ${block.id}: ${e.message}`));
+      const note = 'Saved. It can be found by keyword now, and by meaning once the local model has read it.';
+      return json({ id: block.id, name: block.name, summary: block.summary, modules: block.modules.length, note });
     },
   );
 

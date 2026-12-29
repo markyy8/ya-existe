@@ -5,6 +5,7 @@ import { HttpCache } from '../core/cache.ts';
 import { check, type Deps, findTool, searchSource } from '../core/check.ts';
 import { createFetcher } from '../core/http.ts';
 import { langOf, systemLang } from '../core/lang.ts';
+import { plainText } from '../core/text.ts';
 import { type Kind, KINDS, SOURCES, type SourceName } from '../core/types.ts';
 import { hasLocalModel, localEmbedder } from '../library/embed.ts';
 import { Library } from '../library/index.ts';
@@ -25,7 +26,7 @@ const toInt = (v: string) => {
   return n;
 };
 const phrase = (v: string) => {
-  const text = v.trim();
+  const text = plainText(v);
   if (text.length < 3) {
     throw new InvalidArgumentError('Describe it in a few words, in quotes: "app to split expenses with friends".');
   }
@@ -80,8 +81,9 @@ program
 
 const library = program.command('library').description('your own projects and reusable parts');
 library.command('add').argument('<path>', 'project folder').description('index a project').action(async (path: string) => {
-  const { block, warning } = await new Library().add(path);
+  const { block, ready } = await new Library().add(path);
   console.log(`Added ${block.name} (${block.id}) with ${block.modules.length} parts.`);
+  const warning = await ready;
   if (warning) console.log(`Note: ${warning}`);
 });
 library.command('list').description('what is indexed').action(() => {
