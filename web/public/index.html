@@ -38,19 +38,28 @@
       <a href="/?idea=hacer+la+compra+en+Mercadona+con+IA">hacer la compra en Mercadona con IA</a> o
       <a href="/?idea=dividir+gastos+entre+amigos">dividir gastos entre amigos</a>.
     </p>
+    <div class="ask">
+      <p>¿Prefieres que lo mire tu agente? <a href="#instalar">Elige cómo conectarlo</a></p>
+      <!-- mcp-remoto -->
+      <div class="copy"><code>claude mcp add --scope user --transport http ya-existe https://yaexiste.markyy.dev/mcp</code></div>
+      <!-- /mcp-remoto -->
+    </div>
     <div class="road" aria-hidden="true">
       <svg class="wheel" viewBox="0 0 100 100"><g id="rueda"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="9"/><path d="M50 7v34M50 59v34M7 50h34M59 50h34M19.600 19.600l24 24M56.400 56.400l24 24M80.400 19.600l-24 24M43.600 56.400l-24 24"/></g></svg>
     </div>
   </div>
 </header>
 <main class="wrap" id="answer">
-  <p id="status" role="status"></p>
+  <div class="wait">
+    <svg class="wheel" viewBox="0 0 100 100" aria-hidden="true"><use href="#rueda"/></svg>
+    <p id="status" role="status"></p>
+  </div>
   <div id="results"></div>
 </main>
 <div id="home">
   <section class="wrap part" id="usala">
     <h2>Tu agente lo comprueba antes de crear</h2>
-    <p class="lead">Hay herramientas muy buenas repartidas por mil sitios, y muchas veces ni sabemos que existen. Aquí se buscan todas a la vez.</p>
+    <p class="lead">Hay herramientas muy buenas repartidas por mil sitios, y muchas ni sabemos que existen. Aquí las buscas todas a la vez.</p>
     <div class="tabs" role="tablist" aria-label="Formas de usarla">
       <button role="tab" id="t-agente" aria-controls="p-agente" aria-selected="true">Con tu agente</button>
       <button role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1">En la web</button>
@@ -114,20 +123,24 @@
 
     <div class="way" role="tabpanel" id="p-terminal" aria-labelledby="t-terminal" hidden>
       <div class="stage term">
-        <p><span class="ps" aria-hidden="true">$ </span><span data-type>npx prior-art-check check "app to split expenses with friends"</span></p>
-        <p data-step>Already out there:</p>
-        <p data-step><b> 1. splitwise-mcp</b>  [mcp, library]  0.80<br>    1.7K downloads/week · active 2026-12-23 · MIT<br>    npx -y splitwise-mcp</p>
-        <p data-step><b> 2. HorusGoul/trizum</b>  [repo]  0.74<br>    11 stars · active 2026-12-29 · MIT<br>    https://github.com/HorusGoul/trizum</p>
-        <p data-step><b> 3. shynewt/kostos</b>  [repo]  0.73<br>    66 stars · active 2026-12-17 · AGPL-3.0<br>    https://github.com/shynewt/kostos</p>
+        <p><span class="ps" aria-hidden="true">$ </span><span data-type>npx prior-art-check "consultar horarios de trenes de Renfe"</span></p>
+        <p data-step>Ya existe:</p>
+        <p data-step><b>1. renfe-cli</b> [cli]<br>→ usarlo, reutilizar una parte, copiarlo y adaptarlo<br>Consulta en la terminal los horarios de los trenes de Renfe y de Cercanías. No compra billetes.<br>probado por la comunidad 2026-12-29 · BSD<br>https://pypi.org/project/renfe-cli/</p>
+        <p data-step><b>2. @pontix/adapter-renfe</b> [mcp]<br>→ usarlo, reutilizar una parte, copiarlo y adaptarlo<br>1,1 mil descargas/semana · AGPL-3.0-only<br>https://www.npmjs.com/package/@pontix/adapter-renfe</p>
+        <p data-step>Ahora elige: 1) usar uno tal cual 2) reutilizar una parte 3) copiarlo (fork) y adaptarlo 4) crear solo lo que falta</p>
       </div>
       <div class="how">
         <h3>Una línea y listo</h3>
-        <p>Te dice qué hay, si sigue activo, qué licencia tiene y cómo instalarlo. Aquí funciona mejor en inglés, porque casi todo está publicado en ese idioma.</p>
+        <p>Ves qué hay, si sigue activo, qué licencia tiene y cuáles de las cuatro salidas te deja cada proyecto.</p>
         <p><a class="go" href="#instalar">Ver los comandos</a></p>
       </div>
     </div>
     <div class="play" id="player" hidden><button type="button" id="play">Pausar</button> <span id="now"></span> <span id="bars" aria-hidden="true"></span></div>
     <p class="fine"><span>Los resultados son reales, del 29 de diciembre de 2026, y están acortados. La conversación con el agente es un ejemplo.</span></p>
+    <dl class="where">
+      <div><dt>Miramos en</dt><dd>GitHub, npm, PyPI, skills.sh, el registro oficial de MCP y la lista de la comunidad</dd></div>
+      <div><dt>Funciona con</dt><dd>Claude Code, Codex, Cursor, VS Code, Gemini CLI y cualquier agente compatible con MCP</dd></div>
+    </dl>
   </section>
 
   <section class="tower" id="porque">
@@ -204,9 +217,9 @@
         <h3>En la terminal</h3>
         <div>
           <p>Antes de crear algo:</p>
-          <div class="copy"><code>npx prior-art-check check "app to split expenses with friends"</code></div>
+          <div class="copy"><code>npx prior-art-check "app para dividir gastos con amigos"</code></div>
           <p>Para encontrar algo que ya haga el trabajo:</p>
-          <div class="copy"><code>npx prior-art-check find "book a Renfe train"</code></div>
+          <div class="copy"><code>npx prior-art-check find "consultar trenes de Renfe"</code></div>
         </div>
       </div>
       <div>
@@ -247,7 +260,7 @@
     <div class="two">
       <ul class="steps">
         <li><h3>Entiende tu idea</h3><p>La traducimos al inglés, porque casi todo está publicado en ese idioma, y buscamos también con tus palabras.</p></li>
-        <li><h3>Pregunta a cinco catálogos a la vez</h3><p>En el momento, así que ves lo que hay hoy y no una lista antigua.</p></li>
+        <li><h3>Pregunta a todos los catálogos a la vez</h3><p>En el momento, así que ves lo que hay hoy y no una lista antigua.</p></li>
         <li><h3>Se queda con lo que se parece</h3><p>Compara el significado, no solo las palabras. Después tiene en cuenta si se usa, si sigue activo y qué licencia tiene.</p></li>
       </ul>
       <dl class="sources">
@@ -256,6 +269,7 @@
         <div><dt>PyPI</dt><dd>Paquetes de Python</dd></div>
         <div><dt>skills.sh</dt><dd>Habilidades para agentes de IA</dd></div>
         <div><dt>Registro oficial de MCP</dt><dd>Herramientas que un agente puede usar</dd></div>
+        <div><dt>Lista de la comunidad</dt><dd>Las que la gente nos cuenta</dd></div>
       </dl>
     </div>
   </section>
@@ -317,7 +331,7 @@
   </section>
 </div>
 <footer class="wrap">
-  <p>Buscamos en GitHub, npm, PyPI, skills.sh y el registro oficial de MCP. No escribas nada confidencial.</p>
+  <p>Buscamos en GitHub, npm, PyPI, skills.sh, el registro oficial de MCP y la lista de la comunidad. No escribas nada confidencial.</p>
   <p>Es de código abierto. <a href="https://github.com/markyy8/ya-existe">Ayúdanos a mejorarla en GitHub</a>. Nació en el <a href="https://elretox.com">Reto X</a>, hecha por <a href="https://x.com/markyyFN">@markyyFN</a>.</p>
 </footer>
 <script src="/app.js" type="module"></script>

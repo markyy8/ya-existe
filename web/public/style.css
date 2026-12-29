@@ -9,13 +9,13 @@ a { color: inherit; text-underline-offset: .18em; }
 /* The road runs edge to edge in 100vw, which also counts a classic scrollbar. */
 header, .join { overflow-x: clip; }
 header { background: var(--yellow); }
-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 1.1rem 0 clamp(1.75rem, 6vh, 4.5rem); font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 1.1rem 0 clamp(1rem, 3vh, 3rem); font-weight: 600; }
 nav a { padding-block: .35rem; text-decoration: none; }
 nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 nav .gh { margin-left: auto; }
-h1 { margin: 0; font-size: clamp(3.4rem, 13vw, 8.5rem); font-weight: 800; line-height: .9; letter-spacing: -.045em; }
+h1 { margin: 0; font-size: clamp(3.4rem, 13vw, 7rem); font-weight: 800; line-height: .9; letter-spacing: -.045em; }
 h1 a { text-decoration: none; }
-header p { max-width: 34rem; margin: 1.5rem 0 2rem; font-size: 1.25rem; line-height: 1.4; }
+header p { max-width: 54rem; margin: 1.1rem 0 1.4rem; font-size: 1.25rem; line-height: 1.4; }
 label { display: block; margin-bottom: .5rem; font-weight: 600; }
 .field { display: flex; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; }
 .field:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -26,32 +26,59 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .field button:disabled { opacity: .55; cursor: default; }
 
 .road { height: 88px; margin-top: 2rem; overflow: hidden; border-bottom: 3px solid var(--ink); }
-#examples { max-width: 46rem; margin: 1rem 0 0; font-size: 1.0625rem; }
+#examples { max-width: none; margin: 1rem 0 0; font-size: 1.0625rem; }
 header .road { width: 100vw; margin-left: calc(50% - 50vw); padding-left: max(1.25rem, calc(50vw - 30rem)); }
 .wheel { display: block; width: 76px; margin-top: 12px; fill: none; stroke: var(--ink); stroke-width: 6; }
-.searching .wheel { animation: roll 2.6s linear infinite; }
-@keyframes roll { from { transform: translateX(-30vw) rotate(0); } to { transform: translateX(100vw) rotate(1080deg); } }
-@media (prefers-reduced-motion: reduce) { .searching .wheel { animation: none; } }
+header .ask { margin-top: 1.1rem; font-size: 1rem; }
+.ask p { max-width: none; margin: 0; font-size: 1.0625rem; }
+.ask a { font-weight: 600; }
+.ask .copy { max-width: 50rem; margin-top: .5rem; padding: .4rem .4rem .4rem .9rem; }
+.ask code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wait { display: none; align-items: center; gap: .8rem; }
+.wait .wheel { flex: none; width: 2.2rem; margin: 0; stroke-width: 9; }
+.wait:has(#status:not(:empty)) { display: flex; }
+body:not(.searching) .wait .wheel { display: none; }
+.searching .wait .wheel { animation: spin .9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .searching .wait .wheel { animation: none; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-main { padding-block: 2.5rem 3rem; min-height: 60vh; }
-.asked nav { padding-bottom: 1rem; }
-.asked h1 { font-size: clamp(2.2rem, 6vw, 3.25rem); }
-.asked header p { display: none; }
-.asked form { margin-top: 1rem; }
-.asked .road { margin-top: 1rem; }
+main { padding-block: 2rem 3rem; min-height: 60vh; }
+/* With an answer on screen the header is only a way to ask again. */
+.asked header .wrap { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .5rem 2rem; padding-block: .7rem .9rem; }
+.asked h1 { font-size: 1.75rem; line-height: 1.1; }
+.asked nav { order: 1; justify-content: flex-end; padding: 0; }
+.asked nav .gh { margin-left: 0; }
+.asked form { order: 2; grid-column: 1 / -1; }
+.asked header p, .asked .ask, .asked header .road { display: none; }
+.asked label { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.asked .field { flex-direction: row; }
+.asked input { padding: .6rem .9rem; font-size: 1.0625rem; }
+.asked .field button { margin: .3rem; padding: .3rem 1rem; }
 #status:empty { display: none; }
 #status { margin: 0; color: var(--soft); }
 h2 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
 [hidden] { display: none !important; }
 
-.verdict { margin: 0 0 .75rem; font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
-.advice { max-width: 40rem; margin: 0 0 1.25rem; font-size: 1.1875rem; }
+.verdict { margin: 0 0 .5rem; font-size: clamp(1.75rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+.advice { max-width: 46rem; margin: 0 0 1rem; font-size: 1.125rem; line-height: 1.4; }
+.next { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; }
+.next > button { min-width: 17.5rem; padding: .7rem 1.3rem; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; }
+.share { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0; font-size: .9rem; }
+.share button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .18em; }
+.share a, .share button { min-height: 1.6rem; line-height: 1.6rem; }
+summary { padding-block: .3rem; cursor: pointer; }
+.peek { margin-top: .4rem; color: var(--soft); font-size: .9375rem; }
+.peek pre { max-height: 20rem; margin: .5rem 0 0; padding: 1rem; border-radius: 10px; overflow: auto; background: #f1f1ec; color: var(--ink); font: .8125rem/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.name { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .6rem; }
+.src { padding: 0 .45rem; border: 1.5px solid var(--ink); border-radius: 5px; font-size: .8125rem; font-weight: 600; line-height: 1.35rem; white-space: nowrap; }
+.group summary { padding-block: .8rem; font-weight: 600; }
+.group details ul { border-top: 1px solid var(--line); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
 .actions > * { padding: .55rem 1.1rem; border: 2px solid var(--ink); border-radius: 8px; background: none; font-weight: 600; text-decoration: none; }
 .actions > :first-child { background: var(--ink); color: #fff; }
 .note { max-width: 42rem; color: var(--soft); }
-.group { margin-top: 3rem; }
+.group { margin-top: 1.75rem; }
+.reto + .group, .group + .group { margin-top: 3rem; }
 .group ul { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
 .group li { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: .25rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .group h3 { margin: 0; font-size: 1.1875rem; font-weight: 700; overflow-wrap: anywhere; }
@@ -134,6 +161,9 @@ h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-
 #bars { display: flex; gap: .3rem; }
 #bars i { width: 2.2rem; height: 8px; border: 2px solid var(--ink); border-radius: 4px; transition: background .3s; }
 #bars .on { background: var(--yellow); }
+.where { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4rem; margin: 2.5rem 0 0; padding: 1.25rem 0 0; border-top: 3px solid var(--ink); }
+.where dt { font-weight: 700; }
+.where dd { margin: .15rem 0 0; font-size: 1.125rem; }
 .fine { max-width: 46rem; margin: .75rem 0 0; color: var(--soft); font-size: .9375rem; }
 .exits { margin: 1rem 0 1.5rem; border-top: 3px solid var(--ink); }
 .exits div { padding: .7rem 0; border-bottom: 1px solid var(--line); }
@@ -171,7 +201,8 @@ h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-
 footer { padding-block: 1.5rem 3rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
 footer p { max-width: 42rem; margin: 0; }
 footer p + p { margin-top: .75rem; }
-.help { margin: 2.5rem 0 0; font-size: 1.1875rem; }
+.help { max-width: 46rem; margin: 2.5rem 0 0; }
+.next ~ .help:has(~ .group), .note { margin: .75rem 0 0; }
 
 /* The tower. Without script, or with reduced motion, it is simply finished; .live ties it to the scroll. */
 .tower { --w: min(7rem, (100vw - 5.4rem) / 5); --u: 34px; margin-top: clamp(4rem, 10vw, 7rem); padding-block: clamp(3.5rem, 9vw, 6.5rem); background: var(--ink); color: #f4f4ef; }
@@ -205,7 +236,7 @@ footer p + p { margin-top: .75rem; }
 .base { background: #33332f; color: #c9c9c2; }
 .app b { width: 100%; background: var(--yellow); color: var(--ink); font-weight: 800; }
 
-.live { height: 380vh; height: 380svh; margin-bottom: 0; padding: 0; --u: clamp(20px, (100vh - 9rem) / 17, 52px); --u: clamp(20px, (100svh - 9rem) / 17, 52px); }
+.live { height: 300vh; height: 300svh; margin-bottom: 0; padding: 0; --u: clamp(20px, (100vh - 9rem) / 17, 52px); --u: clamp(20px, (100svh - 9rem) / 17, 52px); }
 .live .pin { position: sticky; top: 0; display: grid; align-items: end; height: 100vh; height: 100svh; padding-bottom: 2.5rem; overflow: hidden; }
 .live .view { align-items: center; height: 100%; }
 .live .tale { align-content: center; }
@@ -262,6 +293,26 @@ footer p + p { margin-top: .75rem; }
 .reto li p { margin: .25rem 0 0; }
 .reto .talk { padding: .55rem 1.1rem; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
 
+@media (min-width: 60.01rem) {
+  /* The wheel shares its line with the command, and the demo starts sooner. */
+  header .road { height: 5.5rem; margin-top: -4.6rem; padding-left: calc(50vw + 24rem); pointer-events: none; }
+  #usala { padding-top: 2.5rem; }
+  #usala h2 { max-width: none; font-size: 2.75rem; }
+  #usala .lead { max-width: none; margin-top: .5rem; font-size: 1.125rem; }
+  #usala .tabs { margin-top: 1rem; }
+  #usala .way { padding-top: 1.25rem; }
+}
+@media (min-width: 100rem) and (min-height: 50rem) {
+  .tower { --w: 10rem; }
+  .view { width: 94rem; gap: 4rem; }
+  .live { --u: clamp(20px, (100svh - 7rem) / 16.5, 64px); }
+  .layer { font-size: 1.4rem; padding-inline: 1rem; }
+  .pile span, .pile b { font-size: 1.3rem; }
+  .live .tale b { font-size: 8.5rem; }
+  .live .tale li:last-child b { font-size: 4.6rem; }
+  .live .tale p { max-width: 30rem; font-size: 1.75rem; }
+  .tale h2 { font-size: 4.6rem; }
+}
 /* No room for text and tower side by side: the text goes on top. */
 @media (max-width: 66rem) {
   .view { grid-template-columns: minmax(0, 1fr); }
@@ -273,6 +324,11 @@ footer p + p { margin-top: .75rem; }
 @media (max-width: 40rem) {
   .wide { display: none; }
   .field { flex-direction: column; }
+  .asked nav a:not(.gh) { display: none; }
+  main { padding-top: 1.25rem; }
+  .where { grid-template-columns: minmax(0, 1fr); }
+  .next > button { width: 100%; }
+  .ask .copy { flex-direction: row; align-items: center; }
   .field button { padding: .8rem; }
   input { font-size: 1.0625rem; padding: 1rem; }
   .group li { grid-template-columns: minmax(0, 1fr); }
@@ -286,7 +342,7 @@ footer p + p { margin-top: .75rem; }
   .tree a { grid-template-columns: minmax(0, 1fr); }
   .join .road { padding-left: calc(100vw - 7rem); }
   .way > .how { grid-area: auto; }
-  .copy { flex-direction: column; align-items: stretch; gap: .7rem; }
+  .ways .copy { flex-direction: column; align-items: stretch; gap: .7rem; }
   .copy code { font-size: .8125rem; }
   .layer { padding-inline: .4rem; }
   .play { flex-wrap: wrap; }
