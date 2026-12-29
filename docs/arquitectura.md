@@ -46,7 +46,7 @@ src/
   http/server.ts  local read-only JSON API
   cli/index.ts    commands
 skill/prior-art-check/SKILL.md
-web/              public site in Spanish: local translation, then the same core
+web/              site in Spanish, on the same core. server.ts runs it with local models; worker.ts on Cloudflare with Workers AI (m2m100, bge-m3)
 fixtures/         recorded API responses
 ```
 

@@ -1,5 +1,7 @@
 import { HttpCache } from './cache.ts';
 
+export type Cache = Pick<HttpCache, 'get' | 'set'>;
+
 export class SourceError extends Error {}
 
 /** Fetches JSON; undefined means "not found". Adapters take this so tests can replay fixtures. */
@@ -10,7 +12,7 @@ const PER_HOST = 4;
 /** npm's search limit is tight and trips on bursts. */
 const HOST_LIMITS: Record<string, number> = { 'registry.npmjs.org': 2 };
 
-export function createFetcher(cache = new HttpCache(), doFetch: typeof fetch = fetch, maxWait = 5_000): FetchJson {
+export function createFetcher(cache: Cache = new HttpCache(), doFetch: typeof fetch = (...a) => fetch(...a), maxWait = 5_000): FetchJson {
   const active = new Map<string, number>();
   const waiting = new Map<string, (() => void)[]>();
   const blocked = new Map<string, string>();
@@ -61,7 +63,7 @@ export function createFetcher(cache = new HttpCache(), doFetch: typeof fetch = f
           const hint = host === 'api.github.com' && !process.env.GITHUB_TOKEN ? '; set GITHUB_TOKEN to raise the limit' : '';
           const msg = `${host} rate limit reached${hint}`;
           blocked.set(host, msg);
-          setTimeout(() => blocked.delete(host), 60_000).unref();
+          setTimeout(() => blocked.delete(host), 60_000).unref?.();
           throw new SourceError(msg);
         }
       }

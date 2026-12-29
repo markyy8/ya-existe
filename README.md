@@ -2,17 +2,19 @@
 
 **Escribe tu idea y mira qué hay ya hecho, para no empezar de cero.**
 
+### [Pruébala en yaexiste.markyy.dev](https://yaexiste.markyy.dev)
+
 Mucha gente está creando lo mismo a la vez, cada uno por su lado. Esta herramienta busca en GitHub, npm, PyPI, skills.sh y el registro oficial de MCP, y te enseña qué puedes usar ya, qué puedes ampliar y qué falta por hacer.
 
 La idea es sencilla: reutilizar piezas, apoyarnos en el código abierto y dedicar el tiempo a lo que de verdad es nuevo.
 
 Nació en el [Reto X](https://elretox.com) y es de código abierto. [Ayúdanos a mejorarla](CONTRIBUTING.md).
 
-## Pruébala
+## Úsala en tu ordenador
 
 Necesitas [Node](https://nodejs.org) 22.18 o posterior.
 
-### La web, en tu ordenador
+### La web
 
 ```bash
 git clone https://github.com/markyy8/ya-existe.git
@@ -60,14 +62,14 @@ npx prior-art-check find "book a Renfe train"                    # algo que lo h
 | `src/sources` | Un archivo por cada catálogo |
 | `src/library` | Índice de tus propios proyectos, guardado en tu ordenador |
 | `src/cli`, `src/mcp`, `src/http` | Terminal, agentes y API local |
-| `web` | La web en español |
+| `web` | La web en español. `server.ts` la abre en tu ordenador y `worker.ts` en Cloudflare |
 | `skill` | Instrucciones para el agente |
 
 Más detalle en [docs/arquitectura.md](docs/arquitectura.md).
 
 ## In English
 
-Check what already exists before you build. Searches GitHub, npm, PyPI, skills.sh and the MCP Registry, from your agent (MCP), your terminal or a local website. Run `npx prior-art-check --help` to start. Issues and pull requests in English are welcome.
+Check what already exists before you build. Searches GitHub, npm, PyPI, skills.sh and the MCP Registry, from your agent (MCP), your terminal or the [website](https://yaexiste.markyy.dev). Run `npx prior-art-check --help` to start. Issues and pull requests in English are welcome.
 
 ## Licencia
 

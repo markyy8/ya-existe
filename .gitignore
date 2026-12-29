@@ -5,3 +5,5 @@ dist/
 !.env.example
 *.db
 .DS_Store
+.wrangler/
+.dev.vars

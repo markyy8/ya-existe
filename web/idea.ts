@@ -27,11 +27,10 @@ export type Match = {
 };
 export type IdeaResult = { idea: string; english: string; matches: Match[]; incomplete: string[] };
 
-/** Calibrated by hand on Spanish ideas. */
-export const RELATED = 0.42;
-export const CLOSE = 0.6;
-/** Naming the same brand is already half the match, so ask for less. */
-const RELATED_BRAND = 0.35;
+/** Lowest similarity to show a result, and to call it close. Each sentence model needs its own. */
+export type Cutoffs = { related: number; close: number; /** Naming the same brand is already half the match. */ brand: number };
+/** For the local model. Calibrated by hand on Spanish ideas. */
+export const LOCAL: Cutoffs = { related: 0.42, close: 0.6, brand: 0.35 };
 
 const dot = (a: Float32Array, b: Float32Array) => a.reduce((sum, x, i) => sum + x * b[i]!, 0);
 /** npm sometimes returns a README's first badge as the description. */
@@ -42,7 +41,7 @@ const textOf = (c: Candidate) => {
   return c.source === 'skills' && c.description.startsWith('Agent skill from') ? name : `${name}. ${c.description}`;
 };
 
-export async function lookUp(idea: string, fetchJson: FetchJson, models: Models): Promise<IdeaResult> {
+export async function lookUp(idea: string, fetchJson: FetchJson, models: Models, cut = LOCAL): Promise<IdeaResult> {
   let english = idea;
   if (needsTranslation(idea)) {
     english = await models.translate().then((t) => t(idea)).catch(() => idea);
@@ -64,7 +63,7 @@ export async function lookUp(idea: string, fetchJson: FetchJson, models: Models)
     const v = vectors?.[i + 2];
     const similarity = v ? Math.max(dot(vectors![0]!, v), dot(vectors![1]!, v)) : c.relevance * 0.6;
     const rank = 0.5 * similarity + 0.3 * c.relevance + 0.2 * c.quality;
-    return { c, similarity, rank, keep: insist ? onBrand(c) && similarity >= RELATED_BRAND : similarity >= RELATED };
+    return { c, similarity, rank, keep: insist ? onBrand(c) && similarity >= cut.brand : similarity >= cut.related };
   });
   const matches = scored
     .filter((s) => s.keep)
@@ -74,7 +73,7 @@ export async function lookUp(idea: string, fetchJson: FetchJson, models: Models)
       const { stars, weeklyDownloads, lastActivity, license } = c.evidence;
       return {
         name: c.name, url: c.url, description: plain(c.description), kind: c.kind, use: USE[c.kind],
-        close: similarity >= CLOSE, similarity: Math.round(similarity * 100) / 100,
+        close: similarity >= cut.close, similarity: Math.round(similarity * 100) / 100,
         install: c.install, stars, weeklyDownloads, lastActivity, license,
       };
     });
