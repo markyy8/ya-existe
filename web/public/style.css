@@ -75,16 +75,34 @@ h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-
 .copy { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding: .8rem 1rem; border-radius: 10px; background: var(--ink); color: #fff; }
 .copy code { padding: 0; background: none; }
 .copy button { flex: none; padding: .35rem .75rem; border: 0; border-radius: 6px; background: var(--yellow); color: var(--ink); font-size: .9375rem; font-weight: 600; }
-.stage { min-height: 27rem; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
+.stage { position: relative; min-height: 27rem; border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; }
 .stage p { margin: 0; overflow-wrap: anywhere; }
 .rest { visibility: hidden; }
 [data-step] { transition: opacity .35s, transform .35s cubic-bezier(.2, .8, .2, 1); }
 .off { opacity: 0; transform: translateY(10px); }
 .chat { display: flex; flex-direction: column; gap: .8rem; padding: 1.25rem; }
 .stage .me { align-self: flex-end; max-width: 85%; padding: .7rem 1rem; border-radius: 14px 14px 3px 14px; background: var(--yellow); font-weight: 500; }
-.stage .call { display: flex; align-items: center; gap: .6rem; }
+.stage .call { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem .6rem; align-items: center; font-weight: 600; }
 .call .wheel { width: 1.7rem; margin: 0; stroke-width: 9; }
 .rolling .call .wheel { animation: spin .9s linear infinite; }
+.call ul { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; font-size: .9375rem; }
+.call li { padding: .15rem .6rem; border: 2px solid var(--ink); border-radius: 6px; background: var(--yellow); transition: background .2s, border-color .2s, color .2s; }
+.call li.off { opacity: 1; transform: none; border-color: var(--line); background: none; color: var(--soft); }
+.chat .found { margin: 0; padding: 0; border: 0; list-style: none; }
+.chat .found li { padding: .1rem 0 .1rem .9rem; border-left: 3px solid var(--ink); }
+.picks span { display: inline-block; padding: .4rem .9rem; border: 2px solid var(--ink); border-radius: 8px; font-weight: 600; transition: background .15s, color .15s; }
+.stage .picks { display: flex; flex-wrap: wrap; gap: .5rem; }
+.picks .chosen { background: var(--ink); color: #fff; }
+.chat .box { margin-top: auto; background: var(--paper); transition: transform .6s cubic-bezier(.3, .7, .2, 1); }
+/* Starts at the top, where people are looking, and drops into place when the message is sent. */
+.typing .box { transform: translateY(var(--up)); transition: none; }
+.say { flex: 1; min-width: 0; overflow: hidden; color: #6f6f6a; white-space: nowrap; }
+.typing .say { color: var(--ink); }
+.typing .say::after, .playing [data-type]::after { content: ''; display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; background: currentColor; vertical-align: -.18em; }
+.playing [data-type]:has(.rest)::after { display: none; }
+.pressed { scale: .94; }
+.cursor { position: absolute; left: 0; top: 0; width: 1.6rem; fill: var(--ink); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; opacity: 0; transform: translate(60%, 420px); transition: transform .7s cubic-bezier(.3, .7, .2, 1), opacity .25s; pointer-events: none; }
+.pointing .cursor { opacity: 1; }
 @keyframes spin { to { transform: rotate(1turn); } }
 .found { padding-left: .9rem; border-left: 3px solid var(--ink); }
 .found p + p { margin-top: .2rem; }
@@ -92,7 +110,7 @@ h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-
 .stage .it { max-width: 92%; padding: .7rem 1rem; border-radius: 14px 14px 14px 3px; background: #f1f1ec; }
 .site .top { padding: 1.1rem 1.25rem 0; background: var(--yellow); }
 .box { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .35rem .35rem .35rem .9rem; border: 3px solid var(--ink); border-radius: 12px; background: var(--paper); }
-.box i { padding: .45rem .9rem; border-radius: 7px; background: var(--ink); color: #fff; font-style: normal; font-weight: 600; }
+.box i { flex: none; transition: scale .12s; padding: .45rem .9rem; border-radius: 7px; background: var(--ink); color: #fff; font-style: normal; font-weight: 600; }
 .site .road { height: 56px; margin: .7rem -1.25rem 0; padding-left: 1.25rem; }
 .site .wheel { width: 48px; margin-top: 8px; }
 .site.rolling .wheel { animation: cross 1.7s linear; }
@@ -100,7 +118,7 @@ h3 { margin: 0; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-
 .held .wheel { animation-play-state: paused !important; }
 .site .big { padding: 1.1rem 1.25rem .3rem; font-size: 1.6rem; font-weight: 800; line-height: 1.1; letter-spacing: -.025em; }
 .site .found { margin: .85rem 1.25rem 0; }
-.site .found:last-child { margin-bottom: 1.25rem; }
+.site { padding-bottom: 1.25rem; }
 .term { padding: 1.25rem; background: var(--ink); color: #deded8; font: .875rem/1.55 ui-monospace, Consolas, monospace; }
 .stage.term p { white-space: pre-wrap; }
 .term p + p { margin-top: .9rem; }

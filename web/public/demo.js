@@ -37,34 +37,111 @@ function typed(node) {
 }
 
 function finish(stage) {
-  stage.classList.remove('playing', 'rolling');
-  for (const n of stage.querySelectorAll('[data-step]')) n.classList.remove('off');
+  stage.classList.remove('playing', 'rolling', 'typing', 'pointing');
+  for (const n of stage.querySelectorAll('.off')) n.classList.remove('off');
   for (const n of stage.querySelectorAll('[data-type]')) typed(n)(Infinity);
+  const say = stage.querySelector('.say');
+  if (say) say.textContent = say.dataset.idle ?? say.textContent;
+  stage.querySelector('.picks span')?.classList.add('chosen');
 }
 
-async function scene(stage, tick) {
-  const steps = [...stage.querySelectorAll('[data-step]')];
-  const line = stage.querySelector('[data-type]');
-  const write = typed(line);
-  const own = line.closest('[data-step]');
-  stage.classList.add('playing');
-  steps.forEach((s) => s.classList.toggle('off', s !== own));
-  write(0);
-  await tick(500);
-  for (let n = 1; n <= line.dataset.text.length; n++) {
-    write(n);
+const show = (n) => n.classList.remove('off');
+
+/** Moves the pointer onto something in the scene and presses it. */
+async function press(stage, target, tick) {
+  const cursor = stage.querySelector('.cursor');
+  const box = stage.getBoundingClientRect();
+  const at = target.getBoundingClientRect();
+  cursor.style.transform = `translate(${at.left - box.left + at.width * 0.6}px, ${at.top - box.top + at.height * 0.45}px)`;
+  stage.classList.add('pointing');
+  await tick(750);
+  target.classList.add('pressed');
+  await tick(180);
+  target.classList.remove('pressed');
+}
+
+async function write(put, length, tick) {
+  for (let n = 0; n <= length; n++) {
+    put(n);
     await tick(34);
   }
-  await tick(350);
-  stage.classList.add('rolling');
-  const rest = steps.filter((s) => s !== own);
-  if (rest[0].classList.contains('call')) rest.shift().classList.remove('off');
-  await tick(1700);
-  stage.classList.remove('rolling');
-  for (const s of rest) {
-    s.classList.remove('off');
-    await tick(s.classList.contains('it') ? 1300 : 650);
-  }
+}
+
+const SCENES = {
+  async chat(stage, tick) {
+    const $ = (s) => stage.querySelector(s);
+    const say = $('.say');
+    const chips = [...stage.querySelectorAll('.call li')];
+    say.dataset.idle ??= say.textContent;
+    chips.forEach((c) => c.classList.add('off'));
+    $('.picks span').classList.remove('chosen');
+    stage.style.setProperty('--up', `${20 - $('.box').offsetTop}px`);
+    stage.classList.add('typing');
+    const text = $('.me').textContent;
+    await write((n) => {
+      say.textContent = text.slice(0, n);
+      say.scrollLeft = say.scrollWidth;
+    }, text.length, tick);
+    await press(stage, $('.box i'), tick);
+    say.textContent = say.dataset.idle;
+    say.scrollLeft = 0;
+    stage.classList.remove('typing', 'pointing');
+    show($('.me'));
+    await tick(500);
+    show($('.call'));
+    stage.classList.add('rolling');
+    for (const c of chips) {
+      await tick(380);
+      show(c);
+    }
+    await tick(400);
+    stage.classList.remove('rolling');
+    for (const r of stage.querySelectorAll('.found li')) {
+      show(r);
+      await tick(280);
+    }
+    await tick(300);
+    show($('.it'));
+    await tick(1500);
+    show($('.picks'));
+    await tick(500);
+    await press(stage, $('.picks span'), tick);
+    $('.picks span').classList.add('chosen');
+    await tick(450);
+    show($('.last'));
+  },
+  async site(stage, tick) {
+    const line = stage.querySelector('[data-type]');
+    await write(typed(line), line.dataset.text.length, tick);
+    await press(stage, stage.querySelector('.box i'), tick);
+    stage.classList.remove('pointing');
+    stage.classList.add('rolling');
+    await tick(1700);
+    stage.classList.remove('rolling');
+    for (const s of stage.querySelectorAll('[data-step]')) {
+      show(s);
+      await tick(450);
+    }
+  },
+  async term(stage, tick) {
+    const line = stage.querySelector('[data-type]');
+    await write(typed(line), line.dataset.text.length, tick);
+    await tick(900);
+    for (const s of stage.querySelectorAll('[data-step]')) {
+      show(s);
+      await tick(350);
+    }
+  },
+};
+
+async function scene(stage, tick) {
+  finish(stage);
+  stage.classList.add('playing');
+  for (const s of stage.querySelectorAll('[data-step]')) s.classList.add('off');
+  for (const n of stage.querySelectorAll('[data-type]')) typed(n)(0);
+  await tick(500);
+  await SCENES[Object.keys(SCENES).find((k) => stage.classList.contains(k))](stage, tick);
+  await tick(400);
   finish(stage);
 }
 
