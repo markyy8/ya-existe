@@ -167,7 +167,7 @@ Remote MCP in `.vscode/mcp.json`:
 
 ### Make your agent check automatically (skill)
 
-Copy [`skill/ya-existe`](skill/ya-existe) into `~/.claude/skills/ya-existe` (or your agent's skills folder) so it checks before writing code, presents evidence, and writes a report to `docs/prior-art.md` (see [docs/ejemplo-informe.md](docs/ejemplo-informe.md)).
+Run `npx skills add markyy8/ya-existe` to install [the skill](integrations/claude-code/skills/ya-existe/SKILL.md). Your agent then checks before writing code, presents evidence, and writes a report to `docs/prior-art.md` (see [docs/ejemplo-informe.md](docs/ejemplo-informe.md)).
 
 ### More integrations
 
@@ -212,7 +212,7 @@ The local API serves `GET /check?q=`, `GET /find?q=`, and `GET /blocks?q=` on `1
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/flow-en-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/img/flow-en-light.png">
-    <img alt="Architecture overview: input from web, MCP, CLI, or local API goes to the no-LLM core, which queries GitHub, npm, PyPI, skills.sh, MCP Registry, and your own local library in parallel, returning ranked candidates with evidence." src="docs/img/flow-en-light.png" width="100%">
+    <img alt="Architecture overview: input from web, MCP, CLI, or local API goes to the no-LLM core, which queries GitHub, npm, PyPI, skills.sh, MCP Registry, Reto X, the community list, and your own local library in parallel, returning ranked candidates with evidence." src="docs/img/flow-en-light.png" width="100%">
   </picture>
 </div>
 

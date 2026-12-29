@@ -38,7 +38,7 @@ type Opts = { also?: string[]; kind?: Kind[]; limit?: number; json?: boolean };
 const asked = (idea: string, o: Opts) => ({ lang: langOf(idea, systemLang()), rephrased: !!o.also });
 const toOptions = (o: Opts, limit: number) => ({ phrasings: o.also, kinds: o.kind, limit: o.limit ?? limit });
 
-const program = new Command('ya-existe').description('Check what already exists before you build').version('0.2.0')
+const program = new Command('ya-existe').description('Check what already exists before you build').version('0.2.1')
   .showHelpAfterError('Try: ya-existe check "app to split expenses with friends"');
 
 program

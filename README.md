@@ -167,7 +167,7 @@ Con el MCP remoto, en `.vscode/mcp.json`:
 
 ### Que el agente mire sin que se lo pidas (skill)
 
-Si copias la carpeta [`skill/ya-existe`](skill/ya-existe) en `~/.claude/skills/ya-existe` (o en la carpeta de skills de tu agente), comprobará qué existe antes de ponerse a programar, te enseñará los enlaces y podrá guardar el resumen en `docs/prior-art.md` (mira un ejemplo en [docs/ejemplo-informe.md](docs/ejemplo-informe.md)).
+Instala [la skill](integrations/claude-code/skills/ya-existe/SKILL.md) con `npx skills add markyy8/ya-existe`. Tu agente comprobará qué existe antes de ponerse a programar, te enseñará los enlaces y podrá guardar el resumen en `docs/prior-art.md` (mira un ejemplo en [docs/ejemplo-informe.md](docs/ejemplo-informe.md)).
 
 ### Más integraciones
 
@@ -230,7 +230,7 @@ Abre `http://127.0.0.1:4178` y escribe tu idea en español. La primera búsqueda
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/img/flujo-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="docs/img/flujo-light.png">
-    <img alt="Flujo interno: tu idea entra desde la web, MCP, CLI o API; el núcleo sin LLM consulta GitHub, npm, PyPI, skills.sh, el registro MCP y tus propios proyectos en paralelo; devuelve candidatos ordenados con enlace, estrellas o descargas, última actividad y licencia." src="docs/img/flujo-light.png" width="100%">
+    <img alt="Flujo interno: tu idea entra desde la web, MCP, CLI o API; el núcleo sin LLM consulta GitHub, npm, PyPI, skills.sh, el registro MCP, el Reto X, la lista de la comunidad y tus propios proyectos en paralelo; devuelve candidatos ordenados con enlace, estrellas o descargas, última actividad y licencia." src="docs/img/flujo-light.png" width="100%">
   </picture>
 </div>
 
@@ -249,9 +249,8 @@ Abre `http://127.0.0.1:4178` y escribe tu idea en español. La primera búsqueda
 | `src/library` | Índice local de tus propios proyectos y módulos reutilizables |
 | `src/cli`, `src/mcp`, `src/http` | Interfaz de terminal, servidor MCP (`stdio`) y API JSON local |
 | `web` | Web en español (`server.ts` en local, `worker.ts` en Cloudflare) |
-| `skill` | Instrucciones para que el agente compruebe antes de construir |
 | `community` | Las herramientas que propone la gente y los proyectos del Reto X |
-| `integrations` | Plugin de Claude Code, extensión de navegador y GitHub Action |
+| `integrations` | Plugin de Claude Code con la skill, extensión de navegador y GitHub Action |
 
 Tienes el detalle técnico completo en [docs/arquitectura.md](docs/arquitectura.md).
 

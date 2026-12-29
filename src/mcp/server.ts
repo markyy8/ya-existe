@@ -17,7 +17,7 @@ const json = (data: unknown) => ({ content: [{ type: 'text' as const, text: JSON
 
 /** Without a library (the public server), only the tools that need nothing of the user's are offered. */
 export function createServer(deps: Deps): McpServer {
-  const about = { name: 'ya-existe', title: '¿Ya existe?', version: '0.2.0' };
+  const about = { name: 'ya-existe', title: '¿Ya existe?', version: '0.2.1' };
   const server = new McpServer(about, { instructions: INSTRUCTIONS });
   const { library } = deps;
   const remote = { readOnlyHint: true, openWorldHint: true };

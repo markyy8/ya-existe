@@ -66,7 +66,7 @@ src/
   mcp/server.ts   tool definitions
   http/server.ts  local read-only JSON API
   cli/index.ts    commands
-skill/ya-existe/SKILL.md
+integrations/claude-code/skills/ya-existe/SKILL.md  what the agent follows
 web/              site in Spanish, on the same core. server.ts runs it with local models; worker.ts on Cloudflare with Workers AI (m2m100, bge-m3)
                   mcp.ts is the remote MCP, translate.ts the way ideas are translated
 community/        tools.json, the list anyone can add to

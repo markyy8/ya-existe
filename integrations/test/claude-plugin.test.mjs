@@ -23,7 +23,7 @@ describe('Claude Code plugin and marketplace', () => {
     expect(existsSync(resolve(ROOT, entry.source, '.claude-plugin/plugin.json'))).toBe(true);
   });
 
-  test('plugin manifest, MCP config, command, skill and icon are consistent', () => {
+  test('plugin manifest, MCP config, skill and icon are consistent', () => {
     const plugin = readJson('integrations/claude-code/.claude-plugin/plugin.json');
     const mcp = readJson('integrations/claude-code/.mcp.json');
     expect(plugin.name).toBe('ya-existe');
@@ -32,8 +32,7 @@ describe('Claude Code plugin and marketplace', () => {
       command: 'npx',
       args: ['-y', 'ya-existe', 'mcp'],
     });
-    expect(readFileSync(resolve(ROOT, 'integrations/claude-code/commands/ya-existe.md'), 'utf8')).toContain('$ARGUMENTS');
-    expect(readFileSync(resolve(ROOT, 'integrations/claude-code/skills/comprobar/SKILL.md'), 'utf8')).toContain('name: comprobar');
+    expect(readFileSync(resolve(ROOT, 'integrations/claude-code/skills/ya-existe/SKILL.md'), 'utf8')).toContain('name: ya-existe');
     expect(pngSize('integrations/claude-code/.claude-plugin/icon.png')).toEqual({ width: 512, height: 512 });
   });
 });

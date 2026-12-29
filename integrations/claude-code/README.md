@@ -1,6 +1,6 @@
 # Plugin para Claude Code
 
-Instala en un paso el servidor MCP `ya-existe`, la skill y el comando `/ya-existe:ya-existe`.
+Instala en un paso el servidor MCP `ya-existe` y la skill, que también se usa a mano con `/ya-existe:ya-existe`.
 
 ```bash
 claude plugin marketplace add markyy8/ya-existe

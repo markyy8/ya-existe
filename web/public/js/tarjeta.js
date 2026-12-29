@@ -43,7 +43,7 @@ const factsOf = (m) => [
   m.language,
   // An archived project may have a recent date and still be over.
   !m.archived && when('Activo en', m.lastActivity),
-  when('Probado en', m.checked),
+  when('Revisado en', m.checked),
   licenceText(m.license),
 ].filter(Boolean);
 
