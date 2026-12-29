@@ -1,5 +1,5 @@
 /** Turns an answer from the API into what is seen under the search box. */
-import { copyButton, el, https, link } from './elementos.js';
+import { copyButton, copyIcon, el, https, icon, link } from './elementos.js';
 import { agentText } from './para-agente.js';
 import { retoBlock } from './reto-x.js';
 import { card } from './tarjeta.js';
@@ -48,7 +48,7 @@ function translation(english, searchAgain) {
     searchAgain(input.value.trim());
   };
   return el('details', { className: 'peek' },
-    el('summary', {}, 'Hemos buscado: ', el('b', { textContent: english, lang: 'en' }), '. ', el('u', { textContent: 'Corregir' })),
+    el('summary', {}, icon('search'), el('b', { textContent: english, lang: 'en' }), ' ', el('u', { textContent: 'Corregir' })),
     form,
   );
 }
@@ -61,7 +61,7 @@ function summary(idea, matches, silent) {
   if (close === 1) {
     return {
       verdict: 'Hay un proyecto muy parecido.',
-      advice: 'Pruébalo y dedica tu tiempo a lo que le falta.',
+      advice: 'Pruébalo antes de empezar.',
       post: `Mi idea: "${quoted}". Ya hay un proyecto muy parecido, así que no empiezo de cero.`,
       missing: '¿Falta algo o sobra algo?',
     };
@@ -69,7 +69,7 @@ function summary(idea, matches, silent) {
   if (close) {
     return {
       verdict: `Hay ${close} proyectos muy parecidos.`,
-      advice: 'Pruébalos y dedica tu tiempo a lo que les falta.',
+      advice: 'Pruébalos antes de empezar.',
       post: `Mi idea: "${quoted}". Ya hay ${close} proyectos muy parecidos, así que no empiezo de cero.`,
       missing: '¿Falta algo o sobra algo?',
     };
@@ -78,7 +78,7 @@ function summary(idea, matches, silent) {
   if (weak) {
     return {
       verdict: weak === 1 ? 'Ya hay uno muy parecido.' : `Ya hay ${weak} muy parecidos.`,
-      advice: 'Se usan poco o llevan tiempo parados. Quizá puedas retomar uno en vez de empezar otro.',
+      advice: weak === 1 ? 'Poco usado o parado. ¿Y si lo retomas?' : 'Poco usados o parados. ¿Y si retomas uno?',
       post: `Mi idea: "${quoted}". Ya la ha empezado alguien, así que no empiezo de cero.`,
       missing: '¿Sabes de alguno mejor?',
     };
@@ -87,7 +87,7 @@ function summary(idea, matches, silent) {
   if (matches.length) {
     return {
       verdict: 'Nada igual, pero no empiezas de cero.',
-      advice: 'Estos proyectos resuelven una parte o algo cercano.',
+      advice: 'Esto resuelve una parte.',
       post,
       missing: '¿Sabes de algo que se parezca más?',
     };
@@ -96,17 +96,23 @@ function summary(idea, matches, silent) {
   if (silent) {
     return {
       verdict: 'Ahora mismo no lo sabemos.',
-      advice: 'Hay muchas búsquedas a la vez. Espera un minuto y vuelve a buscar.',
+      advice: 'Hay muchas búsquedas a la vez. Prueba en un minuto.',
       post,
       missing: '¿Conoces algo parecido?',
     };
   }
   return {
     verdict: 'No hemos encontrado nada parecido.',
-    advice: 'Puede que sea nueva. Prueba también a describirla con otras palabras.',
+    advice: 'Puede que sea nueva. Prueba con otras palabras.',
     post,
     missing: '¿Sabes de algo que debería haber salido?',
   };
+}
+
+function iconLink(url, sign, label) {
+  const a = Object.assign(link(url, '', 'icon'), { title: label, ariaLabel: label });
+  a.append(icon(sign));
+  return a;
 }
 
 function shareLinks(idea, post) {
@@ -116,9 +122,9 @@ function shareLinks(idea, post) {
   if (https(location.href)) onX.searchParams.set('url', location.href);
   const google = `https://www.google.com/search?q=${encodeURIComponent(idea)}`;
   return el('p', { className: 'share' },
-    link(onX.href, 'Compartir en X'),
-    copyButton(location.href, 'Copiar enlace'),
-    link(google, 'Buscar en Google'),
+    iconLink(onX.href, 'x', 'Compartir en X'),
+    copyIcon(location.href, 'Copiar enlace', 'link'),
+    Object.assign(link(google, 'Google'), { ariaLabel: 'Buscar en Google' }),
   );
 }
 
@@ -135,11 +141,7 @@ export function reportUrl(idea) {
 }
 
 const report = (idea, question) =>
-  el('p', { className: 'help' },
-    `${question} `,
-    link(reportUrl(idea), 'Cuéntanos esta búsqueda'),
-    '. Se abre un formulario público de GitHub con tu idea ya escrita, y no se envía hasta que tú quieras.',
-  );
+  el('p', { className: 'help' }, `${question} `, link(reportUrl(idea), 'Cuéntanoslo en GitHub'));
 
 /** `searchAgain` receives the idea in English, as the reader corrects it. */
 export function showResults(place, { idea, english, matches, incomplete = [], retoX }, searchAgain) {
@@ -158,18 +160,12 @@ export function showResults(place, { idea, english, matches, incomplete = [], re
       forAgent && copyButton(forAgent, 'Pasar a mi agente', 'Copiado. Pégalo en tu agente'),
       shareLinks(idea, post),
     ),
-    forAgent && el('details', { className: 'peek' },
-      el('summary', { textContent: 'Ver el texto para tu agente' }),
-      el('pre', { textContent: forAgent, tabIndex: 0 }),
-    ),
     english && english.toLowerCase() !== idea.toLowerCase() && translation(english, searchAgain),
     silent && el('p', { className: 'note', textContent: `No ${incomplete.length === 1 ? 'ha' : 'han'} respondido ${silent}. Prueba en un minuto.` }),
-    // With nothing close, telling us is the most useful thing left to do, so it goes first.
-    !anyClose && report(idea, missing),
     neighbourFirst && retoBlock(retoX),
     matches.length > 0 && list(matches),
     !neighbourFirst && retoBlock(retoX),
-    anyClose && report(idea, missing),
+    report(idea, missing),
   ].filter(Boolean));
   // A screen reader reads the verdict, and the keyboard goes on from here.
   heading.focus({ preventScroll: true });

@@ -120,7 +120,7 @@ test('people from Reto X: text stays text, links are https and odd users are lef
     { name: '<b>Malo</b>', user: 'luis', url: 'javascript:alert(1)', summary: '', post: 'data:text/html,x' },
   ]));
   expect(nodes.filter((n) => n.tag === 'a').map((n) => n.href)).toEqual([
-    'https://repasa.example/', 'https://x.com/ana', 'https://x.com/ana', 'https://x.com/luis', 'https://x.com/luis',
+    'https://repasa.example/', 'https://x.com/ana', 'https://x.com/luis',
   ]);
   expect(nodes.some((n) => n.textContent === '<img src=x onerror=alert(1)>')).toBe(true);
   expect(nodes.some((n) => 'innerHTML' in n || n.tag === 'img')).toBe(false);
@@ -145,27 +145,27 @@ test('a card shows what the API sends, puts up with missing fields and links onl
   vi.stubGlobal('document', { createElement: (tag: string) => new Node(tag) });
   const { card } = await load('tarjeta');
   const text = (nodes: Node[]) => nodes.map((n) => n.textContent).filter(Boolean);
-  const links = (nodes: Node[]) => nodes.filter((n) => n.tag === 'a').map((n) => `${n.textContent} ${n.href}`);
+  const links = (nodes: Node[]) => nodes.filter((n) => n.tag === 'a').map((n) => `${n.title ?? n.textContent} ${n.href}`);
 
   const whole = all(card({
     name: 'ana/gastos', url: 'https://github.com/ana/gastos', homepage: 'https://gastos.example', stars: 0, installs: 12, language: 'Go',
-    openIssues: 3, license: 'NOASSERTION', lastActivity: '2026-12-01', checked: '2026-12-29', ways: ['use', 'fork', 'nuevo'],
+    openIssues: 3, license: 'NOASSERTION', lastActivity: '2026-12-01', checked: '2026-12-29',
   }));
   expect(text(whole)).toEqual(expect.arrayContaining([
-    'GitHub', 'De la comunidad', '0 estrellas', '12 instalaciones', 'Go', 'Licencia: revisar', 'Activo en dic 2026', 'Puedes usarlo o adaptarlo.',
+    'GitHub', 'De la comunidad', '0', ' estrellas', '12', ' instalaciones', 'Go', 'Licencia: revisar', 'dic 2026', ' (último cambio)',
   ]));
   expect(links(whole)).toEqual([
     'ana/gastos https://github.com/ana/gastos', 'Abrir web https://gastos.example/',
-    'Ver código https://github.com/ana/gastos', 'Colaborar (3 temas abiertos) https://github.com/ana/gastos/issues',
+    'Colaborar (3 temas abiertos) https://github.com/ana/gastos/issues',
   ]);
 
   const archived = all(card({ name: 'a/b', url: 'https://github.com/a/b', archived: true, lastActivity: '2026-12-01' }));
   expect(text(archived)).toContain('Archivado');
-  expect(text(archived).join()).not.toMatch(/Activo|Colaborar/);
+  expect(text(archived).join()).not.toMatch(/último cambio|Colaborar/);
 
   const bare = all(card({ name: '<b>x</b>', url: 'javascript:alert(1)', homepage: 'http://x.example', lastActivity: 'ayer' }));
   expect(links(bare)).toEqual([]);
-  expect(text(bare)).toEqual(['Sin licencia indicada']);
+  expect(text(bare)).toEqual(['Sin licencia']);
 });
 
 test('reporting a failed search only fills in the form', async () => {

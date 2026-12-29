@@ -1,5 +1,5 @@
 /** People from the same challenge who are working on something close to the idea. */
-import { el, githubRepo, https, link, linkOrText, projectLinks } from './elementos.js';
+import { el, githubRepo, https, icon, link, linkOrText, projectLinks } from './elementos.js';
 
 /** Keeps whoever has a name and a user that can exist on X: the rest cannot be linked. */
 function valid(list) {
@@ -13,8 +13,9 @@ function valid(list) {
 const NOT_YET = { 'en desarrollo': 'En desarrollo', 'lista de espera': 'Lista de espera', 'no responde': 'Su web no responde' };
 
 function person({ name, user, url, summary, post, repo, status }) {
-  const profile = `https://x.com/${user}`;
-  const postUrl = https(post);
+  // Their post is the natural place to answer.
+  const talk = Object.assign(link(https(post) ?? `https://x.com/${user}`, '', 'talk'), { ariaLabel: `Hablar con @${user} en X` });
+  talk.append(icon('x'), `@${user}`);
   return el('li', {},
     el('div', {},
       el('div', { className: 'name' },
@@ -22,10 +23,9 @@ function person({ name, user, url, summary, post, repo, status }) {
         NOT_YET[status] && el('span', { className: 'tag old', textContent: NOT_YET[status] }),
       ),
       summary && el('p', { textContent: summary }),
-      el('p', {}, 'De ', link(profile, `@${user}`), postUrl && ' · ', postUrl && link(postUrl, 'Ver su publicación')),
       projectLinks({ name, repo: githubRepo(repo) ?? githubRepo(url) }),
     ),
-    link(profile, `Hablar con @${user}`, 'talk'),
+    talk,
   );
 }
 
@@ -34,8 +34,7 @@ export function retoBlock(list) {
   const people = valid(list);
   if (!people.length) return undefined;
   return el('section', { className: 'reto' },
-    el('h2', { textContent: 'Gente del Reto X que está en algo parecido' }),
-    el('p', { textContent: 'Escríbeles. A lo mejor podéis juntaros, repartiros el trabajo o aprovechar algo que ya tienen hecho.' }),
+    el('h2', { textContent: 'También en el Reto X' }),
     el('ul', {}, ...people.map(person)),
   );
 }
