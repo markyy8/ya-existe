@@ -1,0 +1,154 @@
+/* Colours, letter and pieces shared by the whole page. Loaded first. */
+@font-face {
+  font-family: Bricolage;
+  src: url(/bricolage.woff2) format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --yellow: #ffd400;
+  --ink: #141414;
+  --soft: #5c5c58;
+  --line: #dcdcd6;
+  --paper: #fff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 Bricolage, system-ui, sans-serif;
+}
+
+.wrap { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
+
+a { color: inherit; text-underline-offset: .18em; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The road runs edge to edge in 100vw, which also counts a classic scrollbar. */
+header, .join { overflow-x: clip; }
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.road {
+  height: 88px;
+  margin-top: 2rem;
+  overflow: hidden;
+  border-bottom: 3px solid var(--ink);
+}
+
+.wheel {
+  display: block;
+  width: 76px;
+  margin-top: 12px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+
+[hidden] { display: none !important; }
+
+summary { padding-block: .3rem; cursor: pointer; }
+
+code {
+  min-width: 0;
+  padding: .35rem .6rem;
+  border-radius: 6px;
+  background: #f1f1ec;
+  font: .875rem/1.4 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.part { padding-block: clamp(3.5rem, 9vw, 6.5rem) 0; }
+.part h2, .ink h2, .join h2 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 1.1rem 0 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+
+.go {
+  display: inline-block;
+  padding: .7rem 1.3rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+}
+.copy code { padding: 0; background: none; }
+.copy button {
+  flex: none;
+  padding: .35rem .75rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@media (max-width: 40rem) {
+  .copy code { font-size: .8125rem; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,216 @@
+/* What a search shows: verdict, text for the agent, groups and people from Reto X. */
+.wait {
+  display: none;
+  align-items: center;
+  gap: .8rem;
+}
+.wait .wheel {
+  flex: none;
+  width: 2.2rem;
+  margin: 0;
+  stroke-width: 9;
+}
+.wait:has(#status:not(:empty)) { display: flex; }
+
+body:not(.searching) .wait .wheel { display: none; }
+
+.searching .wait .wheel { animation: spin .9s linear infinite; }
+
+main { padding-block: 2rem 3rem; min-height: 60vh; }
+
+#status { margin: 0; color: var(--soft); }
+
+.verdict {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.75rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+.advice {
+  max-width: 46rem;
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.5rem;
+}
+.next > button {
+  min-width: 17.5rem;
+  padding: .7rem 1.3rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  margin: 0;
+  font-size: .9rem;
+}
+.share button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.share a, .share button { min-height: 1.6rem; line-height: 1.6rem; }
+
+.peek {
+  margin-top: .4rem;
+  color: var(--soft);
+  font-size: .9375rem;
+}
+.peek pre {
+  max-height: 20rem;
+  margin: .5rem 0 0;
+  padding: 1rem;
+  border-radius: 10px;
+  overflow: auto;
+  background: #f1f1ec;
+  color: var(--ink);
+  font: .8125rem/1.5 ui-monospace, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .1rem .6rem;
+}
+
+.src {
+  padding: 0 .45rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.35rem;
+  white-space: nowrap;
+}
+
+.note { max-width: 42rem; color: var(--soft); }
+
+.group { margin-top: 1.75rem; }
+.reto + .group, .group + .group { margin-top: 3rem; }
+
+.group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+.group li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 11rem;
+  gap: .25rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.group summary { padding-block: .8rem; font-weight: 600; }
+.group details ul { border-top: 1px solid var(--line); }
+.group h3 {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.group p { margin: .25rem 0 0; overflow-wrap: anywhere; }
+
+.facts {
+  margin: 0;
+  padding: 0;
+  color: var(--soft);
+  font-size: .9375rem;
+  line-height: 1.45;
+}
+.facts span { display: block; }
+
+.install {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .75rem;
+}
+.install button {
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  font-size: .9375rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.help { max-width: 46rem; margin: 2.5rem 0 0; }
+
+.next ~ .help:has(~ .group), .note { margin: .75rem 0 0; }
+
+.reto {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: 14px;
+  background: var(--yellow);
+}
+.reto h2 {
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+}
+.reto > p {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 1.125rem;
+}
+.reto ul {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border-top: 3px solid var(--ink);
+  list-style: none;
+}
+.reto li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem 2rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.reto li:last-child { padding-bottom: 0; border: 0; }
+.reto li p { margin: .25rem 0 0; }
+.reto .talk {
+  padding: .55rem 1.1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searching .wait .wheel { animation: none; }
+}
+
+@media (max-width: 40rem) {
+  main { padding-top: 1.25rem; }
+  .next > button { width: 100%; }
+  .group li { grid-template-columns: minmax(0, 1fr); }
+  .facts span { display: inline; margin-right: .9rem; }
+  .reto li { grid-template-columns: minmax(0, 1fr); }
+  .reto .talk { justify-self: start; }
+}
