@@ -26,6 +26,16 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+/** The address when it is a real https one. Anything else is not turned into a link. */
+function https(url) {
+  const u = typeof url === 'string' && URL.canParse(url) ? new URL(url) : undefined;
+  return u?.protocol === 'https:' ? u.href : undefined;
+}
+
+function link(url, textContent, className = '') {
+  return el('a', { href: url, target: '_blank', rel: 'noopener', textContent, className });
+}
+
 function copyButton(text, label) {
   const b = el('button', { type: 'button', textContent: label });
   b.onclick = async () => {
@@ -42,11 +52,10 @@ function row(m) {
     m.lastActivity ? `Activo en ${month.format(new Date(m.lastActivity))}` : '',
     m.license ? `Licencia ${m.license.startsWith('custom') ? 'propia' : m.license}` : 'Sin licencia indicada',
   ].filter(Boolean);
-  const link = el('a', { textContent: m.name, target: '_blank', rel: 'noopener' });
-  if (/^https?:\/\//.test(m.url)) link.href = m.url;
+  const url = https(m.url);
   return el('li', {},
     el('div', {},
-      el('h3', {}, link),
+      el('h3', {}, url ? link(url, m.name) : m.name),
       m.description && el('p', { textContent: m.description }),
       m.install && el('div', { className: 'install' }, el('code', { textContent: m.install }), copyButton(m.install, 'Copiar')),
     ),
@@ -54,7 +63,28 @@ function row(m) {
   );
 }
 
-function show({ idea, matches, incomplete }) {
+/** People from the same challenge working on something close. The field is optional. */
+function retoBlock(list) {
+  const people = (Array.isArray(list) ? list : []).flatMap((p) => {
+    const user = String(p?.user ?? '').replace(/^@/, '');
+    return p?.name && /^\w{1,15}$/.test(user) ? [{ ...p, user }] : [];
+  });
+  if (!people.length) return '';
+  return el('section', { className: 'reto' },
+    el('h2', { textContent: 'Gente del Reto X que está en algo parecido' }),
+    el('p', { textContent: 'Escríbeles. A lo mejor podéis juntaros, repartiros el trabajo o aprovechar algo que ya tienen hecho.' }),
+    el('ul', {}, ...people.map(({ name, user, url, summary, post }) => el('li', {},
+      el('div', {},
+        el('h3', {}, https(url) ? link(https(url), name) : String(name)),
+        summary && el('p', { textContent: summary }),
+        el('p', {}, 'De ', link(`https://x.com/${user}`, `@${user}`), https(post) && ' · ', https(post) && link(https(post), 'Ver su publicación')),
+      ),
+      link(`https://x.com/${user}`, `Hablar con @${user}`, 'talk'),
+    ))),
+  );
+}
+
+function show({ idea, matches, incomplete, retoX }) {
   const close = matches.filter((m) => m.close).length;
   const verdict = close
     ? close === 1 ? 'Hay un proyecto muy parecido.' : `Hay ${close} proyectos muy parecidos.`
@@ -77,6 +107,7 @@ function show({ idea, matches, incomplete }) {
       el('a', { href: web, target: '_blank', rel: 'noopener', textContent: 'Buscar apps en Google' }),
     ),
     incomplete.length ? el('p', { className: 'note', textContent: `Faltan resultados de ${incomplete.map((s) => SOURCES[s] ?? s).join(' y ')}, que no ha respondido a tiempo. Vuelve a buscar en un minuto.` }) : '',
+    retoBlock(retoX),
     ...[['Lo más parecido', matches.filter((m) => m.close)], ...GROUPS.map(([use, title]) => [title, matches.filter((m) => !m.close && m.use === use)])]
       .filter(([, list]) => list.length)
       .map(([title, list]) => el('section', { className: 'group' }, el('h2', { textContent: title }), el('ul', {}, ...list.map(row)))),
@@ -95,9 +126,10 @@ async function search(idea) {
   document.body.classList.toggle('asked', Boolean(idea));
   results.replaceChildren();
   status.textContent = '';
+  document.body.classList.toggle('searching', Boolean(idea));
+  button.disabled = Boolean(idea);
   if (!idea) return;
-  document.body.classList.add('searching');
-  button.disabled = true;
+  scrollTo({ top: 0, behavior: 'instant' });
   status.textContent = 'Buscando en GitHub, npm y otros catálogos…';
   let error = 'La búsqueda ha fallado. Vuelve a probar.';
   try {
@@ -120,6 +152,8 @@ const fromUrl = () => (new URLSearchParams(location.search).get('idea') ?? '').t
 form.onsubmit = (e) => {
   e.preventDefault();
   const idea = input.value.trim();
+  // On a phone the keyboard would stay open on top of the results.
+  input.blur();
   if (idea !== fromUrl()) history.pushState({}, '', `/?idea=${encodeURIComponent(idea)}`);
   search(idea);
 };

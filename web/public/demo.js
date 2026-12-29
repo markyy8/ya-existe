@@ -1,6 +1,9 @@
 /** Plays the examples. The page already holds their final state, so without this script nothing is missing. */
 const tabs = [...document.querySelectorAll('[role=tab]')];
 const play = document.getElementById('play');
+const player = document.getElementById('player');
+const now = document.getElementById('now');
+const bars = document.getElementById('bars');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let run;
 
@@ -18,6 +21,8 @@ function start(stage) {
       if (!me.paused) left -= performance.now() - from;
     }
   };
+  // On a phone the explanation comes next, so the controls go right under the demo.
+  stage.after(player);
   label();
   scene(stage, tick).then(() => {
     me.done = true;
@@ -42,7 +47,25 @@ function finish(stage) {
   for (const n of stage.querySelectorAll('[data-type]')) typed(n)(Infinity);
   const say = stage.querySelector('.say');
   if (say) say.textContent = say.dataset.idle ?? say.textContent;
-  stage.querySelector('.picks span')?.classList.add('chosen');
+  if (stage.matches('.chat')) decide(stage, stage.querySelector('.picks button:last-child'));
+}
+
+/** What the agent answers to each of the four ways out. */
+function decide(stage, pick) {
+  for (const b of stage.querySelectorAll('.picks button')) b.classList.toggle('chosen', b === pick);
+  stage.querySelector('.last').textContent = pick.dataset.reply;
+}
+
+const STEPS = {
+  chat: ['Pides algo a tu agente', 'Mira en todos los catálogos', 'Te cuenta lo que hay', 'Tú decides'],
+  site: ['Escribes tu idea', 'Buscamos en todos los catálogos', 'Ves lo que ya hay hecho'],
+  term: ['Escribes la orden', 'Ves lo que ya hay hecho'],
+};
+const kind = (stage) => Object.keys(STEPS).find((k) => stage.classList.contains(k));
+function at(stage, n) {
+  const steps = STEPS[kind(stage)];
+  now.textContent = steps[n];
+  bars.replaceChildren(...steps.map((_, i) => Object.assign(document.createElement('i'), { className: i <= n ? 'on' : '' })));
 }
 
 const show = (n) => n.classList.remove('off');
@@ -74,7 +97,8 @@ const SCENES = {
     const chips = [...stage.querySelectorAll('.call li')];
     say.dataset.idle ??= say.textContent;
     chips.forEach((c) => c.classList.add('off'));
-    $('.picks span').classList.remove('chosen');
+    $('.picks .chosen').classList.remove('chosen');
+    const pick = $('.picks button:last-child');
     stage.style.setProperty('--up', `${20 - $('.box').offsetTop}px`);
     stage.classList.add('typing');
     const text = $('.me').textContent;
@@ -88,6 +112,7 @@ const SCENES = {
     stage.classList.remove('typing', 'pointing');
     show($('.me'));
     await tick(500);
+    at(stage, 1);
     show($('.call'));
     stage.classList.add('rolling');
     for (const c of chips) {
@@ -96,6 +121,7 @@ const SCENES = {
     }
     await tick(400);
     stage.classList.remove('rolling');
+    at(stage, 2);
     for (const r of stage.querySelectorAll('.found li')) {
       show(r);
       await tick(280);
@@ -104,9 +130,10 @@ const SCENES = {
     show($('.it'));
     await tick(1500);
     show($('.picks'));
+    at(stage, 3);
     await tick(500);
-    await press(stage, $('.picks span'), tick);
-    $('.picks span').classList.add('chosen');
+    await press(stage, pick, tick);
+    decide(stage, pick);
     await tick(450);
     show($('.last'));
   },
@@ -116,8 +143,10 @@ const SCENES = {
     await press(stage, stage.querySelector('.box i'), tick);
     stage.classList.remove('pointing');
     stage.classList.add('rolling');
+    at(stage, 1);
     await tick(1700);
     stage.classList.remove('rolling');
+    at(stage, 2);
     for (const s of stage.querySelectorAll('[data-step]')) {
       show(s);
       await tick(450);
@@ -127,6 +156,7 @@ const SCENES = {
     const line = stage.querySelector('[data-type]');
     await write(typed(line), line.dataset.text.length, tick);
     await tick(900);
+    at(stage, 1);
     for (const s of stage.querySelectorAll('[data-step]')) {
       show(s);
       await tick(350);
@@ -137,10 +167,11 @@ const SCENES = {
 async function scene(stage, tick) {
   finish(stage);
   stage.classList.add('playing');
+  at(stage, 0);
   for (const s of stage.querySelectorAll('[data-step]')) s.classList.add('off');
   for (const n of stage.querySelectorAll('[data-type]')) typed(n)(0);
   await tick(500);
-  await SCENES[Object.keys(SCENES).find((k) => stage.classList.contains(k))](stage, tick);
+  await SCENES[kind(stage)](stage, tick);
   await tick(400);
   finish(stage);
 }
@@ -170,8 +201,22 @@ for (const [i, tab] of tabs.entries()) {
   };
 }
 
+// The four answers are real buttons: pressing one stops the example and shows what comes next.
+for (const b of document.querySelectorAll('.picks button')) {
+  b.onclick = () => {
+    const stage = b.closest('.stage');
+    if (run && !run.done) {
+      run.stop();
+      run.done = true;
+      label();
+      at(stage, 3);
+    }
+    decide(stage, b);
+  };
+}
+
 if (!calm) {
-  play.hidden = false;
+  player.hidden = false;
   play.onclick = () => {
     if (!run || run.done) return start(stageOf(current()));
     run.paused = !run.paused;
@@ -187,14 +232,38 @@ if (!calm) {
   seen.observe(document.querySelector('.stage'));
 }
 
-// Three separate apps come together when the section is reached.
-const apps = document.getElementById('apps');
-if (!calm) {
-  apps.classList.add('apart');
-  const near = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    near.disconnect();
-    setTimeout(() => apps.classList.remove('apart'), 900);
-  }, { threshold: 0.8 });
-  near.observe(apps);
+/** The tower: the scroll picks one of nine moments, and CSS moves the pieces. */
+const tower = document.querySelector('.tower');
+const moments = [...tower.querySelectorAll('.tale li')];
+if (!calm && matchMedia('(min-height: 30rem)').matches) {
+  const art = tower.querySelector('.art');
+  const stack = tower.querySelector('.stack');
+  const pieces = [...tower.querySelectorAll('.app')];
+  const layers = [...tower.querySelectorAll('.layer')];
+  let moment = -1;
+  // offsetLeft and offsetTop ignore transforms, so this is right at any moment.
+  const measure = () => {
+    tower.style.setProperty('--mid', `${(art.clientWidth - stack.offsetWidth) / 2}px`);
+    for (const p of pieces) {
+      const slot = tower.querySelector(`[data-slot=${p.dataset.to}]`);
+      p.style.setProperty('--dx', `${slot.offsetLeft - p.offsetLeft}px`);
+      p.style.setProperty('--dy', `${slot.offsetTop - p.offsetTop}px`);
+    }
+  };
+  const update = () => {
+    const { top, height } = tower.getBoundingClientRect();
+    if (!height) return;
+    const next = Math.max(0, Math.min(moments.length - 1, Math.floor((-top / (height - innerHeight)) * moments.length)));
+    if (next === moment) return;
+    moment = next;
+    moments.forEach((m, i) => m.classList.toggle('on', i === moment));
+    // The first piece is already there, so nobody arrives to an empty screen.
+    for (const l of layers) l.classList.toggle('on', l.dataset.at <= Math.max(1, moment));
+    tower.classList.toggle('now', moment >= 7);
+    tower.classList.toggle('up', moment === 8);
+  };
+  tower.classList.add('live');
+  new ResizeObserver(() => { measure(); update(); }).observe(art);
+  addEventListener('scroll', update, { passive: true });
+  update();
 }

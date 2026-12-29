@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Ya existe?</title>
-<meta name="description" content="Escribe tu idea y mira qué hay ya hecho para no empezar de cero.">
+<meta name="description" content="Busca en un solo sitio las herramientas que otros ya han hecho, o conecta tu agente para que lo compruebe antes de crear.">
 <meta property="og:title" content="¿Ya existe?">
 <meta property="og:description" content="Escribe tu idea y mira qué hay ya hecho para no empezar de cero. Gratis y de código abierto.">
 <meta property="og:type" content="website">
@@ -19,13 +19,13 @@
 <header>
   <div class="wrap">
     <nav aria-label="Principal">
-      <a href="/#usala">Úsala</a>
-      <a href="/#funciona">Cómo funciona</a>
-      <a href="/#dentro">Por dentro</a>
+      <a href="/#usala">Cómo se usa</a>
+      <a href="/#instalar">Conéctala</a>
+      <a href="/#colabora">Colabora</a>
       <a class="gh" href="https://github.com/markyy8/ya-existe">GitHub</a>
     </nav>
     <h1><a href="/">¿Ya existe?</a></h1>
-    <p><strong>No reinventes la rueda.</strong> Cuéntanos qué quieres crear. Te enseñamos lo que otros ya han hecho para que empieces desde ahí.</p>
+    <p><strong>No reinventes la rueda.</strong> Cuéntanos qué quieres crear y te enseñamos lo que otros ya han hecho. También puede comprobarlo tu agente de IA antes de programar.</p>
     <form id="form" action="/" role="search">
       <label for="idea">Tu idea</label>
       <div class="field">
@@ -49,8 +49,8 @@
 </main>
 <div id="home">
   <section class="wrap part" id="usala">
-    <h2>Pregunta antes de construir</h2>
-    <p class="lead">Desde tu agente de IA, en esta web o en la terminal. Es gratis y no necesitas ninguna clave.</p>
+    <h2>Tu agente lo comprueba antes de crear</h2>
+    <p class="lead">Hay herramientas muy buenas repartidas por mil sitios, y muchas veces ni sabemos que existen. Aquí se buscan todas a la vez.</p>
     <div class="tabs" role="tablist" aria-label="Formas de usarla">
       <button role="tab" id="t-agente" aria-controls="p-agente" aria-selected="true">Con tu agente</button>
       <button role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1">En la web</button>
@@ -70,17 +70,26 @@
           <li data-step><b>HorusGoul/trizum</b> <span>11 estrellas</span></li>
           <li data-step><b>splitwise-mcp</b> <span>1700 descargas/semana</span></li>
         </ul>
-        <p class="it" data-step>Esto ya existe. Kostos y Trizum dividen gastos, funcionan sin conexión y son de código abierto. ¿Qué hacemos?</p>
-        <p class="picks" data-step><span class="chosen">Partir de Trizum</span> <span>Empezar de cero</span></p>
-        <p class="it last" data-step>Perfecto. Así dedicamos el tiempo a lo que le falta.</p>
+        <p class="it" data-step>Esto ya existe, y hay varias de código abierto. ¿Qué hacemos?</p>
+        <div class="picks" data-step>
+          <button type="button" data-reply="Genial, eso que te ahorras. Te ayudo a poner Kostos en marcha.">Usarla tal cual</button>
+          <button type="button" data-reply="Cojo de Trizum la parte de repartir gastos y la meto en tu app.">Coger solo una parte</button>
+          <button type="button" data-reply="La licencia de Trizum lo permite. Hago una copia y la adaptamos a vosotros.">Copiarla y adaptarla</button>
+          <button type="button" class="chosen" data-reply="Vale. Partimos de lo que hay y dedicamos el tiempo a lo que le falta.">Crear solo lo que falta</button>
+        </div>
+        <p class="it last" data-step aria-live="polite">Vale. Partimos de lo que hay y dedicamos el tiempo a lo que le falta.</p>
         <div class="box" aria-hidden="true"><span class="say">Pide algo a tu agente</span><i>Enviar</i></div>
         <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 11-6.5.8L9.5 20z"/></svg>
       </div>
       <div class="how">
-        <h3>Que lo mire antes de programar</h3>
-        <p>Añádela a Claude Code con este comando. A partir de ahí puede consultar qué existe cada vez que le pides algo nuevo.</p>
-        <div class="copy"><code>claude mcp add --scope user prior-art -- npx -y prior-art-check mcp</code></div>
-        <p>¿Usas otro agente compatible con MCP? El comando es <code>npx -y prior-art-check mcp</code>. Necesitas Node 22.13 o posterior.</p>
+        <h3>Si ya existe, tienes cuatro salidas</h3>
+        <dl class="exits">
+          <div><dt>Usarla tal cual</dt><dd>Ya hace lo que necesitas. Has terminado.</dd></div>
+          <div><dt>Coger solo una parte</dt><dd>Te llevas la pieza que te sirve a tu proyecto.</dd></div>
+          <div><dt>Copiarla y adaptarla</dt><dd>Casi encaja. Haces tu copia y cambias el resto.</dd></div>
+          <div><dt>Crear solo lo que falta</dt><dd>Nadie lo ha resuelto del todo. Ahí es donde haces falta.</dd></div>
+        </dl>
+        <p><a class="go" href="#instalar">Conectar mi agente</a></p>
       </div>
     </div>
 
@@ -113,25 +122,122 @@
       </div>
       <div class="how">
         <h3>Una línea y listo</h3>
-        <p>Con <code>check</code> ves qué hay antes de crear algo. Con <code>find</code> buscas algo que haga el trabajo ya. Aquí funciona mejor en inglés.</p>
-        <div class="copy"><code>npx prior-art-check check "app to split expenses with friends"</code></div>
-        <div class="copy"><code>npx prior-art-check find "book a Renfe train"</code></div>
+        <p>Te dice qué hay, si sigue activo, qué licencia tiene y cómo instalarlo. Aquí funciona mejor en inglés, porque casi todo está publicado en ese idioma.</p>
+        <p><a class="go" href="#instalar">Ver los comandos</a></p>
       </div>
     </div>
-    <p class="play"><button type="button" id="play" hidden>Pausar</button> <span>Los resultados son reales, del 29 de diciembre de 2026, y están acortados. La conversación con el agente es un ejemplo.</span></p>
+    <div class="play" id="player" hidden><button type="button" id="play">Pausar</button> <span id="now"></span> <span id="bars" aria-hidden="true"></span></div>
+    <p class="fine"><span>Los resultados son reales, del 29 de diciembre de 2026, y están acortados. La conversación con el agente es un ejemplo.</span></p>
   </section>
 
-  <section class="wrap part" id="porque">
-    <h2>Todos empezamos de cero, a la vez</h2>
-    <div class="two">
-      <div class="why">
-        <p>Hice una app para estudiar para el Reto X. En el mismo reto había otras dos.</p>
-        <p>Somos 152 proyectos, y muchos resolvemos lo mismo cada uno por su lado. Es tiempo que podríamos dedicar a lo que todavía no existe.</p>
-        <p>Por eso hice esta herramienta: para reutilizar piezas, apoyarnos en el código abierto y llegar más lejos entre todos.</p>
-        <p class="by"><a href="https://x.com/markyyFN">@markyyFN</a></p>
+  <section class="tower" id="porque">
+    <div class="pin">
+      <div class="wrap view">
+        <ol class="tale">
+          <li><h2>Cada generación empezaba donde acabó la anterior</h2></li>
+          <li><b>1952</b><p>Grace Hopper reúne trozos de código para no volver a escribirlos.</p></li>
+          <li><b>1969</b><p>Llega Unix y, poco después, C. Casi todo lo que usas hoy les debe algo.</p></li>
+          <li><b>1983</b><p>Nace GNU: programas que cualquiera puede usar, estudiar y mejorar.</p></li>
+          <li><b>1991</b><p>Un estudiante comparte Linux. Miles de personas lo hacen crecer.</p></li>
+          <li><b>2008</b><p>Con JavaScript, Git y GitHub, compartir código pasa a ser lo normal.</p></li>
+          <li><b>2010</b><p>Con npm, el trabajo de miles de personas se instala en una línea.</p></li>
+          <li><b>Hoy</b><p>Crear nunca ha sido tan fácil. Somos más que nunca, y a menudo levantamos lo mismo sin saber unos de otros.</p></li>
+          <li><b>¿Y si subimos?</b><p>Lo que ya está hecho sostiene lo siguiente. Lo tuyo va encima.</p><p><a class="go" href="#idea">Buscar mi idea</a></p></li>
+        </ol>
+        <div class="art" role="img" aria-label="Una torre en la que cada pieza se apoya en la anterior: subrutinas, Unix, C, GNU, Linux, JavaScript, Git, GitHub y npm. Al lado, montones iguales que empiezan desde el suelo y acaban juntándose encima de la torre.">
+          <div class="stack">
+            <div class="layer mine" data-at="8">Tu idea</div>
+            <div class="slots"><i data-slot="estudiar"></i><i data-slot="gastos"></i></div>
+            <div class="layer npm" data-at="6"><span><b>$</b> npm install</span><em>2010</em></div>
+            <div class="layer" data-at="5">GitHub<em>2008</em></div>
+            <div class="layer" data-at="5">Git<em>2005</em></div>
+            <div class="layer" data-at="5">JavaScript<em>1995</em></div>
+            <div class="layer linux" data-at="4"><b>Linux, 1991</b><span>«just a hobby»</span></div>
+            <div class="layer gnu" data-at="3"><b>GNU</b><em>1983</em></div>
+            <div class="layer" data-at="2">C<em>1972</em></div>
+            <div class="layer" data-at="2">Unix<em>1969</em></div>
+            <div class="layer card" data-at="1">Subrutinas<em>1952</em></div>
+          </div>
+          <div class="piles">
+            <div class="pile"><span class="app" data-to="estudiar"><b>Estudiar</b></span><span class="base">Datos</span><span class="base">Usuarios</span></div>
+            <div class="pile"><span class="app" data-to="gastos"><b>Gastos</b></span><span class="base">Datos</span><span class="base">Usuarios</span></div>
+            <div class="pile"><span class="app" data-to="estudiar"><b>Estudiar</b></span><span class="base">Datos</span><span class="base">Usuarios</span></div>
+            <div class="pile wide"><span class="app" data-to="gastos"><b>Gastos</b></span><span class="base">Datos</span><span class="base">Usuarios</span></div>
+          </div>
+        </div>
       </div>
-      <div class="apps" id="apps" role="img" aria-label="Tres apps para estudiar separadas que se unen en una sola pieza">
-        <span>App para estudiar</span><span>App para estudiar</span><span>App para estudiar</span>
+    </div>
+  </section>
+
+  <section class="wrap part" id="instalar">
+    <h2>Elige cómo usarla</h2>
+    <p class="lead">Es gratis y no necesitas ninguna clave. En tu ordenador hace falta <a href="https://nodejs.org">Node</a> 22.13 o posterior.</p>
+    <div class="ways">
+      <!-- mcp-remoto -->
+      <div>
+        <h3>Con tu agente, sin instalar nada</h3>
+        <div>
+          <p>Añade esta dirección en cualquier agente que admita servidores MCP remotos.</p>
+          <div class="copy"><code>https://yaexiste.markyy.dev/mcp</code></div>
+          <p>En Claude Code:</p>
+          <div class="copy"><code>claude mcp add --scope user --transport http ya-existe https://yaexiste.markyy.dev/mcp</code></div>
+        </div>
+      </div>
+      <!-- /mcp-remoto -->
+      <div>
+        <h3>Con tu agente, desde tu ordenador</h3>
+        <div>
+          <p>Las búsquedas salen de tu ordenador, sin pasar por esta web. En Claude Code:</p>
+          <div class="copy"><code>claude mcp add --scope user prior-art -- npx -y prior-art-check mcp</code></div>
+          <p>En otro agente compatible con MCP, usa este comando:</p>
+          <div class="copy"><code>npx -y prior-art-check mcp</code></div>
+        </div>
+      </div>
+      <div>
+        <h3>Como skill</h3>
+        <div>
+          <p>Le enseña a tu agente a mirar qué existe antes de programar, sin que se lo pidas. Va muy bien junto a cualquiera de las anteriores.</p>
+          <div class="copy"><code>npx skills add markyy8/ya-existe</code></div>
+        </div>
+      </div>
+      <div>
+        <h3>En la terminal</h3>
+        <div>
+          <p>Antes de crear algo:</p>
+          <div class="copy"><code>npx prior-art-check check "app to split expenses with friends"</code></div>
+          <p>Para encontrar algo que ya haga el trabajo:</p>
+          <div class="copy"><code>npx prior-art-check find "book a Renfe train"</code></div>
+        </div>
+      </div>
+      <div>
+        <h3>Desde tu código</h3>
+        <div>
+          <p>Abre una API en tu ordenador, en <code>http://127.0.0.1:4177/check?q=tu+idea</code>. Tienes más detalle en <a href="https://github.com/markyy8/ya-existe/tree/main/docs">la documentación</a>.</p>
+          <div class="copy"><code>npx prior-art-check serve</code></div>
+        </div>
+      </div>
+      <div>
+        <h3>En la web</h3>
+        <div><p>Escribe tu idea en español, con tus palabras. <a href="#idea">Buscar ahora</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap part" id="comunidad">
+    <div class="two">
+      <div>
+        <h2>¿Conoces una herramienta que casi nadie conoce?</h2>
+        <p class="lead">Una para sacar billetes de Renfe, otra para organizar un evento… Si te ha servido, seguro que a alguien más también.</p>
+        <p class="actions">
+          <a href="https://github.com/markyy8/ya-existe/tree/main/community">Añádela a la lista</a>
+          <a href="https://github.com/markyy8/ya-existe/issues/new/choose">Contárnosla en GitHub</a>
+        </p>
+      </div>
+      <div class="why">
+        <h3>Por qué la hice</h3>
+        <p>Hice una app para estudiar para el <a href="https://elretox.com">Reto X</a>. En el mismo reto había otras dos.</p>
+        <p>Cada uno la suya, y seguro que habríamos llegado más lejos juntando lo que teníamos. Por eso hice esta herramienta: para encontrarnos antes y apoyarnos en lo que ya hay.</p>
+        <p class="by"><a href="https://x.com/markyyFN">@markyyFN</a></p>
       </div>
     </div>
   </section>
@@ -139,11 +245,11 @@
   <section class="wrap part" id="funciona">
     <h2>Cómo funciona</h2>
     <div class="two">
-      <ol class="steps">
+      <ul class="steps">
         <li><h3>Entiende tu idea</h3><p>La traducimos al inglés, porque casi todo está publicado en ese idioma, y buscamos también con tus palabras.</p></li>
         <li><h3>Pregunta a cinco catálogos a la vez</h3><p>En el momento, así que ves lo que hay hoy y no una lista antigua.</p></li>
         <li><h3>Se queda con lo que se parece</h3><p>Compara el significado, no solo las palabras. Después tiene en cuenta si se usa, si sigue activo y qué licencia tiene.</p></li>
-      </ol>
+      </ul>
       <dl class="sources">
         <div><dt>GitHub</dt><dd>Proyectos y su código</dd></div>
         <div><dt>npm</dt><dd>Paquetes de JavaScript</dd></div>
@@ -175,7 +281,7 @@
             <li>Las palabras de búsqueda se envían a los catálogos.</li>
             <li>La respuesta se guarda en caché hasta un día, para no repetir la misma búsqueda.</li>
             <li>No hay cuentas ni anuncios, y no llevamos un registro de las ideas.</li>
-            <li>Con tu agente o en la terminal no pasa por nuestra web: se busca desde tu ordenador.</li>
+            <li>Si la usas desde tu ordenador, no pasa por esta web: las búsquedas salen directamente de él.</li>
           </ul>
         </div>
         <div>
@@ -191,7 +297,7 @@
     </div>
   </section>
 
-  <section class="join">
+  <section class="join" id="colabora">
     <div class="wrap">
       <h2>No la mejoremos por separado</h2>
       <p class="lead">Lo que más ayuda es contarnos una búsqueda que falle. No hace falta saber programar.</p>
@@ -199,6 +305,13 @@
         <a href="https://github.com/markyy8/ya-existe/issues/new?template=busqueda-que-falla.yml">Contar una búsqueda que falla</a>
         <a href="https://github.com/markyy8/ya-existe/blob/main/CONTRIBUTING.md">Cómo colaborar</a>
       </p>
+      <h3>Lo que falta por hacer</h3>
+      <ul class="todo">
+        <li><a href="https://github.com/markyy8/ya-existe/issues/1">Traducir mejor algunos términos en español</a></li>
+        <li><a href="https://github.com/markyy8/ya-existe/issues/2">Buscar también en crates.io, el catálogo de Rust</a></li>
+        <li><a href="https://github.com/markyy8/ya-existe/issues/3">Medir si los resultados en español son buenos</a></li>
+        <li><a href="https://github.com/markyy8/ya-existe/issues/4">Encontrar proyectos que encajen entre sí, no solo parecidos</a></li>
+      </ul>
       <div class="road" aria-hidden="true"><svg class="wheel" viewBox="0 0 100 100"><use href="#rueda"/></svg></div>
     </div>
   </section>
