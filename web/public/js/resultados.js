@@ -48,7 +48,7 @@ function translation(english, searchAgain) {
 }
 
 /** What the page says about the search as a whole. */
-function summary(idea, matches) {
+function summary(idea, matches, silent) {
   const close = matches.filter((m) => m.close).length;
   if (close === 1) {
     return {
@@ -73,6 +73,15 @@ function summary(idea, matches) {
       advice: 'Estos proyectos resuelven una parte o algo cercano.',
       post,
       missing: '¿Sabes de algo que se parezca más?',
+    };
+  }
+  // Nothing found is only news if everyone answered.
+  if (silent) {
+    return {
+      verdict: 'Ahora mismo no lo sabemos.',
+      advice: 'Hay muchas búsquedas a la vez. Espera un minuto y vuelve a buscar.',
+      post,
+      missing: '¿Conoces algo parecido?',
     };
   }
   return {
@@ -117,10 +126,10 @@ const report = (idea, question) =>
 
 /** `searchAgain` receives the idea in English, as the reader corrects it. */
 export function showResults(place, { idea, english, matches, incomplete = [], retoX }, searchAgain) {
-  const { verdict, advice, post, missing } = summary(idea, matches);
   const forAgent = matches.length > 0 && agentText(idea, matches, location.href);
   const anyClose = matches.some((m) => m.close);
   const silent = incomplete.map((source) => SOURCES[source] ?? source).join(' y ');
+  const { verdict, advice, post, missing } = summary(idea, matches, silent);
   const heading = el('h2', { className: 'verdict', textContent: verdict, tabIndex: -1 });
 
   place.replaceChildren(...[
