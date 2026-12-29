@@ -42,7 +42,7 @@ describe('One-step install links in integrations/README.md', () => {
   const readme = readFileSync(resolve(ROOT, 'integrations/README.md'), 'utf8');
 
   test('Cursor install links decode to the prior-art MCP server config', () => {
-    const webMatch = readme.match(/https:\/\/cursor\.com\/en\/install-mcp\?name=prior-art&config=([A-Za-z0-9%+/=_-]+)/);
+    const webMatch = readme.match(/https:\/\/cursor\.com\/install-mcp\?name=prior-art&config=([A-Za-z0-9%+/=_-]+)/);
     const uriMatch = readme.match(/cursor:\/\/anysphere\.cursor-deeplink\/mcp\/install\?name=prior-art&config=([A-Za-z0-9%+/=_-]+)/);
     expect(webMatch).not.toBeNull();
     expect(uriMatch).not.toBeNull();
@@ -67,6 +67,6 @@ describe('One-step install links in integrations/README.md', () => {
 
   test('Codex and Gemini CLI one-step commands are present', () => {
     expect(readme).toContain('codex mcp add prior-art -- npx -y prior-art-check mcp');
-    expect(readme).toContain('gemini mcp add --scope user prior-art npx -y prior-art-check mcp');
+    expect(readme).toContain('gemini mcp add --scope user prior-art -- npx -y prior-art-check mcp');
   });
 });

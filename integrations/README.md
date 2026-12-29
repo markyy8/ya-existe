@@ -14,7 +14,7 @@ El servidor MCP local ejecuta `npx -y prior-art-check mcp` en tu ordenador (requ
 
 ### Cursor
 
-1. Haz clic en [Instalar en Cursor](https://cursor.com/en/install-mcp?name=prior-art&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInByaW9yLWFydC1jaGVjayIsIm1jcCJdfQ%3D%3D) (enlace directo: `cursor://anysphere.cursor-deeplink/mcp/install?name=prior-art&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInByaW9yLWFydC1jaGVjayIsIm1jcCJdfQ%3D%3D`).
+1. Haz clic en [Instalar en Cursor](https://cursor.com/install-mcp?name=prior-art&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInByaW9yLWFydC1jaGVjayIsIm1jcCJdfQ%3D%3D) (enlace directo: `cursor://anysphere.cursor-deeplink/mcp/install?name=prior-art&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsInByaW9yLWFydC1jaGVjayIsIm1jcCJdfQ%3D%3D`).
 2. Revisa la configuración en el cuadro de confirmación de Cursor y pulsa instalar.
 3. Si prefieres configurarlo a mano, añade el bloque en `.cursor/mcp.json` o `~/.cursor/mcp.json`:
 
@@ -61,7 +61,7 @@ args = ["-y", "prior-art-check", "mcp"]
 
 ### Gemini CLI
 
-1. Ejecuta `gemini mcp add --scope user prior-art npx -y prior-art-check mcp`.
+1. Ejecuta `gemini mcp add --scope user prior-art -- npx -y prior-art-check mcp`.
 2. Comprueba la conexión dentro de una sesión con `/mcp`.
 3. Equivale a añadir en `~/.gemini/settings.json` (o `.gemini/settings.json` en un proyecto):
 
