@@ -34,7 +34,7 @@
     <form id="form" action="/" role="search">
       <label for="idea">Tu idea</label>
       <div class="field">
-        <input id="idea" name="idea" required minlength="3" maxlength="200" autocomplete="off" enterkeyhint="search" placeholder="una app para saber cuándo regar mis plantas">
+        <input id="idea" name="idea" required minlength="3" pattern="\s*\S.+\S\s*" title="Escribe al menos 3 letras" maxlength="200" autocomplete="off" enterkeyhint="search" placeholder="una app para saber cuándo regar mis plantas">
         <button>Buscar</button>
       </div>
     </form>

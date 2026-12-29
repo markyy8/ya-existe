@@ -17,6 +17,10 @@ const SOURCES = {
 /** Results in sight before asking for more, so that people from Reto X are not buried. */
 const IN_SIGHT = 4;
 
+/** `minlength` counts the spaces at the ends, and the API does not. */
+const THREE_LETTERS = '\\s*\\S.+\\S\\s*';
+const and = new Intl.ListFormat('es');
+
 /** In the order the API gives: it knows more about each project than the page does. */
 function list(matches) {
   const rest = matches.slice(IN_SIGHT);
@@ -24,7 +28,7 @@ function list(matches) {
     el('h2', { textContent: 'Lo que hemos encontrado' }),
     el('ul', {}, ...matches.slice(0, IN_SIGHT).map(card)),
     rest.length > 0 && el('details', {},
-      el('summary', { textContent: `Ver otros ${rest.length}` }),
+      el('summary', { textContent: rest.length === 1 ? 'Ver otro más' : `Ver otros ${rest.length}` }),
       el('ul', {}, ...rest.map(card)),
     ),
   );
@@ -32,7 +36,7 @@ function list(matches) {
 
 /** Most catalogues are in English. A bad translation spoils the search, so it is shown and can be fixed. */
 function translation(english, searchAgain) {
-  const input = el('input', { name: 'en', value: english, required: true, minLength: 3, maxLength: 200, autocomplete: 'off', lang: 'en' });
+  const input = el('input', { name: 'en', value: english, required: true, minLength: 3, maxLength: 200, pattern: THREE_LETTERS, title: 'Escribe al menos 3 letras', autocomplete: 'off', lang: 'en' });
   const form = el('form', { className: 'fix' },
     el('label', {}, 'Tu idea en inglés', input),
     el('button', { textContent: 'Repetir la búsqueda' }),
@@ -49,12 +53,14 @@ function translation(english, searchAgain) {
 
 /** What the page says about the search as a whole. */
 function summary(idea, matches, silent) {
+  // X allows 280 characters, and the link takes 24.
+  const quoted = idea.length > 140 ? `${idea.slice(0, 139).trimEnd()}…` : idea;
   const close = matches.filter((m) => m.close).length;
   if (close === 1) {
     return {
       verdict: 'Hay un proyecto muy parecido.',
       advice: 'Pruébalo y dedica tu tiempo a lo que le falta.',
-      post: `Mi idea: "${idea}". Ya hay un proyecto muy parecido, así que no empiezo de cero.`,
+      post: `Mi idea: "${quoted}". Ya hay un proyecto muy parecido, así que no empiezo de cero.`,
       missing: '¿Falta algo o sobra algo?',
     };
   }
@@ -62,11 +68,11 @@ function summary(idea, matches, silent) {
     return {
       verdict: `Hay ${close} proyectos muy parecidos.`,
       advice: 'Pruébalos y dedica tu tiempo a lo que les falta.',
-      post: `Mi idea: "${idea}". Ya hay ${close} proyectos muy parecidos, así que no empiezo de cero.`,
+      post: `Mi idea: "${quoted}". Ya hay ${close} proyectos muy parecidos, así que no empiezo de cero.`,
       missing: '¿Falta algo o sobra algo?',
     };
   }
-  const post = `He comprobado si mi idea ya existe: "${idea}".`;
+  const post = `He comprobado si mi idea ya existe: "${quoted}".`;
   if (matches.length) {
     return {
       verdict: 'Nada igual, pero no empiezas de cero.',
@@ -128,7 +134,7 @@ const report = (idea, question) =>
 export function showResults(place, { idea, english, matches, incomplete = [], retoX }, searchAgain) {
   const forAgent = matches.length > 0 && agentText(idea, matches, location.href);
   const anyClose = matches.some((m) => m.close);
-  const silent = incomplete.map((source) => SOURCES[source] ?? source).join(' y ');
+  const silent = and.format(incomplete.map((source) => SOURCES[source] ?? source));
   const { verdict, advice, post, missing } = summary(idea, matches, silent);
   const heading = el('h2', { className: 'verdict', textContent: verdict, tabIndex: -1 });
 
@@ -144,7 +150,7 @@ export function showResults(place, { idea, english, matches, incomplete = [], re
       el('pre', { textContent: forAgent, tabIndex: 0 }),
     ),
     english && english.toLowerCase() !== idea.toLowerCase() && translation(english, searchAgain),
-    silent && el('p', { className: 'note', textContent: `No ha respondido ${silent}. Prueba en un minuto.` }),
+    silent && el('p', { className: 'note', textContent: `No ${incomplete.length === 1 ? 'ha' : 'han'} respondido ${silent}. Prueba en un minuto.` }),
     // With nothing close, telling us is the most useful thing left to do, so it goes first.
     !anyClose && report(idea, missing),
     matches.length > 0 && list(matches),
