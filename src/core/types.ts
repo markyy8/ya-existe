@@ -12,6 +12,10 @@ export type Evidence = {
   license?: string;
   official?: boolean;
   archived?: boolean;
+  /** False when there is a licence but the source cannot tell which one. */
+  licenseIdentified?: boolean;
+  language?: string;
+  openIssues?: number;
   /** When someone from the community last tried it. */
   checked?: string;
 };
@@ -67,6 +71,9 @@ export type BlockMatch = {
   score: number;
 };
 
+export const RETO_X_STATUS = ['disponible', 'en desarrollo', 'lista de espera', 'no responde'] as const;
+export type RetoXStatus = (typeof RETO_X_STATUS)[number];
+
 /** A Reto X entry: people building something similar, to talk to or join. Not something to install. */
 export type RetoXProject = {
   name: string;
@@ -80,6 +87,7 @@ export type RetoXProject = {
   install?: string;
   /** Whether an agent can use it: it has an MCP server, CLI, skill or API. */
   agent?: boolean;
+  status?: RetoXStatus;
   /** As in a candidate, for the projects somebody has looked into. */
   ways?: Way[];
 };

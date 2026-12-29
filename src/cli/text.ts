@@ -41,13 +41,16 @@ export const candidatesText = (candidates: Candidate[], lang: Lang = 'en') =>
 export const blocksText = (blocks: BlockMatch[]) =>
   lines(...blocks.map((b) => `  ${b.block}${b.module ? ` / ${b.module}` : ''}  (${b.path})\n    ${b.summary}`));
 
-const projectText = (p: RetoXProject, lang: Lang) =>
-  lines(
-    `  ${p.name}, @${p.user}${p.ways?.length ? ` → ${waysText(p.ways, lang)}` : ''}`,
+function projectText(p: RetoXProject, lang: Lang): string {
+  const state = p.status && WORDS[lang].status[p.status];
+  const ways = waysText(p.ways ?? [], lang);
+  return lines(
+    `  ${p.name}, @${p.user}${state ? ` (${state})` : ''}${ways ? ` → ${ways}` : ''}`,
     `    ${p.summary}`,
     `    ${[...new Set([p.url, p.repo, p.post])].filter(Boolean).join('  ')}`,
     p.install && `    $ ${p.install}`,
   );
+}
 
 type Asked = { lang: Lang; /** The user already gave other phrasings. */ rephrased: boolean };
 type Notes = Asked & { incomplete: string[]; found: number; apps: boolean };

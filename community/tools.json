@@ -23,6 +23,31 @@
     "checked": "2026-12-29"
   },
   {
+    "name": "renfe-cli (mejiasd3v)",
+    "url": "https://github.com/mejiasd3v/renfe-cli",
+    "repo": "https://github.com/mejiasd3v/renfe-cli",
+    "summary": "Busca trenes de Renfe, reserva y paga por Bizum; cada pago lo apruebas tú en la app del banco. No oficial.",
+    "summaryEn": "Search Renfe trains, book them and pay by Bizum; you approve every payment in your bank app. Unofficial, with a skill for Claude Code and Codex.",
+    "kind": "cli",
+    "install": "go install github.com/mejiasd3v/renfe-cli/cmd/renfe@latest",
+    "author": "mejiasd3v",
+    "tags": [
+      "renfe",
+      "tren",
+      "train",
+      "billete",
+      "ticket",
+      "comprar",
+      "buy",
+      "reservar",
+      "book",
+      "pagar",
+      "AVE",
+      "skill"
+    ],
+    "checked": "2026-12-29"
+  },
+  {
     "name": "renfe-cli (luisgonzaleznf)",
     "url": "https://github.com/luisgonzaleznf/renfe-cli",
     "repo": "https://github.com/luisgonzaleznf/renfe-cli",

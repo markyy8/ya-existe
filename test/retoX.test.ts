@@ -27,12 +27,12 @@ const notes = [
     slug: 'repaso', name: 'Repaso', user: '@ana', url: 'https://repaso.example', post,
     summary: 'Sube tus apuntes y estudia con preguntas.', summaryEn: 'Turn your notes into flashcards.',
     kind: 'app', repo: 'https://github.com/ana/repaso', license: 'MIT', install: 'npx -y repaso', agent: true,
-    status: 'live', tags: ['oposiciones'], checked: '2026-12-29',
+    status: 'disponible', tags: ['oposiciones'], checked: '2026-12-29',
   },
   {
     slug: 'vuelos', name: 'Vuelos', user: 'eva', url: post, post, summary: 'Avisa cuando baja un billete de avión.',
     summaryEn: 'Flight price alerts.', kind: 'app', repo: null, license: null, install: null, agent: false,
-    status: 'announced', tags: [], checked: '2026-12-29',
+    status: 'en desarrollo', tags: [], checked: '2026-12-29',
   },
   { slug: 'roto', name: 'Sin resumen', user: 'eva' },
 ];
@@ -68,6 +68,21 @@ test('the notes say what can be used or reused', () => {
   expect(vuelos).toMatchObject({ agent: false, ways: [] });
   expect(vuelos).not.toHaveProperty('repo');
   expect(readNotes([{ ...notes[0], install: 'npx x; rm -rf ~' }])[0]).not.toHaveProperty('install');
+});
+
+test('what is not ready yet is shown as such and not offered for use', async () => {
+  const early = (status: string) => readNotes([{ ...notes[0], status }])[0]!;
+  expect(early('disponible').ways).toContain('use');
+  for (const status of ['en desarrollo', 'lista de espera', 'no responde']) {
+    expect(early(status)).toMatchObject({ status, ways: ['part', 'fork'] });
+    expect(early(status)).not.toHaveProperty('install');
+  }
+  expect(early('otra cosa')).not.toHaveProperty('status');
+  const waiting = [{ ...notes[0], status: 'lista de espera' }];
+  const r = await check('estudiar con mis apuntes', {}, { fetchJson: site(html, waiting) });
+  expect(r.retoX![0]!.status).toBe('lista de espera');
+  expect(checkText(r, { lang: 'es', rephrased: false })).toContain('@ana (Lista de espera)');
+  expect(checkText(r, { lang: 'en', rephrased: false })).toContain('@ana (Waiting list)');
 });
 
 test('notes come first and the page adds the projects they lack', async () => {
@@ -109,7 +124,8 @@ test('they come apart from the things to install, in the terminal too', async ()
 test('if the page fails or changes, the rest still answers and says so', async () => {
   const broken = ['<html>new design</html>', pageWith([]), pageWith('nope'), '<script id="data">{oops</script>'];
   for (const page of broken) {
-    const r = await check('estudiar con apuntes', {}, { fetchJson: site(page) });
+    // An empty list would send it to the copy in the package.
+    const r = await check('estudiar con apuntes', {}, { fetchJson: site(page, [{}]) });
     expect(r.retoX).toBeUndefined();
     expect(r.incomplete).toEqual(['reto-x']);
   }

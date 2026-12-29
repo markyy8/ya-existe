@@ -3,7 +3,7 @@ import type { FetchJson } from '../core/http.ts';
 import { inTime } from '../core/inTime.ts';
 import { waysFor } from '../core/score.ts';
 import { clean } from '../core/text.ts';
-import { KINDS, type RetoXProject } from '../core/types.ts';
+import { KINDS, RETO_X_STATUS, type RetoXProject } from '../core/types.ts';
 import { ownFile } from './ownFile.ts';
 import { COMMAND, httpUrl, list, rec, repoUrl, str } from './shared.ts';
 
@@ -44,7 +44,9 @@ export function readNotes(data: unknown[]): RetoXEntry[] {
     const p = rec(raw);
     const repo = httpUrl(p.repo);
     const license = clean(p.license, 60) || undefined;
-    const install = COMMAND.test(p.install) ? str(p.install) : undefined;
+    const status = RETO_X_STATUS.find((s) => s === p.status);
+    const ready = status === undefined || status === 'disponible';
+    const install = ready && COMMAND.test(p.install) ? str(p.install) : undefined;
     // Some have only a post so far, so there is nothing to open yet.
     const site = [entry.post, repo].includes(entry.url) ? undefined : entry.url;
     const kinds = site ? KINDS.filter((k) => k === p.kind) : [];
@@ -53,8 +55,11 @@ export function readNotes(data: unknown[]): RetoXEntry[] {
       ...(repo && { repo }),
       ...(license && { license }),
       ...(install && { install }),
+      ...(status && { status }),
       ...(typeof p.agent === 'boolean' && { agent: p.agent }),
-      ways: waysFor({ kinds, install, homepage: site, repoUrl: repoUrl(repo), evidence: { license } }),
+      // Its code may be open before the thing itself works.
+      ways: waysFor({ kinds, install, homepage: site, repoUrl: repoUrl(repo), evidence: { license } })
+        .filter((way) => ready || way !== 'use'),
       summaryEn: clean(p.summaryEn) || undefined,
       tags: list(p.tags).slice(0, 20).map((t) => clean(t, 40)),
     }];

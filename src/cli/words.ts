@@ -1,6 +1,6 @@
 /** Every sentence the terminal shows with results, in both languages. */
 import type { Lang } from '../core/lang.ts';
-import type { Way } from '../core/types.ts';
+import type { RetoXStatus, Way } from '../core/types.ts';
 
 type Words = {
   stars: string;
@@ -12,6 +12,7 @@ type Words = {
   archived: string;
   ways: Record<Way, string>;
   learn: string;
+  status: Record<RetoXStatus, string>;
   found: string;
   nothing: string;
   noTool: string;
@@ -36,6 +37,9 @@ export const WORDS: Record<Lang, Words> = {
     archived: 'ARCHIVED',
     ways: { use: 'use it', part: 'reuse a part', fork: 'fork it' },
     learn: 'learn from it only',
+    status: {
+      disponible: '', 'en desarrollo': 'In development', 'lista de espera': 'Waiting list', 'no responde': 'Site is down',
+    },
     found: 'Already out there',
     nothing: 'Nothing close found in these sources.',
     noTool: 'No tool found for that.',
@@ -58,6 +62,9 @@ export const WORDS: Record<Lang, Words> = {
     archived: 'ARCHIVADO',
     ways: { use: 'usarlo', part: 'reutilizar una parte', fork: 'copiarlo y adaptarlo' },
     learn: 'solo para aprender',
+    status: {
+      disponible: '', 'en desarrollo': 'En desarrollo', 'lista de espera': 'Lista de espera', 'no responde': 'No responde',
+    },
     found: 'Ya existe',
     nothing: 'No hay nada parecido en estos catálogos.',
     noTool: 'No hay ninguna herramienta para eso.',
