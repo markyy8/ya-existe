@@ -33,6 +33,9 @@ describe('Claude Code plugin and marketplace', () => {
       args: ['-y', 'ya-existe', 'mcp'],
     });
     expect(readFileSync(resolve(ROOT, 'integrations/claude-code/skills/ya-existe/SKILL.md'), 'utf8')).toContain('name: ya-existe');
+    // A second ": " in an unquoted value is invalid YAML, and installers then skip the skill.
+    const about = readFileSync(resolve(ROOT, 'integrations/claude-code/skills/ya-existe/SKILL.md'), 'utf8').match(/^description: (.*)$/m)[1];
+    expect(about).not.toMatch(/: | #/);
     expect(pngSize('integrations/claude-code/.claude-plugin/icon.png')).toEqual({ width: 512, height: 512 });
   });
 });

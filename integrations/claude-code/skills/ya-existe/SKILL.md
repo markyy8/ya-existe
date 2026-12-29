@@ -1,6 +1,6 @@
 ---
 name: ya-existe
-description: Before starting a new project, feature, tool, MCP server, CLI or app, check what already exists and decide: use it as it is, reuse a part, fork it, or build only the gap. Also finds a tool that can do a task now. Use when the user describes something to build, asks "does this exist?", starts a new repo, wants something done that you have no tool for (book a train, order groceries), or half-remembers a tool they saw somewhere. Also for ideas in Spanish ("quiero crear una app…", "¿ya existe…?").
+description: Before starting a new project, feature, tool, MCP server, CLI or app, check what already exists and decide whether to use it as it is, reuse a part, fork it, or build only the gap. Also finds a tool that can do a task now. Use when the user describes something to build, asks "does this exist?", starts a new repo, wants something done that you have no tool for (book a train, order groceries), or half-remembers a tool they saw somewhere. Also for ideas in Spanish ("quiero crear una app…", "¿ya existe…?").
 ---
 
 # Prior-art check
