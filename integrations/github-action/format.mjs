@@ -36,7 +36,7 @@ export function extractIdea(issue) {
   return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut).trim();
 }
 
-const KIND_LABEL = { mcp: 'MCP', cli: 'CLI', skill: 'Skill', library: 'Librería', repo: 'Repo', app: 'App' };
+const KIND_LABEL = { mcp: 'MCP', cli: 'CLI', skill: 'Skill', library: 'Librería', repo: 'Repo', app: 'App', api: 'API' };
 
 /** Escape untrusted third-party text so it cannot break Markdown or trigger @mentions. */
 export function escapeMarkdown(text) {
@@ -45,7 +45,7 @@ export function escapeMarkdown(text) {
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/([\\`*_{}[\]()#+\-.!<>|])/g, '\\$1')
-    .replace(/(^|\s)@([a-zA-Z0-9](?:[a-zA-Z0-9]|\\[-_])*)/g, (_, sp, handle) => `${sp}\`@${handle.replace(/\\([-_])/g, '$1')}\``);
+    .replace(/(^|[^\w@])@([a-zA-Z0-9](?:[a-zA-Z0-9]|\\[-_]|\/)*)/g, (_, sp, handle) => `${sp}\`@${handle.replace(/\\([-_])/g, '$1')}\``);
 }
 
 /** Allow only http(s) URLs and encode parentheses so Markdown links stay intact. */
@@ -93,7 +93,7 @@ function formatMatch(match) {
 export function formatComment(result, siteUrl = 'https://yaexiste.markyy.dev', maxResults = 5) {
   const base = siteUrl.replace(/\/+$/, '');
   const idea = String(result?.idea ?? '').trim();
-  const searchLink = `${base}/?idea=${encodeURIComponent(idea)}`;
+  const searchLink = safeUrl(`${base}/?idea=${encodeURIComponent(idea)}`) ?? base;
   const matches = Array.isArray(result?.matches) ? result.matches : [];
   const limit = Math.min(15, Math.max(1, Number(maxResults) || 5));
   const shown = matches.slice(0, limit);

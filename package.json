@@ -1,6 +1,6 @@
 {
   "name": "ya-existe",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Check what already exists (MCP servers, CLIs, skills, libraries, repos and your own projects) before you build.",
   "keywords": [
     "mcp",

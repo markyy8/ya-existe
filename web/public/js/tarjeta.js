@@ -32,7 +32,7 @@ const tag = (textContent, className = '') => el('span', { className: `tag ${clas
 const tagsOf = ({ url, close, checked, archived }) => [
   siteOf(url) && tag(siteOf(url)),
   checked && tag('De la comunidad', 'ours'),
-  close && tag('Muy parecido'),
+  close && tag('Muy parecido', 'close'),
   archived && tag('Archivado', 'old'),
 ];
 

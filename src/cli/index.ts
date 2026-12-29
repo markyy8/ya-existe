@@ -38,7 +38,7 @@ type Opts = { also?: string[]; kind?: Kind[]; limit?: number; json?: boolean };
 const asked = (idea: string, o: Opts) => ({ lang: langOf(idea, systemLang()), rephrased: !!o.also });
 const toOptions = (o: Opts, limit: number) => ({ phrasings: o.also, kinds: o.kind, limit: o.limit ?? limit });
 
-const program = new Command('ya-existe').description('Check what already exists before you build').version('0.2.1')
+const program = new Command('ya-existe').description('Check what already exists before you build').version('0.2.2')
   .showHelpAfterError('Try: ya-existe check "app to split expenses with friends"');
 
 program
@@ -117,7 +117,13 @@ program
   .option('-p, --port <port>', 'port', toInt, 4177)
   .action(async (o: { port: number }) => {
     const { createApi } = await import('../http/server.ts');
-    createApi(deps()).listen(o.port, '127.0.0.1', () => console.log(`Listening on http://127.0.0.1:${o.port}`));
+    const server = createApi(deps());
+    server.on('error', (e: NodeJS.ErrnoException) => {
+      const busy = `Port ${o.port} is in use. Try: ya-existe serve --port ${o.port + 1}`;
+      console.error(`Error: ${e.code === 'EADDRINUSE' ? busy : e.message}`);
+      process.exitCode = 1;
+    });
+    server.listen(o.port, '127.0.0.1', () => console.log(`Listening on http://127.0.0.1:${o.port}`));
   });
 
 program.parseAsync().catch((e: Error) => {

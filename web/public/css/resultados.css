@@ -107,6 +107,7 @@ main { padding-block: 2rem 3rem; min-height: 60vh; }
 
 .note { max-width: 42rem; color: var(--soft); }
 .tag.ours { background: var(--yellow); }
+.tag.close { background: var(--ink); color: #fff; }
 .tag.old { border-color: var(--soft); color: var(--soft); }
 
 .links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }

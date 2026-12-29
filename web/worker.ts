@@ -12,6 +12,9 @@ type Context = { waitUntil(p: Promise<unknown>): void };
 /** For bge-m3, set by reading the results of ten Spanish ideas. */
 const CUTOFFS: Cutoffs = { related: 0.6, close: 0.72, brand: 0.52 };
 
+/** Longest wait for one question to a catalogue, in milliseconds. */
+const PATIENCE = 5_000;
+
 const json = (status: number, body: unknown, maxAge = 0) =>
   new Response(JSON.stringify(body), {
     status,
@@ -27,6 +30,7 @@ function searchDeps(env: Env): Deps {
   const models = cloudModels(env.AI);
   return {
     fetchJson: edgeFetcher(),
+    patience: PATIENCE,
     meaning: async () => ({ embed: await models.embed(), model: 'cloud', store: edgeVectors }),
     // Agents may send the brief in Spanish only, and most catalogues are in English.
     translate: async (text) => (needsTranslation(text) ? translateIdea(text, await models.translate()) : undefined),
@@ -39,7 +43,7 @@ async function answerIdea(url: URL, env: Env, ctx: Context, allowed: () => Promi
 
   const cache = edgeCache();
   // Change the version when the answer gets new fields, or old answers live on for a day.
-  const key = `${url.origin}/api/idea?v=4&${questionKey(question)}`;
+  const key = `${url.origin}/api/idea?v=5&${questionKey(question)}`;
   const known = await cache.match(key);
   if (known) return json(200, await known.json());
 
@@ -47,7 +51,7 @@ async function answerIdea(url: URL, env: Env, ctx: Context, allowed: () => Promi
   try {
     const result = await lookUp(question, searchDeps(env), cloudModels(env.AI), CUTOFFS);
     // A partial answer is worth showing once, not remembering.
-    if (!result.incomplete.length) ctx.waitUntil(cache.put(key, json(200, result, result.retoX ? DAY : HOUR)));
+    if (!result.incomplete.length && !result.degraded) ctx.waitUntil(cache.put(key, json(200, result, result.retoX ? DAY : HOUR)));
     return json(200, result);
   } catch (e) {
     console.error((e as Error).message);
@@ -61,7 +65,12 @@ export default {
     const visitor = req.headers.get('cf-connecting-ip') ?? '';
     const allowed = async () => (await env.VISITS.limit({ key: visitor })).success;
 
-    if (url.pathname === '/mcp') return handleMcp(req, searchDeps(env), allowed);
+    if (url.pathname === '/mcp') {
+      return handleMcp(req, searchDeps(env), allowed).catch((e: Error) => {
+        console.error(e.message);
+        return json(500, { jsonrpc: '2.0', error: { code: -32603, message: 'Internal error' }, id: null });
+      });
+    }
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (req.method !== 'GET') return json(405, { error: 'method' });
     if (url.pathname !== '/api/idea') return json(404, { error: 'not-found' });

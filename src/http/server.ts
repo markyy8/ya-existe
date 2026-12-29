@@ -23,7 +23,7 @@ export function createApi(deps: Deps & { library: Library }): Server {
     };
     const route = Object.hasOwn(routes, url.pathname) ? routes[url.pathname] : undefined;
     if (!route) return send(404, { error: 'Try /check?q=, /find?q= or /blocks?q=' });
-    if (!q || q.length > 2000) return send(400, { error: 'q is required (up to 2000 characters)' });
+    if (q.length < 3 || q.length > 2000) return send(400, { error: 'q is required (3 to 2000 characters)' });
     try {
       send(200, await route());
     } catch (e) {

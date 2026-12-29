@@ -319,8 +319,8 @@
 
 @media (max-width: 40rem) {
   .where, .way { grid-template-columns: minmax(0, 1fr); }
-  .tabs { gap: 1.1rem; }
-  .tabs button { font-size: 1rem; }
+  .tabs { gap: .9rem; }
+  .tabs button { font-size: .9375rem; white-space: nowrap; }
   .chat, .term { padding: 1rem; }
   .term { font-size: .78rem; }
   .way > .how { grid-area: auto; }

@@ -54,6 +54,7 @@ describe('GitHub Action event filtering and formatting', () => {
   });
 
   test('escapes untrusted Markdown, neutralizes @mentions and rejects unsafe URLs', () => {
+    expect(escapeMarkdown('(@user) @org/team')).toBe('\\(`@user`\\) `@org/team`');
     const escaped = escapeMarkdown('Hola @admin_1 [clic](https://evil.test) <script> `cmd`');
     expect(escaped).toContain('`@admin_1`');
     expect(escaped).not.toContain('[clic](');

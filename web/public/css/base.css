@@ -131,6 +131,11 @@ h3 {
   font-weight: 600;
 }
 
+.go, .copy button, .field button, .next > button, .reto .talk { transition: background-color .15s, transform .1s; }
+.go:hover, .field button:hover:not(:disabled), .next > button:hover, .reto .talk:hover { background-color: #33332f; }
+.ink .go:hover, .tower .tale .go:hover, .copy button:hover { background-color: #ffe35c; }
+:is(.go, .copy button, .field button, .next > button, .reto .talk):active { transform: scale(.98); }
+
 @keyframes spin {
   to { transform: rotate(1turn); }
 }

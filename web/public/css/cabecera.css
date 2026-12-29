@@ -146,5 +146,5 @@ header .ask { margin-top: 1.1rem; font-size: 1rem; }
   .asked nav a:not(.gh) { display: none; }
   .field button { padding: .8rem; }
   .field input { font-size: 1.0625rem; padding: 1rem; }
-  nav { gap: .25rem .85rem; font-size: .9375rem; }
+  nav { gap: .25rem .65rem; font-size: .875rem; }
 }

@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { check } from '../src/core/check.ts';
 import { ecosystemOf } from '../src/core/ecosystem.ts';
 import { planQueries } from '../src/core/plan.ts';
 import { rivalOf } from '../src/core/rival.ts';
@@ -91,4 +92,12 @@ test('a tool the community vouches for is close with less similarity, unless it 
     order([books, looks, stranger], [near, near, near], LOCAL, { ...wanted, idea }).filter((x) => x.close).map((x) => x.candidate.name);
   expect(close('reservar un billete de Renfe')).toEqual(['a/books']);
   expect(close('horarios de Renfe').sort()).toEqual(['a/books', 'a/looks']);
+});
+
+test('an idea with nothing to search is an empty answer, not an error', async () => {
+  const deps = { fetchJson: async () => undefined };
+  for (const idea of ['!!!', 'de la el', '😀😀😀']) {
+    expect(planQueries(idea).github).toEqual([]);
+    expect((await check(idea, { retoX: false }, deps)).candidates).toEqual([]);
+  }
 });

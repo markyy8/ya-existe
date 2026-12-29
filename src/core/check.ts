@@ -49,10 +49,11 @@ async function runSource(source: SourceName, queries: string[], deps: Deps, trou
 
 /** GitHub results written in Python may be installable from PyPI under the repo's name. */
 async function pypiFor(found: RawCandidate[], deps: Deps, trouble: Trouble) {
-  const names = [...new Set(found.filter((c) => c.source === 'github').map((c) => c.name.split('/')[1]!.toLowerCase()))];
-  const hits = await runSource('pypi', names.slice(0, 12), deps, trouble);
+  const inPython = found.filter((c) => c.evidence.language === 'Python');
+  const names = [...new Set(inPython.map((c) => c.name.split('/').at(-1)!.toLowerCase()))];
+  const hits = await runSource('pypi', names.slice(0, 6), deps, trouble);
   // A shared name alone proves nothing: the package has to point back at the repo.
-  return hits.filter((h) => found.some((c) => c.source === 'github' && c.repoUrl === h.repoUrl));
+  return hits.filter((h) => found.some((c) => c.repoUrl === h.repoUrl));
 }
 
 /** Undefined means the page could not be read; an empty list, that nobody there is on it. */
@@ -78,13 +79,16 @@ export async function check(brief: string, options: CheckOptions, deps: Deps): P
   const trouble: Trouble = new Map();
   const warnings = new Set<string>();
   const queries = planQueries(brief, phrasings, kinds, perSource ?? queriesPerSource());
+  // PyPI is asked again as soon as GitHub answers, without waiting for the slowest catalogue.
+  const onGithub = async () => {
+    const repos = await runSource('github', queries.github, deps, trouble);
+    return queries.pypi.length ? [...repos, ...(await pypiFor(rank(repos, brief, phrasings), deps, trouble))] : repos;
+  };
   const [similar, ...lists] = await Promise.all([
     retoX ? findRetoX([brief, ...phrasings], deps, trouble) : undefined,
-    ...SOURCES.map((s) => runSource(s, queries[s], deps, trouble)),
+    ...SOURCES.map((s) => (s === 'github' ? onGithub() : runSource(s, queries[s], deps, trouble))),
   ]);
-  const found = lists.flat();
-  const onPypi = !queries.pypi.length ? [] : await pypiFor(rankedGithub(found, brief, phrasings), deps, trouble);
-  const ranked = rank([...found, ...onPypi], brief, phrasings);
+  const ranked = rank(lists.flat(), brief, phrasings);
   const wanted = kinds.length ? ranked.filter((c) => c.kinds.some((k) => kinds.includes(k))) : ranked;
 
   let ownBlocks: CheckResult['ownBlocks'] = [];
@@ -108,9 +112,6 @@ export async function check(brief: string, options: CheckOptions, deps: Deps): P
   };
 }
 
-const rankedGithub = (found: RawCandidate[], brief: string, phrasings: string[]) =>
-  rank(found.filter((c) => c.source === 'github'), brief, phrasings);
-
 /** "I need something that does X now": only things an agent can run or connect to. */
 export async function findTool(task: string, options: CheckOptions, deps: Deps) {
   const kinds: Kind[] = options.kinds?.length ? options.kinds : ['mcp', 'cli', 'skill'];
@@ -120,5 +121,6 @@ export async function findTool(task: string, options: CheckOptions, deps: Deps) 
 }
 
 export async function searchSource(source: SourceName, query: string, deps: Deps): Promise<Candidate[]> {
-  return rank(await adapters[source](query, deps.fetchJson), query, [], 0);
+  // Our own list comes whole, so here it has to match.
+  return rank(await adapters[source](query, deps.fetchJson), query, [], source === 'community' ? 0.3 : 0);
 }

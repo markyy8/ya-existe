@@ -56,6 +56,8 @@ export function createFetcher(cache: Cache = new HttpCache(), doFetch: typeof fe
         cache.set(url, res.status, read && res.ok ? JSON.stringify(parsed) : body);
         return parsed;
       }
+      // An unread body keeps the connection busy, and Cloudflare allows six at a time.
+      await res.body?.cancel().catch(() => {});
       const limited = res.status === 429 || (res.status === 403 && (res.headers.get('x-ratelimit-remaining') === '0' || res.headers.has('retry-after')));
       if (limited || res.status >= 500) {
         const reset = limited ? Number(res.headers.get('x-ratelimit-reset')) * 1000 - Date.now() + 1000 : 0;

@@ -62,11 +62,28 @@ const MAX_WAIT = 1_500;
 const NO_CACHE = { get: () => undefined, set: () => {} };
 /** Seconds to keep each answer. -1 is never: an error may be gone a moment later. */
 const KEEP = { cacheEverything: true, cacheTtlByStatus: { '200-299': DAY, '404': HOUR, '400-403': -1, '405-599': -1 } };
-const viaEdge = async (url: string, init?: RequestInit) => {
-  const res = await fetch(url, { ...init, cf: KEEP } as RequestInit);
-  const limited = res.status === 403 || res.status === 429;
-  return limited && url.startsWith(GITHUB_SEARCH) ? ((await searchByGraphQL(url, init).catch(() => undefined)) ?? res) : res;
-};
+/** Cloudflare never keeps answers to requests with a key, so the ones from GitHub are kept by hand. Only public repos. */
+async function fromGithub(url: string, init?: RequestInit): Promise<Response> {
+  const key = `https://cache.invalid/${encodeURIComponent(url)}`;
+  const known = await edgeCache().match(key);
+  if (known) return known;
+  let res = await fetch(url, init);
+  if (res.status === 403 || res.status === 429) {
+    const other = await searchByGraphQL(url, init).catch(() => undefined);
+    if (other) {
+      await res.body?.cancel();
+      res = other;
+    }
+  }
+  if (!res.ok) return res;
+  const body = await res.text();
+  const headers = { 'cache-control': `max-age=${DAY}` };
+  await edgeCache().put(key, new Response(body, { headers })).catch(() => {});
+  return new Response(body);
+}
+
+const viaEdge = (url: string, init?: RequestInit) =>
+  url.startsWith(GITHUB_SEARCH) ? fromGithub(url, init) : fetch(url, { ...init, cf: KEEP } as RequestInit);
 
 /** There is no disk here, so the copies of our own lists travel inside the Worker. */
 const BUNDLED = new Map<string, unknown>([[ownUrl(TOOLS_FILE), bundledTools], [ownUrl(NOTES_FILE), bundledRetoX]]);

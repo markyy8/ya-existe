@@ -6,8 +6,8 @@ export type Embed = (texts: string[]) => Promise<Float32Array[]>;
 
 export const MODEL = 'Xenova/paraphrase-multilingual-MiniLM-L12-v2';
 
-/** Whether using the model needs no download. */
-export const hasLocalModel = () => existsSync(join(homeDir(), 'models', MODEL));
+/** Whether using the model needs no download. The folder alone may be from one that was cut short. */
+export const hasLocalModel = () => existsSync(join(homeDir(), 'models', MODEL, 'onnx', 'model_quantized.onnx'));
 
 let loading: Promise<Embed> | undefined;
 

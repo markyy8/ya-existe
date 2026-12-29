@@ -20,7 +20,7 @@ function typeUpTo(node, length) {
 async function type(length, put, tick) {
   for (let n = 0; n <= length; n++) {
     put(n);
-    await tick(34);
+    await tick(20);
   }
 }
 
@@ -32,7 +32,7 @@ async function press(stage, target, tick) {
   const y = to.top - box.top + to.height * 0.45;
   stage.querySelector('.cursor').style.transform = `translate(${x}px, ${y}px)`;
   stage.classList.add('pointing');
-  await tick(750);
+  await tick(500);
   target.classList.add('pressed');
   await tick(180);
   target.classList.remove('pressed');

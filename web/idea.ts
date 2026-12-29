@@ -40,6 +40,8 @@ export type IdeaResult = {
   /** Missing when the page could not be read. */
   retoX?: RetoXProject[];
   incomplete: string[];
+  /** The translation or the comparison failed, so the answer is worse than usual and must not be remembered. */
+  degraded?: true;
 };
 
 /** npm sometimes returns a README's first badge as the description. */
@@ -93,10 +95,17 @@ const toMatch = ({ candidate: c, similarity, close }: Scored): Match => {
   };
 };
 
+/** With the idea in two languages, the hundred texts that the model on Cloudflare takes in one call. */
+const MOST = 98;
+
 export async function lookUp(question: Question, deps: Deps, models: Models, cut = LOCAL): Promise<IdeaResult> {
   const { idea } = question;
   const retoX = findRetoX([idea], deps);
-  const translate = () => models.translate().then((t) => translateIdea(idea, t)).catch(() => idea);
+  let degraded = false as boolean;
+  const translate = () => models.translate().then((t) => translateIdea(idea, t)).catch(() => {
+    degraded = true;
+    return idea;
+  });
   const english = question.english ?? (needsTranslation(idea) ? await translate() : idea);
 
   const said = terms(isShouted(idea) ? idea.toLowerCase() : idea);
@@ -104,7 +113,7 @@ export async function lookUp(question: Question, deps: Deps, models: Models, cut
   // A name such as "Renfe" finds more alone. Then English, for most catalogues, and the idea as it was written.
   const phrasings = [...(brand ? [brand.word] : []), english, withoutVerbs(idea)];
   // Already translated here, and Reto X is asked above with the idea as it was written.
-  const found = await check(english, { phrasings, limit: 100, retoX: false }, { ...deps, translate: undefined });
+  const found = await check(english, { phrasings, limit: MOST, perSource: 3, retoX: false }, { ...deps, translate: undefined });
 
   // Words get candidates in; meaning decides which ones stay and in what order.
   const similarities = await models.embed()
@@ -113,10 +122,17 @@ export async function lookUp(question: Question, deps: Deps, models: Models, cut
       const similarity = Math.max(dot(inEnglish!, v), dot(asWritten!, v));
       return onlyName(found.candidates[i]!) ? similarity * NAME_ONLY : similarity;
     }))
-    .catch(() => found.candidates.map((c) => c.relevance * 0.6));
+    .catch(() => {
+      degraded = true;
+      return undefined;
+    });
   const wanted = { idea, brand: brand?.stem, rival: rivalOf([idea, english]) !== undefined, kinds: said.map((t) => t.stem) };
-  const matches = order(found.candidates, similarities, cut, wanted).slice(0, 15).map(toMatch);
+  // Without meaning there are only words, and those are measured with the local cutoffs.
+  const matches = (similarities
+    ? order(found.candidates, similarities, cut, wanted)
+    : order(found.candidates, found.candidates.map((c) => c.relevance * 0.6), LOCAL, wanted))
+    .slice(0, 15).map(toMatch);
 
   const people = await retoX;
-  return { idea, english, matches, ...(people && { retoX: people }), incomplete: found.incomplete };
+  return { idea, english, matches, ...(people && { retoX: people }), incomplete: found.incomplete, ...(degraded ? { degraded: true as const } : {}) };
 }

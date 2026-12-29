@@ -189,3 +189,9 @@ test('GitHub answers through GraphQL in the shape of its normal search', async (
   const [found] = await adapters.github('split', async () => res!.json());
   expect(found).toMatchObject({ name: 'a/split', evidence: { stars: 5, license: 'MIT', language: 'Go', openIssues: 2 } });
 });
+
+test('without the models there are still results, and the answer is marked so nobody keeps it', async () => {
+  const r = await lookUp({ idea: 'split expenses with friends' }, { fetchJson: github }, broken, { related: 0.6, close: 0.72, brand: 0.52 });
+  expect(r.matches.map((m) => m.name)).toContain('a/split');
+  expect(r.degraded).toBe(true);
+});

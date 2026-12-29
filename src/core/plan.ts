@@ -55,16 +55,19 @@ export function planQueries(brief: string, phrasings: string[] = [], kinds: Kind
   const guesses = uniq(
     [head, ...phrasings.flatMap((p) => terms(p).filter((t) => !t.generic).slice(0, 1).map((t) => t.word))]
       .filter((w) => /^[a-z0-9]{3,}$/.test(fold(w)))
-      .slice(0, 3)
+      .slice(0, 2)
       .flatMap((w) => [w, `${w}-cli`, `${w}-mcp`, `mcp-${w}`]),
   );
 
   const inLanguage = ecosystem ? ` language:${ecosystem.github}` : '';
   // Only projects in use: GitHub's own order buries them under newer namesakes. Shorter, because every word must match.
   const rival = rivalOf([brief, ...phrasings]);
-  const known = rival ? `${rival} alternative` : text[0]!.split(' ').slice(0, 2).join(' ');
+  const [first] = text;
+  // Only signs or filler words: there is nothing to ask anybody.
+  if (!first?.trim() || !subject) return { github: [], npm: [], skills: [], 'mcp-registry': [], pypi: [], community: [] };
+  const known = rival ? `${rival} alternative` : first.split(' ').slice(0, 2).join(' ');
   const plan: Plan = {
-    github: uniq([text[0]!, `${known} stars:>10`, ...text.slice(1)]).slice(0, perSource).map((q) => q + inLanguage),
+    github: uniq([first, `${known} stars:>10`, ...text.slice(1)]).slice(0, perSource).map((q) => q + inLanguage),
     npm: text.slice(0, 3),
     skills: uniq([...short, compact(brief), subject]).slice(0, 4),
     'mcp-registry': words.slice(0, 5),
