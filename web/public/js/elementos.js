@@ -15,6 +15,24 @@ export function link(url, textContent, className = '') {
   return el('a', { href: url, target: '_blank', rel: 'noopener', textContent, className });
 }
 
+/** The repository an address belongs to, or nothing if it is not a GitHub project. */
+export function githubRepo(url) {
+  const [, repo] = https(url)?.match(/^https:\/\/(?:www\.)?github\.com\/([\w.-]+\/[\w.-]+)/) ?? [];
+  return repo && `https://github.com/${repo.replace(/\.git$/, '')}`;
+}
+
+/** Where to go from a project. The name is in each label for whoever hears the links one by one. */
+export function projectLinks({ name, homepage, repo, canJoin = true, openIssues }) {
+  const site = https(homepage);
+  const to = (url, text, label) => Object.assign(link(url, text), { ariaLabel: `${text}: ${label}` });
+  const links = [
+    site && site !== repo && to(site, 'Abrir web', name),
+    repo && to(repo, 'Ver código', name),
+    repo && canJoin && to(`${repo}/issues`, openIssues ? `Colaborar (${openIssues} temas abiertos)` : 'Colaborar', name),
+  ].filter(Boolean);
+  return links.length > 0 && el('p', { className: 'links' }, ...links);
+}
+
 /** A link when the address can be trusted, and plain text otherwise. */
 export function linkOrText(url, text) {
   const safe = https(url);
@@ -22,7 +40,7 @@ export function linkOrText(url, text) {
 }
 
 export function copyButton(text, label, done = 'Copiado') {
-  const button = el('button', { type: 'button', textContent: label });
+  const button = el('button', { type: 'button', textContent: label, ariaLive: 'polite' });
   button.onclick = async () => {
     try {
       await navigator.clipboard.writeText(text);

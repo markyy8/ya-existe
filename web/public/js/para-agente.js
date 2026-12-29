@@ -1,5 +1,6 @@
 /** The text that hands a search over to Claude Code, Codex or any other agent. */
 import { https } from './elementos.js';
+import { licenceText } from './licencia.js';
 
 const MOST = 5;
 
@@ -7,18 +8,14 @@ const MOST = 5;
 const oneLine = (text) =>
   String(text).replace(/[^\p{L}\p{N}@/._+() -]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
 
-/** Some packages put a whole sentence in the licence field. */
-export const licenceName = (licence) => (licence.startsWith('custom') ? 'propia' : licence);
-
-function entry({ name, url, license }, i) {
-  const terms = license ? `licencia ${oneLine(licenceName(license))}` : 'sin licencia indicada';
-  return `${i + 1}. ${oneLine(name)} (${terms})\n   ${https(url)}`;
+function entry({ name, url, license, archived }, i) {
+  const state = archived ? ', archivado' : '';
+  return `${i + 1}. ${oneLine(name)} (${oneLine(licenceText(license))}${state})\n   ${https(url)}`;
 }
 
 /** Descriptions stay out: they are free text by strangers, and the agent can read each project itself. */
 export function agentText(idea, matches, page) {
-  const closeFirst = [...matches.filter((m) => m.close), ...matches.filter((m) => !m.close)];
-  const best = closeFirst.filter((m) => https(m.url)).slice(0, MOST);
+  const best = matches.filter((m) => https(m.url)).slice(0, MOST);
   const lines = [
     `Quiero crear esto: ${idea.replace(/\s+/g, ' ').trim()}`,
     '',

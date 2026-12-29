@@ -59,7 +59,7 @@ export function finish(stage) {
   if (kindOf(stage) === 'chat') {
     const say = stage.querySelector('.say');
     say.textContent = say.dataset.idle ?? say.textContent;
-    decide(stage, stage.querySelector('.picks button:last-child'));
+    decide(stage, stage.querySelector('.picks button'));
   }
 }
 
@@ -69,7 +69,7 @@ const SCENES = {
     const say = $('.say');
     const message = $('.me').textContent;
     const sources = [...stage.querySelectorAll('.call li')];
-    const pick = $('.picks button:last-child');
+    const pick = $('.picks button');
     say.dataset.idle ??= say.textContent;
     for (const source of sources) source.classList.add('off');
     pick.classList.remove('chosen');

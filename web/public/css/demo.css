@@ -280,6 +280,9 @@
 .where dt { font-weight: 700; }
 .where dd { margin: .15rem 0 0; font-size: 1.125rem; }
 
+.versus { margin-top: 3rem; }
+.versus + .where { margin-top: 1rem; }
+
 .fine {
   max-width: 46rem;
   margin: .75rem 0 0;

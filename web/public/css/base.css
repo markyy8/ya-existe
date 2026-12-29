@@ -32,11 +32,8 @@ a { color: inherit; text-underline-offset: .18em; }
 /* The road runs edge to edge in 100vw, which also counts a classic scrollbar. */
 header, .join { overflow-x: clip; }
 
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
+button, input { color: inherit; font: inherit; }
+button { cursor: pointer; }
 
 .road {
   height: 88px;

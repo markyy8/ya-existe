@@ -30,7 +30,7 @@
       <a class="gh" href="https://github.com/markyy8/ya-existe">GitHub</a>
     </nav>
     <h1><a href="/">¿Ya existe?</a></h1>
-    <p><strong>No reinventes la rueda.</strong> Cuéntanos qué quieres crear y te enseñamos lo que otros ya han hecho. También puede comprobarlo tu agente de IA antes de programar.</p>
+    <p><strong>No reinventes la rueda.</strong> Salen tantas herramientas que nadie llega a verlas todas. Cuéntanos qué necesitas y te enseñamos lo que ya está hecho.</p>
     <form id="form" action="/" role="search">
       <label for="idea">Tu idea</label>
       <div class="field">
@@ -38,10 +38,10 @@
         <button>Buscar</button>
       </div>
     </form>
-    <p id="examples">Prueba con
-      <a href="/?idea=reservar+billetes+de+Renfe">reservar billetes de Renfe</a>,
-      <a href="/?idea=hacer+la+compra+en+Mercadona+con+IA">hacer la compra en Mercadona con IA</a> o
-      <a href="/?idea=dividir+gastos+entre+amigos">dividir gastos entre amigos</a>.
+    <p id="examples">¿Quieres
+      <a href="/?idea=reservar+un+billete+de+Renfe">reservar un billete de Renfe</a>, crear una
+      <a href="/?idea=app+para+estudiar+con+flashcards">app para estudiar con flashcards</a> o
+      <a href="/?idea=validar+un+NIF">validar un NIF</a> en tu código?
     </p>
     <div class="ask">
       <p>¿Prefieres que lo mire tu agente? <a href="#instalar">Elige cómo conectarlo</a></p>
@@ -64,7 +64,7 @@
 <div id="home">
   <section class="wrap part" id="usala">
     <h2>Tu agente lo comprueba antes de crear</h2>
-    <p class="lead">Hay herramientas muy buenas repartidas por mil sitios, y muchas ni sabemos que existen. Aquí las buscas todas a la vez.</p>
+    <p class="lead">No hace falta que conozcas todas las herramientas: basta con preguntar.</p>
     <div class="tabs" role="tablist" aria-label="Formas de usarla">
       <button role="tab" id="t-agente" aria-controls="p-agente" aria-selected="true">Con tu agente</button>
       <button role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1">En la web</button>
@@ -73,25 +73,25 @@
 
     <div class="way" role="tabpanel" id="p-agente" aria-labelledby="t-agente">
       <div class="stage chat">
-        <p class="me" data-step>Hazme una app para dividir gastos con mis amigos</p>
+        <p class="me" data-step>Cómprame un billete de Renfe a Barcelona</p>
         <div class="call" data-step>
           <svg class="wheel" viewBox="0 0 100 100" aria-hidden="true"><use href="#rueda"/></svg>
           <p>Mirando qué existe ya</p>
-          <ul><li>GitHub</li><li>npm</li><li>PyPI</li><li>skills.sh</li><li>MCP</li></ul>
+          <ul><li>GitHub</li><li>npm</li><li>PyPI</li><li>skills.sh</li><li>MCP</li><li>Comunidad</li></ul>
         </div>
         <ul class="found">
-          <li data-step><b>shynewt/kostos</b> <span>66 estrellas</span></li>
-          <li data-step><b>HorusGoul/trizum</b> <span>11 estrellas</span></li>
-          <li data-step><b>splitwise-mcp</b> <span>1700 descargas/semana</span></li>
+          <li data-step><b>mejiasd3v/renfe-cli</b> <span>Busca, reserva y paga por Bizum · MIT</span></li>
+          <li data-step><b>luisgonzaleznf/renfe-cli</b> <span>Horarios y precios, no compra</span></li>
+          <li data-step><b>seifreed/renfecli</b> <span>Trenes y tarifas, no compra</span></li>
         </ul>
-        <p class="it" data-step>Esto ya existe, y hay varias de código abierto. ¿Qué hacemos?</p>
+        <p class="it" data-step>Ya hay una herramienta que lo hace, así que no la programo desde cero. ¿Qué hacemos?</p>
         <div class="picks" data-step>
-          <button type="button" data-reply="Genial, eso que te ahorras. Te ayudo a poner Kostos en marcha.">Usarla tal cual</button>
-          <button type="button" data-reply="Cojo de Trizum la parte de repartir gastos y la meto en tu app.">Coger solo una parte</button>
-          <button type="button" data-reply="La licencia de Trizum lo permite. Hago una copia y la adaptamos a vosotros.">Copiarla y adaptarla</button>
-          <button type="button" class="chosen" data-reply="Vale. Partimos de lo que hay y dedicamos el tiempo a lo que le falta.">Crear solo lo que falta</button>
+          <button type="button" class="chosen" data-reply="Uso renfe-cli. Te enseño los trenes, eliges tú y el pago lo apruebas en tu banco.">Usarla tal cual</button>
+          <button type="button" data-reply="Cojo la parte que busca trenes y la meto en tu proyecto.">Coger solo una parte</button>
+          <button type="button" data-reply="Su licencia, MIT, lo permite. Hago una copia y la adaptamos a lo que necesitas.">Copiarla y adaptarla</button>
+          <button type="button" data-reply="Vale. Partimos de lo que hay y dedicamos el tiempo a lo que le falta.">Crear solo lo que falta</button>
         </div>
-        <p class="it last" data-step aria-live="polite">Vale. Partimos de lo que hay y dedicamos el tiempo a lo que le falta.</p>
+        <p class="it last" data-step aria-live="polite">Uso renfe-cli. Te enseño los trenes, eliges tú y el pago lo apruebas en tu banco.</p>
         <div class="box" aria-hidden="true"><span class="say">Pide algo a tu agente</span><i>Enviar</i></div>
         <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l14 11-6.5.8L9.5 20z"/></svg>
       </div>
@@ -121,7 +121,7 @@
       </div>
       <div class="how">
         <h3>Escribe tu idea con tus palabras</h3>
-        <p>En español y sin instalar nada. Separamos lo más parecido de lo que puedes usar ya, lo que te sirve de base y lo que te puede enseñar algo.</p>
+        <p>En español y sin instalar nada. De cada proyecto ves de dónde sale, si sigue activo, qué licencia tiene y cómo hablar con quien lo hace.</p>
         <p><a class="go" href="#idea">Probar con mi idea</a></p>
       </div>
     </div>
@@ -141,10 +141,17 @@
       </div>
     </div>
     <div class="play" id="player" hidden><button type="button" id="play">Pausar</button> <span id="now"></span> <span id="bars" aria-hidden="true"></span></div>
-    <p class="fine"><span>Los resultados son reales, del 29 de diciembre de 2026, y están acortados. La conversación con el agente es un ejemplo.</span></p>
+    <p class="fine">Es una demostración: la conversación es un ejemplo y no se compra nada. Los proyectos son reales, vistos el 29 de diciembre de 2026, y sus datos están acortados. <a href="https://github.com/mejiasd3v/renfe-cli">renfe-cli</a> no es una herramienta oficial de Renfe.</p>
     <dl class="where">
       <div><dt>Miramos en</dt><dd>GitHub, npm, PyPI, skills.sh, el registro oficial de MCP y la lista de la comunidad</dd></div>
       <div><dt>Funciona con</dt><dd>Claude Code, Codex, Cursor, VS Code, Gemini CLI y cualquier agente compatible con MCP</dd></div>
+    </dl>
+    <h3 class="versus">¿En qué se diferencia de un directorio o de buscar en Google?</h3>
+    <dl class="where">
+      <div><dt>Preguntas una sola vez</dt><dd>Miramos en varios catálogos a la vez, para que no tengas que recorrerlos.</dd></div>
+      <div><dt>Sabes qué hacer con cada resultado</dt><dd>Usarlo, coger una parte, adaptarlo o crear lo que falta. Si hay un comando para empezar, también te lo damos.</dd></div>
+      <div><dt>Incluye lo que hace la comunidad en español</dt><dd>También los 152 proyectos del Reto X, para que encuentres a quien está en algo parecido.</dd></div>
+      <div><dt>Tu agente lo mira por ti</dt><dd>Si lo conectas, lo comprueba antes de ponerse a programar.</dd></div>
     </dl>
   </section>
 
@@ -253,7 +260,8 @@
       </div>
       <div class="why">
         <h3>Por qué la hice</h3>
-        <p>Hice una app para estudiar para el <a href="https://elretox.com">Reto X</a>. En el mismo reto había otras dos.</p>
+        <p>Quería un billete de Renfe. No sabía que ya había una herramienta que los busca y los reserva, y mi agente lo montó todo desde cero.</p>
+        <p>También hice una app para estudiar para el <a href="https://elretox.com">Reto X</a>. En el mismo reto había otras dos.</p>
         <p>Cada uno la suya, y seguro que habríamos llegado más lejos juntando lo que teníamos. Por eso hice esta herramienta: para encontrarnos antes y apoyarnos en lo que ya hay.</p>
         <p class="by"><a href="https://x.com/markyyFN">@markyyFN</a></p>
       </div>

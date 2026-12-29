@@ -28,7 +28,7 @@ header p {
   line-height: 1.4;
 }
 
-label {
+header label {
   display: block;
   margin-bottom: .5rem;
   font-weight: 600;
@@ -42,18 +42,16 @@ label {
 }
 .field:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-input {
+.field input {
   flex: 1;
   min-width: 0;
   padding: 1.1rem 1.25rem;
   border: 0;
   background: none;
-  color: inherit;
-  font: inherit;
   font-size: 1.25rem;
   outline: 0;
 }
-input::placeholder { color: #6f6f6a; }
+.field input::placeholder { color: #6f6f6a; }
 
 .field button {
   margin: .4rem;
@@ -118,7 +116,7 @@ header .ask { margin-top: 1.1rem; font-size: 1rem; }
 
 .asked header p, .asked .ask, .asked header .road { display: none; }
 
-.asked label {
+.asked header label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -129,7 +127,7 @@ header .ask { margin-top: 1.1rem; font-size: 1rem; }
 
 .asked .field { flex-direction: row; }
 
-.asked input { padding: .6rem .9rem; font-size: 1.0625rem; }
+.asked .field input { padding: .6rem .9rem; font-size: 1.0625rem; }
 
 .asked .field button { margin: .3rem; padding: .3rem 1rem; }
 
@@ -147,6 +145,6 @@ header .ask { margin-top: 1.1rem; font-size: 1rem; }
   .field { flex-direction: column; }
   .asked nav a:not(.gh) { display: none; }
   .field button { padding: .8rem; }
-  input { font-size: 1.0625rem; padding: 1rem; }
+  .field input { font-size: 1.0625rem; padding: 1rem; }
   nav { gap: .25rem .85rem; font-size: .9375rem; }
 }

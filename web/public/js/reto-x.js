@@ -1,5 +1,5 @@
 /** People from the same challenge who are working on something close to the idea. */
-import { el, https, link, linkOrText } from './elementos.js';
+import { el, githubRepo, https, link, linkOrText, projectLinks } from './elementos.js';
 
 /** Keeps whoever has a name and a user that can exist on X: the rest cannot be linked. */
 function valid(list) {
@@ -9,7 +9,7 @@ function valid(list) {
     .filter(({ name, user }) => name && /^\w{1,15}$/.test(user));
 }
 
-function person({ name, user, url, summary, post }) {
+function person({ name, user, url, summary, post, repo }) {
   const profile = `https://x.com/${user}`;
   const postUrl = https(post);
   return el('li', {},
@@ -17,6 +17,7 @@ function person({ name, user, url, summary, post }) {
       el('h3', {}, linkOrText(url, name)),
       summary && el('p', { textContent: summary }),
       el('p', {}, 'De ', link(profile, `@${user}`), postUrl && ' · ', postUrl && link(postUrl, 'Ver su publicación')),
+      projectLinks({ name, repo: githubRepo(repo) ?? githubRepo(url) }),
     ),
     link(profile, `Hablar con @${user}`, 'talk'),
   );

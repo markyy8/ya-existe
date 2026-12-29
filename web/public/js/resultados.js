@@ -1,13 +1,9 @@
 /** Turns an answer from the API into what is seen under the search box. */
-import { copyButton, el, https, link, linkOrText } from './elementos.js';
-import { agentText, licenceName } from './para-agente.js';
+import { copyButton, el, https, link } from './elementos.js';
+import { agentText } from './para-agente.js';
 import { retoBlock } from './reto-x.js';
+import { card } from './tarjeta.js';
 
-const USES = [
-  ['run', 'Úsalo ya'],
-  ['build', 'Constrúyelo encima de esto'],
-  ['learn', 'Aprende de cómo lo hicieron'],
-];
 /** How the API names a source that did not answer. */
 const SOURCES = {
   github: 'GitHub',
@@ -18,71 +14,37 @@ const SOURCES = {
   community: 'la lista de la comunidad',
   'reto-x': 'el Reto X',
 };
-const SITES = {
-  'github.com': 'GitHub',
-  'npmjs.com': 'npm',
-  'pypi.org': 'PyPI',
-  'skills.sh': 'skills.sh',
-  'registry.modelcontextprotocol.io': 'Registro de MCP',
-};
-const number = new Intl.NumberFormat('es', { notation: 'compact', maximumFractionDigits: 1 });
-const month = new Intl.DateTimeFormat('es', { month: 'short', year: 'numeric' });
+/** Results in sight before asking for more, so that people from Reto X are not buried. */
+const IN_SIGHT = 5;
 
-/** The API does not name the source of each result, but its address does. Only community ones carry a check date. */
-function sourceOf({ checked, url }) {
-  if (checked) return 'Comunidad';
-  const safe = https(url);
-  if (!safe) return '';
-  const site = new URL(safe).hostname.replace(/^www\./, '');
-  return SITES[site] ?? site;
-}
-
-function factsOf({ stars, weeklyDownloads, lastActivity, license }) {
-  return [
-    stars && `${number.format(stars)} ${stars === 1 ? 'estrella' : 'estrellas'}`,
-    weeklyDownloads && `${number.format(weeklyDownloads)} descargas/semana`,
-    lastActivity && `Activo en ${month.format(new Date(lastActivity))}`,
-    license ? `Licencia ${licenceName(license)}` : 'Sin licencia indicada',
-  ].filter(Boolean);
-}
-
-function row(match) {
-  const { name, url, description, install } = match;
-  const source = sourceOf(match);
-  return el('li', {},
-    el('div', {},
-      el('div', { className: 'name' },
-        el('h3', {}, linkOrText(url, name)),
-        source && el('span', { className: 'src', textContent: source }),
-      ),
-      description && el('p', { textContent: description }),
-      install && el('div', { className: 'install' }, el('code', { textContent: install }), copyButton(install, 'Copiar')),
-    ),
-    el('p', { className: 'facts' }, ...factsOf(match).map((fact) => el('span', { textContent: fact }))),
-  );
-}
-
-/** A long list shows its start and keeps the rest one tap away, so the other groups are not buried. */
-function group(title, list) {
-  const inSight = list.length > 6 ? 4 : list.length;
-  const rest = list.slice(inSight);
+/** In the order the API gives: it knows more about each project than the page does. */
+function list(matches) {
+  const rest = matches.slice(IN_SIGHT);
   return el('section', { className: 'group' },
-    el('h2', { textContent: title }),
-    el('ul', {}, ...list.slice(0, inSight).map(row)),
-    rest.length && el('details', {},
+    el('h2', { textContent: 'Lo que hemos encontrado' }),
+    el('ul', {}, ...matches.slice(0, IN_SIGHT).map(card)),
+    rest.length > 0 && el('details', {},
       el('summary', { textContent: `Ver otros ${rest.length}` }),
-      el('ul', {}, ...rest.map(row)),
+      el('ul', {}, ...rest.map(card)),
     ),
   );
 }
 
-function groupsOf(matches) {
-  const close = matches.filter((m) => m.close);
-  const others = matches.filter((m) => !m.close);
-  return [
-    ['Lo más parecido', close],
-    ...USES.map(([use, title]) => [title, others.filter((m) => m.use === use)]),
-  ].filter(([, list]) => list.length).map(([title, list]) => group(title, list));
+/** Most catalogues are in English. A bad translation spoils the search, so it is shown and can be fixed. */
+function translation(english, searchAgain) {
+  const input = el('input', { name: 'en', value: english, required: true, minLength: 3, maxLength: 200, autocomplete: 'off', lang: 'en' });
+  const form = el('form', { className: 'fix' },
+    el('label', {}, 'Tu idea en inglés', input),
+    el('button', { textContent: 'Repetir la búsqueda' }),
+  );
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    searchAgain(input.value.trim());
+  };
+  return el('details', { className: 'peek' },
+    el('summary', {}, 'Hemos buscado: ', el('b', { textContent: english, lang: 'en' }), '. ', el('u', { textContent: 'Corregir' })),
+    form,
+  );
 }
 
 /** What the page says about the search as a whole. */
@@ -91,7 +53,7 @@ function summary(idea, matches) {
   if (close === 1) {
     return {
       verdict: 'Hay un proyecto muy parecido.',
-      advice: 'Ya tienes parte del camino hecho. Pruébalo y dedica tu tiempo a lo que le falta.',
+      advice: 'Pruébalo y dedica tu tiempo a lo que le falta.',
       post: `Mi idea: "${idea}". Ya hay un proyecto muy parecido, así que no empiezo de cero.`,
       missing: '¿Falta algo o sobra algo?',
     };
@@ -99,7 +61,7 @@ function summary(idea, matches) {
   if (close) {
     return {
       verdict: `Hay ${close} proyectos muy parecidos.`,
-      advice: 'Ya tienes parte del camino hecho. Pruébalos y dedica tu tiempo a lo que les falta.',
+      advice: 'Pruébalos y dedica tu tiempo a lo que les falta.',
       post: `Mi idea: "${idea}". Ya hay ${close} proyectos muy parecidos, así que no empiezo de cero.`,
       missing: '¿Falta algo o sobra algo?',
     };
@@ -153,15 +115,16 @@ const report = (idea, question) =>
     '. Se abre un formulario público de GitHub con tu idea ya escrita, y no se envía hasta que tú quieras.',
   );
 
-export function showResults(place, { idea, matches, incomplete, retoX }) {
+/** `searchAgain` receives the idea in English, as the reader corrects it. */
+export function showResults(place, { idea, english, matches, incomplete = [], retoX }, searchAgain) {
   const { verdict, advice, post, missing } = summary(idea, matches);
-  const forAgent = matches.length && agentText(idea, matches, location.href);
+  const forAgent = matches.length > 0 && agentText(idea, matches, location.href);
   const anyClose = matches.some((m) => m.close);
-  const [first, ...others] = groupsOf(matches);
   const silent = incomplete.map((source) => SOURCES[source] ?? source).join(' y ');
+  const heading = el('h2', { className: 'verdict', textContent: verdict, tabIndex: -1 });
 
   place.replaceChildren(...[
-    el('h2', { className: 'verdict', textContent: verdict }),
+    heading,
     el('p', { className: 'advice', textContent: advice }),
     el('div', { className: 'next' },
       forAgent && copyButton(forAgent, 'Pasar a mi agente', 'Copiado. Pégalo en tu agente'),
@@ -171,12 +134,14 @@ export function showResults(place, { idea, matches, incomplete, retoX }) {
       el('summary', { textContent: 'Ver el texto para tu agente' }),
       el('pre', { textContent: forAgent, tabIndex: 0 }),
     ),
-    silent && el('p', { className: 'note', textContent: `Faltan resultados de ${silent}. Prueba otra vez en un minuto.` }),
+    english && english.toLowerCase() !== idea.toLowerCase() && translation(english, searchAgain),
+    silent && el('p', { className: 'note', textContent: `No ha respondido ${silent}. Prueba en un minuto.` }),
     // With nothing close, telling us is the most useful thing left to do, so it goes first.
     !anyClose && report(idea, missing),
-    first,
+    matches.length > 0 && list(matches),
     retoBlock(retoX),
-    ...others,
     anyClose && report(idea, missing),
   ].filter(Boolean));
+  // A screen reader reads the verdict, and the keyboard goes on from here.
+  heading.focus({ preventScroll: true });
 }

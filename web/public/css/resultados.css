@@ -19,7 +19,9 @@ body:not(.searching) .wait .wheel { display: none; }
 main { padding-block: 2rem 3rem; min-height: 60vh; }
 
 #status { margin: 0; color: var(--soft); }
+#results > .go { margin-top: 1rem; border: 0; }
 
+.verdict:focus { outline: 0; }
 .verdict {
   margin: 0 0 .5rem;
   font-size: clamp(1.75rem, 5vw, 3.25rem);
@@ -93,7 +95,7 @@ main { padding-block: 2rem 3rem; min-height: 60vh; }
   gap: .1rem .6rem;
 }
 
-.src {
+.tag {
   padding: 0 .45rem;
   border: 1.5px solid var(--ink);
   border-radius: 5px;
@@ -104,23 +106,46 @@ main { padding-block: 2rem 3rem; min-height: 60vh; }
 }
 
 .note { max-width: 42rem; color: var(--soft); }
+.tag.ours { background: var(--yellow); }
+.tag.old { border-color: var(--soft); color: var(--soft); }
 
-.group { margin-top: 1.75rem; }
-.reto + .group, .group + .group { margin-top: 3rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.links a { padding-block: .2rem; font-weight: 600; }
 
+.fix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .6rem;
+  margin-top: .5rem;
+  color: var(--ink);
+}
+.fix label { flex: 1 1 16rem; font-weight: 600; }
+.fix input {
+  display: block;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .5rem .7rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+.fix button {
+  padding: .5rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: none;
+  font-weight: 600;
+}
+
+.group { margin-top: 1.5rem; }
 .group ul {
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: 2px solid var(--ink);
 }
-.group li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 11rem;
-  gap: .25rem 2rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid var(--line);
-}
+.group li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .group summary { padding-block: .8rem; font-weight: 600; }
 .group details ul { border-top: 1px solid var(--line); }
 .group h3 {
@@ -132,13 +157,14 @@ main { padding-block: 2rem 3rem; min-height: 60vh; }
 .group p { margin: .25rem 0 0; overflow-wrap: anywhere; }
 
 .facts {
-  margin: 0;
-  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .9rem;
   color: var(--soft);
   font-size: .9375rem;
-  line-height: 1.45;
 }
-.facts span { display: block; }
+
+.ways-out { font-size: .9375rem; }
 
 .install {
   display: flex;
@@ -209,8 +235,6 @@ main { padding-block: 2rem 3rem; min-height: 60vh; }
 @media (max-width: 40rem) {
   main { padding-top: 1.25rem; }
   .next > button { width: 100%; }
-  .group li { grid-template-columns: minmax(0, 1fr); }
-  .facts span { display: inline; margin-right: .9rem; }
   .reto li { grid-template-columns: minmax(0, 1fr); }
   .reto .talk { justify-self: start; }
 }
