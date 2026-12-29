@@ -1,19 +1,27 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
+import { extname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createFetcher, type FetchJson } from '../src/core/http.ts';
 import { localEmbedder } from '../src/library/embed.ts';
 import { type IdeaResult, lookUp, type Models } from './idea.ts';
 import { localTranslator } from './translate.ts';
 
-const FILES: Record<string, [file: string, type: string]> = {
-  '/': ['index.html', 'text/html; charset=utf-8'],
-  '/style.css': ['style.css', 'text/css; charset=utf-8'],
-  '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
-  '/demo.js': ['demo.js', 'text/javascript; charset=utf-8'],
-  '/og.png': ['og.png', 'image/png'],
-  '/bricolage.woff2': ['bricolage.woff2', 'font/woff2'],
+const PUBLIC = new URL('./public/', import.meta.url);
+const TYPES: Record<string, string> = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
 };
+/** Only what is in the folder when the server starts, by exact path: no request can reach anything else. */
+const FILES = new Map(
+  readdirSync(PUBLIC, { recursive: true, encoding: 'utf8' })
+    .filter((file) => extname(file) in TYPES)
+    .map((file) => file.replaceAll('\\', '/'))
+    .map((file) => [file === 'index.html' ? '/' : `/${file}`, { file, type: TYPES[extname(file)]! }]),
+);
 const HEADERS = {
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   'x-content-type-options': 'nosniff',
@@ -72,10 +80,10 @@ export function createSite({ fetchJson, models, perMinute = 10, atOnce = 6, trus
     } catch {
       return json(400, { error: 'url' });
     }
-    const file = Object.hasOwn(FILES, url.pathname) ? FILES[url.pathname] : undefined;
-    if (file) {
-      const body = readFileSync(new URL(`./public/${file[0]}`, import.meta.url));
-      return void res.writeHead(200, { ...HEADERS, 'content-type': file[1], 'cache-control': 'no-cache' }).end(body);
+    const found = FILES.get(url.pathname);
+    if (found) {
+      const body = readFileSync(new URL(found.file, PUBLIC));
+      return void res.writeHead(200, { ...HEADERS, 'content-type': found.type, 'cache-control': 'no-cache' }).end(body);
     }
     if (url.pathname !== '/api/idea') return json(404, { error: 'not-found' });
 
