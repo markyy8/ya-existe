@@ -13,7 +13,13 @@ Estar en la lista no es una auditoría: revisa el código, la licencia y las con
 
 ## Cómo añadir una
 
-Por PR, añadiendo un objeto a `tools.json`, o con el [formulario](https://github.com/markyy8/ya-existe/issues/new/choose) si prefieres que lo hagamos nosotros.
+La forma fácil es el [formulario](https://github.com/markyy8/ya-existe/issues/new?template=proponer-herramienta.yml): la cuentas y nosotros la añadimos.
+
+También puedes hacerlo tú desde el navegador, sin instalar nada:
+
+1. Abre [`tools.json` para editarlo](https://github.com/markyy8/ya-existe/edit/main/community/tools.json).
+2. Pon una coma detrás de la última `}` de la lista y pega debajo tu ficha, con este formato.
+3. Envía el cambio como pull request. Las pruebas se ejecutan solas.
 
 ```json
 {
@@ -31,6 +37,6 @@ Por PR, añadiendo un objeto a `tools.json`, o con el [formulario](https://githu
 }
 ```
 
-`repo`, `install`, `author` y `license` son opcionales. `install` es un solo comando para pegar en la terminal, sin `;`, `|`, `&`, `$`, comillas ni explicaciones; si se instala de otra forma, déjalo fuera. `checked` es el día en que alguien abrió el enlace y comprobó que hace lo que dice.
+`repo`, `install`, `author` y `license` son opcionales; lo demás es obligatorio. Los enlaces empiezan por `https://`, `tags` admite 15 como mucho y `author` es solo el nombre de usuario. `install` es un solo comando para pegar en la terminal, que empieza por un instalador conocido (`npx`, `npm`, `uvx`, `pip`, `go`, `brew`…), sin `;`, `|`, `&`, `$`, comillas ni explicaciones; si se instala de otra forma, déjalo fuera. `checked` es el día en que alguien abrió el enlace y comprobó que hace lo que dice.
 
-Antes de enviarlo, ejecuta `npm test`: dice qué entrada está mal y por qué.
+Si tienes el proyecto en tu ordenador, `npm test` dice qué entrada está mal y por qué.

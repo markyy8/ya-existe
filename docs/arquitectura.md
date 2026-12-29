@@ -36,7 +36,7 @@ flowchart LR
 | --- | --- | --- |
 | Language | TypeScript on Node 22.13+ | Same ecosystem as MCP's main SDK and `npx` distribution |
 | MCP | Official TypeScript MCP SDK, stdio transport on your machine, stateless Streamable HTTP in the Worker | The same `createServer`. Without a library it offers only `prior_art_check` and `find_tool` |
-| CLI | `commander` (or `citty`) | Small, familiar |
+| CLI | `commander` | Small, familiar |
 | Storage | SQLite (built-in `node:sqlite`) in `~/.prior-art/` | Zero setup; cache + library in one file |
 | Embeddings | Local model via `@huggingface/transformers` (small multilingual sentence model), compared in memory | No API key; library stays private |
 | Tests | Vitest + recorded HTTP fixtures | Adapters testable offline |

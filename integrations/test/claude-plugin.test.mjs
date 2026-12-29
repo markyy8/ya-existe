@@ -69,6 +69,6 @@ describe('One-step install links in integrations/README.md', () => {
 
   test('Codex and Gemini CLI one-step commands are present', () => {
     expect(readme).toContain('codex mcp add ya-existe -- npx -y ya-existe mcp');
-    expect(readme).toContain('gemini mcp add --scope user ya-existe -- npx -y ya-existe mcp');
+    expect(readme).toContain('gemini mcp add --scope user ya-existe npx -- -y ya-existe mcp');
   });
 });

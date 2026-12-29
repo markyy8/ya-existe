@@ -49,7 +49,7 @@ body:
         - Skill para agente
         - Herramienta de terminal (CLI)
         - Librería o paquete
-        - Repositorio o plantilla
+        - API
         - App o servicio web
     validations:
       required: true

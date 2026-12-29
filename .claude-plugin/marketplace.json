@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Plugin de ¿Ya existe? para comprobar qué hay hecho antes de programar.",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "plugins": [
     {
       "name": "ya-existe",
       "source": "./integrations/claude-code",
       "description": "Comprueba GitHub, npm, PyPI, skills.sh, MCP Registry, proyectos del Reto X y el catálogo de la comunidad antes de construir.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "license": "MIT",
       "homepage": "https://yaexiste.markyy.dev",
       "repository": "https://github.com/markyy8/ya-existe",

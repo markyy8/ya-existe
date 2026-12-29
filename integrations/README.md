@@ -61,7 +61,7 @@ args = ["-y", "ya-existe", "mcp"]
 
 ### Gemini CLI
 
-1. Ejecuta `gemini mcp add --scope user ya-existe -- npx -y ya-existe mcp`.
+1. Ejecuta `gemini mcp add --scope user ya-existe npx -- -y ya-existe mcp`.
 2. Comprueba la conexión dentro de una sesión con `/mcp`.
 3. Equivale a añadir en `~/.gemini/settings.json` (o `.gemini/settings.json` en un proyecto):
 
