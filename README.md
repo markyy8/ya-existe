@@ -14,18 +14,18 @@
 
 **No reinventemos la rueda cada uno por su lado; juntos llegamos más lejos.**
 
-**¿Ya existe?** reúne varias fuentes en un solo sitio —GitHub, npm, PyPI, skills.sh y el registro oficial de MCP, y en cuanto se integren también los proyectos del [Reto X](https://elretox.com) y un catálogo de la comunidad en `community/tools.json`— para que tú o tu agente comprobéis, antes de construir, qué hay ya hecho. Es gratis y de código abierto.
+**¿Ya existe?** reúne varias fuentes en un solo sitio —GitHub, npm, PyPI, skills.sh, el registro oficial de MCP, los proyectos del [Reto X](https://elretox.com) y una [lista de la comunidad](community/README.md)— para que tú o tu agente comprobéis, antes de construir, qué hay ya hecho. Hay muchísimas herramientas y no llegamos a verlas. Es gratis y de código abierto.
 
 ### Pruébala en 10 segundos
 
 - **En la web** (en español, sin instalar nada): [yaexiste.markyy.dev](https://yaexiste.markyy.dev)
-- **Con Claude Code** (MCP local, Node 22.13+):
+- **Con Claude Code** (sin instalar nada más):
   ```bash
-  claude mcp add --scope user prior-art -- npx -y prior-art-check mcp
+  claude mcp add --scope user --transport http ya-existe https://yaexiste.markyy.dev/mcp
   ```
-- **En la terminal** (paquete `prior-art-check`, mejor en inglés):
+- **En la terminal** (Node 22.13+, mejor en inglés):
   ```bash
-  npx prior-art-check check "app to split expenses with friends"
+  npx ya-existe "app to split expenses with friends"
   ```
 
 <div align="center">
@@ -34,47 +34,42 @@
 
 ## Con tu agente
 
-El paquete [`prior-art-check`](https://www.npmjs.com/package/prior-art-check) arranca un servidor MCP local en tu ordenador (requiere [Node.js](https://nodejs.org) 22.13 o posterior y ninguna clave).
+Hay dos formas de conectarlo, las dos gratis y sin cuenta:
 
-<!-- mcp-remoto -->
-> **MCP remoto (en camino):** cuando esté disponible en `https://yaexiste.markyy.dev/mcp` podrás conectarlo sin instalar Node. Abajo dejamos los comandos preparados para cada cliente.
-<!-- /mcp-remoto -->
+- **MCP remoto**, `https://yaexiste.markyy.dev/mcp`: no instalas nada. Las búsquedas pasan por nuestro servidor.
+- **MCP local**, el paquete [`ya-existe`](https://www.npmjs.com/package/ya-existe): se ejecuta en tu ordenador (requiere [Node.js](https://nodejs.org) 22.13 o posterior) y también busca en tus propios proyectos.
 
 ### Claude Code
 
 ```bash
-claude mcp add --scope user prior-art -- npx -y prior-art-check mcp
+claude mcp add --scope user ya-existe -- npx -y ya-existe mcp
 ```
 
-<!-- mcp-remoto -->
 <details>
-<summary>Con el MCP remoto (en camino)</summary>
+<summary>Con el MCP remoto</summary>
 
 ```bash
-claude mcp add --transport http --scope user prior-art https://yaexiste.markyy.dev/mcp
+claude mcp add --transport http --scope user ya-existe https://yaexiste.markyy.dev/mcp
 ```
 
 </details>
-<!-- /mcp-remoto -->
 
 ### Codex
 
 ```bash
-codex mcp add prior-art -- npx -y prior-art-check mcp
+codex mcp add ya-existe -- npx -y ya-existe mcp
 ```
 
-Codex guarda la configuración en `~/.codex/config.toml` bajo `[mcp_servers.prior-art]` y la comparte entre la CLI y las extensiones.
+Codex guarda la configuración en `~/.codex/config.toml` bajo `[mcp_servers.ya-existe]` y la comparte entre la CLI y las extensiones.
 
-<!-- mcp-remoto -->
 <details>
-<summary>Con el MCP remoto (en camino)</summary>
+<summary>Con el MCP remoto</summary>
 
 ```bash
-codex mcp add prior-art --url https://yaexiste.markyy.dev/mcp
+codex mcp add ya-existe --url https://yaexiste.markyy.dev/mcp
 ```
 
 </details>
-<!-- /mcp-remoto -->
 
 ### Cursor
 
@@ -83,22 +78,21 @@ Añádelo en `~/.cursor/mcp.json` (para todos tus proyectos) o en `.cursor/mcp.j
 ```json
 {
   "mcpServers": {
-    "prior-art": {
+    "ya-existe": {
       "command": "npx",
-      "args": ["-y", "prior-art-check", "mcp"]
+      "args": ["-y", "ya-existe", "mcp"]
     }
   }
 }
 ```
 
-<!-- mcp-remoto -->
 <details>
-<summary>Con el MCP remoto (en camino)</summary>
+<summary>Con el MCP remoto</summary>
 
 ```json
 {
   "mcpServers": {
-    "prior-art": {
+    "ya-existe": {
       "url": "https://yaexiste.markyy.dev/mcp"
     }
   }
@@ -106,26 +100,23 @@ Añádelo en `~/.cursor/mcp.json` (para todos tus proyectos) o en `.cursor/mcp.j
 ```
 
 </details>
-<!-- /mcp-remoto -->
 
 ### Gemini CLI
 
 ```bash
-gemini mcp add -s user prior-art npx -- -y prior-art-check mcp
+gemini mcp add -s user ya-existe npx -- -y ya-existe mcp
 ```
 
 También puedes añadirlo a mano en `~/.gemini/settings.json` dentro de `mcpServers`.
 
-<!-- mcp-remoto -->
 <details>
-<summary>Con el MCP remoto (en camino)</summary>
+<summary>Con el MCP remoto</summary>
 
 ```bash
-gemini mcp add --transport http --scope user prior-art https://yaexiste.markyy.dev/mcp
+gemini mcp add --transport http --scope user ya-existe https://yaexiste.markyy.dev/mcp
 ```
 
 </details>
-<!-- /mcp-remoto -->
 
 <details>
 <summary>VS Code (GitHub Copilot), Claude Desktop y otros clientes MCP</summary>
@@ -135,70 +126,72 @@ gemini mcp add --transport http --scope user prior-art https://yaexiste.markyy.d
 ```json
 {
   "servers": {
-    "prior-art": {
+    "ya-existe": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "prior-art-check", "mcp"]
+      "args": ["-y", "ya-existe", "mcp"]
     }
   }
 }
 ```
 
-<!-- mcp-remoto -->
-Con el MCP remoto (en camino), en `.vscode/mcp.json`:
+Con el MCP remoto, en `.vscode/mcp.json`:
 
 ```json
 {
   "servers": {
-    "prior-art": {
+    "ya-existe": {
       "type": "http",
       "url": "https://yaexiste.markyy.dev/mcp"
     }
   }
 }
 ```
-<!-- /mcp-remoto -->
 
 **Claude Desktop** (`claude_desktop_config.json`, desde *Ajustes → Desarrollador → Editar configuración*):
 
 ```json
 {
   "mcpServers": {
-    "prior-art": {
+    "ya-existe": {
       "command": "npx",
-      "args": ["-y", "prior-art-check", "mcp"]
+      "args": ["-y", "ya-existe", "mcp"]
     }
   }
 }
 ```
 
-**Cualquier otro cliente compatible con MCP:** usa el comando `npx -y prior-art-check mcp` por `stdio`.
+**Cualquier otro cliente compatible con MCP:** usa el comando `npx -y ya-existe mcp` por `stdio`.
 
 </details>
 
 ### Que el agente mire sin que se lo pidas (skill)
 
-Si copias la carpeta [`skill/prior-art-check`](skill/prior-art-check) en `~/.claude/skills/prior-art-check` (o en la carpeta de skills de tu agente), comprobará qué existe antes de ponerse a programar, te enseñará los enlaces y podrá guardar el resumen en `docs/prior-art.md` (mira un ejemplo en [docs/ejemplo-informe.md](docs/ejemplo-informe.md)).
+Si copias la carpeta [`skill/ya-existe`](skill/ya-existe) en `~/.claude/skills/ya-existe` (o en la carpeta de skills de tu agente), comprobará qué existe antes de ponerse a programar, te enseñará los enlaces y podrá guardar el resumen en `docs/prior-art.md` (mira un ejemplo en [docs/ejemplo-informe.md](docs/ejemplo-informe.md)).
 
-### En la terminal y por API local
+### Más integraciones
+
+En [`integrations/`](integrations/README.md) tienes el plugin de Claude Code, los enlaces para instalarlo en Cursor y VS Code, una extensión de navegador y una GitHub Action que comenta en cada incidencia de idea qué existe ya.
+
+### En la terminal y por API
 
 En la terminal conviene buscar en inglés, porque la mayoría de los catálogos están en ese idioma:
 
 ```bash
 # Antes de crear algo nuevo
-npx prior-art-check check "app to split expenses with friends"
+npx ya-existe "app to split expenses with friends"
 
 # Encontrar algo que resuelva una tarea ahora mismo
-npx prior-art-check find "book a Renfe train"
+npx ya-existe find "book a Renfe train"
 
 # Indexar tus propios proyectos en local para reutilizar piezas
-npx prior-art-check library add ./ruta-a-tu-proyecto
+npx ya-existe library add ./ruta-a-tu-proyecto
 
 # Levantar una API JSON de solo lectura en tu ordenador (http://127.0.0.1:4177)
-npx prior-art-check serve
+npx ya-existe serve
 ```
 
-La API local expone `GET /check?q=`, `GET /find?q=` y `GET /blocks?q=` únicamente en `127.0.0.1`.
+La API local expone `GET /check?q=`, `GET /find?q=` y `GET /blocks?q=` únicamente en `127.0.0.1`. También hay una API pública que puedes llamar desde tu código o tu web: mira [docs/api.md](docs/api.md).
 
 <details>
 <summary>Abrir la web en español en tu ordenador</summary>
@@ -241,8 +234,8 @@ Abre `http://127.0.0.1:4178` y escribe tu idea en español. La primera búsqueda
   </picture>
 </div>
 
-- **Núcleo sin modelos de lenguaje.** `prior-art-check` traduce el encargo en consultas para cada fuente, pregunta a la vez, guarda las respuestas en caché local durante 24 horas y ordena los resultados combinando relevancia, señales de uso, actividad reciente y licencia. El razonamiento lo haces tú o el agente que lo llama.
-- **Búsqueda en español en la web.** En [yaexiste.markyy.dev](https://yaexiste.markyy.dev), Cloudflare traduce tu idea al inglés y compara el significado de los resultados. Si arrancas la web en tu ordenador (`npm run web`), esos modelos corren en local. Con tu agente o en la terminal no pasa nada por nuestra web.
+- **Núcleo sin modelos de lenguaje.** `ya-existe` traduce el encargo en consultas para cada fuente, pregunta a la vez, guarda las respuestas en caché local durante 24 horas y ordena los resultados combinando relevancia, señales de uso, actividad reciente y licencia. El razonamiento lo haces tú o el agente que lo llama.
+- **Búsqueda en español en la web.** En [yaexiste.markyy.dev](https://yaexiste.markyy.dev), Cloudflare traduce tu idea al inglés y compara el significado de los resultados. Si arrancas la web en tu ordenador (`npm run web`), esos modelos corren en local. Con el MCP local o en la terminal no pasa nada por nuestra web.
 - **Pruebas comprobables y límites claros.**
   - Cada candidato trae su enlace, fuente, estrellas o descargas, última actividad y licencia.
   - No auditamos la seguridad de los proyectos que aparecen: revísalos antes de instalarlos.
@@ -252,17 +245,19 @@ Abre `http://127.0.0.1:4178` y escribe tu idea en español. La primera búsqueda
 | Carpeta | Qué hay |
 | --- | --- |
 | `src/core` | Plan de consulta, puntuación, ordenación y caché SQLite de 24 h |
-| `src/sources` | Un adaptador por cada catálogo (`github`, `npm`, `pypi`, `skills`, `mcpRegistry`) |
+| `src/sources` | Un adaptador por cada catálogo (`github`, `npm`, `pypi`, `skills`, `mcpRegistry`, `community`, `retoX`) |
 | `src/library` | Índice local de tus propios proyectos y módulos reutilizables |
 | `src/cli`, `src/mcp`, `src/http` | Interfaz de terminal, servidor MCP (`stdio`) y API JSON local |
 | `web` | Web en español (`server.ts` en local, `worker.ts` en Cloudflare) |
 | `skill` | Instrucciones para que el agente compruebe antes de construir |
+| `community` | Las herramientas que propone la gente y los proyectos del Reto X |
+| `integrations` | Plugin de Claude Code, extensión de navegador y GitHub Action |
 
 Tienes el detalle técnico completo en [docs/arquitectura.md](docs/arquitectura.md).
 
 ## Por qué nació
 
-En el [Reto X](https://elretox.com) coincidimos haciendo la misma app para estudiar varias personas a la vez, cada uno por su lado. **¿Ya existe?** nace para cortar ese trabajo duplicado: aprovechar lo que la comunidad ya ha construido y reservar las horas para lo que de verdad falta.
+Hice una app para estudiar para el [Reto X](https://elretox.com), y en el mismo reto había otras dos. Cada uno la suya, por su lado. **¿Ya existe?** nace para cortar ese trabajo duplicado: aprovechar lo que la comunidad ya ha construido y reservar las horas para lo que de verdad falta.
 
 ## Colabora
 

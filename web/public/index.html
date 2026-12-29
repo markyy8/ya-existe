@@ -128,7 +128,7 @@
 
     <div class="way" role="tabpanel" id="p-terminal" aria-labelledby="t-terminal" hidden>
       <div class="stage term">
-        <p><span class="ps" aria-hidden="true">$ </span><span data-type>npx prior-art-check "consultar horarios de trenes de Renfe"</span></p>
+        <p><span class="ps" aria-hidden="true">$ </span><span data-type>npx ya-existe "consultar horarios de trenes de Renfe"</span></p>
         <p data-step>Ya existe:</p>
         <p data-step><b>1. renfe-cli</b> [cli]<br>→ usarlo, reutilizar una parte, copiarlo y adaptarlo<br>Consulta en la terminal los horarios de los trenes de Renfe y de Cercanías. No compra billetes.<br>probado por la comunidad 2026-12-29 · BSD<br>https://pypi.org/project/renfe-cli/</p>
         <p data-step><b>2. @pontix/adapter-renfe</b> [mcp]<br>→ usarlo, reutilizar una parte, copiarlo y adaptarlo<br>1,1 mil descargas/semana · AGPL-3.0-only<br>https://www.npmjs.com/package/@pontix/adapter-renfe</p>
@@ -213,9 +213,9 @@
         <h3>Con tu agente, desde tu ordenador</h3>
         <div>
           <p>Las búsquedas salen de tu ordenador, sin pasar por esta web. En Claude Code:</p>
-          <div class="copy"><code>claude mcp add --scope user prior-art -- npx -y prior-art-check mcp</code></div>
+          <div class="copy"><code>claude mcp add --scope user ya-existe -- npx -y ya-existe mcp</code></div>
           <p>En otro agente compatible con MCP, usa este comando:</p>
-          <div class="copy"><code>npx -y prior-art-check mcp</code></div>
+          <div class="copy"><code>npx -y ya-existe mcp</code></div>
         </div>
       </div>
       <div>
@@ -229,16 +229,16 @@
         <h3>En la terminal</h3>
         <div>
           <p>Antes de crear algo:</p>
-          <div class="copy"><code>npx prior-art-check "app para dividir gastos con amigos"</code></div>
+          <div class="copy"><code>npx ya-existe "app para dividir gastos con amigos"</code></div>
           <p>Para encontrar algo que ya haga el trabajo:</p>
-          <div class="copy"><code>npx prior-art-check find "consultar trenes de Renfe"</code></div>
+          <div class="copy"><code>npx ya-existe find "consultar trenes de Renfe"</code></div>
         </div>
       </div>
       <div>
         <h3>Desde tu código</h3>
         <div>
           <p>Abre una API en tu ordenador, en <code>http://127.0.0.1:4177/check?q=tu+idea</code>. Tienes más detalle en <a href="https://github.com/markyy8/ya-existe/tree/main/docs">la documentación</a>.</p>
-          <div class="copy"><code>npx prior-art-check serve</code></div>
+          <div class="copy"><code>npx ya-existe serve</code></div>
         </div>
       </div>
       <div>
@@ -296,7 +296,7 @@
         <li><a href="https://github.com/markyy8/ya-existe/tree/main/src/sources"><code>src/sources/</code> <span>Un archivo por cada catálogo</span></a></li>
         <li><a href="https://github.com/markyy8/ya-existe/tree/main/src/core"><code>src/core/</code> <span>Cómo se busca, se puntúa y se ordena</span></a></li>
         <li><a href="https://github.com/markyy8/ya-existe/tree/main/src/mcp"><code>src/mcp/</code> <span>Lo que puede usar tu agente</span></a></li>
-        <li><a href="https://github.com/markyy8/ya-existe/tree/main/skill/prior-art-check"><code>skill/</code> <span>Las instrucciones que sigue el agente</span></a></li>
+        <li><a href="https://github.com/markyy8/ya-existe/tree/main/skill/ya-existe"><code>skill/</code> <span>Las instrucciones que sigue el agente</span></a></li>
         <li><a href="https://github.com/markyy8/ya-existe/tree/main/test"><code>test/</code> <span>Las pruebas</span></a></li>
       </ul>
       <p><a class="go" href="https://github.com/markyy8/ya-existe">Ver el código en GitHub</a></p>

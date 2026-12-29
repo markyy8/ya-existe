@@ -1,4 +1,4 @@
-# ¿Ya existe? (npm: prior-art-check) — agent instructions
+# ¿Ya existe? (npm: ya-existe) — agent instructions
 
 Checks what already exists before someone builds, from a CLI, an MCP server and a website in Spanish. It queries existing catalogues; it is not another registry. Read `docs/arquitectura.md` before changing the core.
 

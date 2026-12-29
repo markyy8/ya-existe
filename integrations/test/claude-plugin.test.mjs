@@ -28,12 +28,12 @@ describe('Claude Code plugin and marketplace', () => {
     const mcp = readJson('integrations/claude-code/.mcp.json');
     expect(plugin.name).toBe('ya-existe');
     expect(plugin.license).toBe('MIT');
-    expect(mcp.mcpServers['prior-art']).toEqual({
+    expect(mcp.mcpServers['ya-existe']).toEqual({
       command: 'npx',
-      args: ['-y', 'prior-art-check', 'mcp'],
+      args: ['-y', 'ya-existe', 'mcp'],
     });
     expect(readFileSync(resolve(ROOT, 'integrations/claude-code/commands/ya-existe.md'), 'utf8')).toContain('$ARGUMENTS');
-    expect(readFileSync(resolve(ROOT, 'integrations/claude-code/skills/prior-art-check/SKILL.md'), 'utf8')).toContain('name: prior-art-check');
+    expect(readFileSync(resolve(ROOT, 'integrations/claude-code/skills/comprobar/SKILL.md'), 'utf8')).toContain('name: comprobar');
     expect(pngSize('integrations/claude-code/.claude-plugin/icon.png')).toEqual({ width: 512, height: 512 });
   });
 });
@@ -41,32 +41,32 @@ describe('Claude Code plugin and marketplace', () => {
 describe('One-step install links in integrations/README.md', () => {
   const readme = readFileSync(resolve(ROOT, 'integrations/README.md'), 'utf8');
 
-  test('Cursor install links decode to the prior-art MCP server config', () => {
-    const webMatch = readme.match(/https:\/\/cursor\.com\/install-mcp\?name=prior-art&config=([A-Za-z0-9%+/=_-]+)/);
-    const uriMatch = readme.match(/cursor:\/\/anysphere\.cursor-deeplink\/mcp\/install\?name=prior-art&config=([A-Za-z0-9%+/=_-]+)/);
+  test('Cursor install links decode to the ya-existe MCP server config', () => {
+    const webMatch = readme.match(/https:\/\/cursor\.com\/install-mcp\?name=ya-existe&config=([A-Za-z0-9%+/=_-]+)/);
+    const uriMatch = readme.match(/cursor:\/\/anysphere\.cursor-deeplink\/mcp\/install\?name=ya-existe&config=([A-Za-z0-9%+/=_-]+)/);
     expect(webMatch).not.toBeNull();
     expect(uriMatch).not.toBeNull();
     expect(webMatch[1]).toBe(uriMatch[1]);
     const decoded = JSON.parse(Buffer.from(decodeURIComponent(webMatch[1]), 'base64').toString('utf8'));
-    expect(decoded).toEqual({ command: 'npx', args: ['-y', 'prior-art-check', 'mcp'] });
+    expect(decoded).toEqual({ command: 'npx', args: ['-y', 'ya-existe', 'mcp'] });
   });
 
-  test('VS Code redirect link decodes to the prior-art MCP server config', () => {
+  test('VS Code redirect link decodes to the ya-existe MCP server config', () => {
     const match = readme.match(/https:\/\/vscode\.dev\/redirect\?url=([^\s)]+)/);
     expect(match).not.toBeNull();
     const target = decodeURIComponent(match[1]);
     expect(target.startsWith('vscode:mcp/install?')).toBe(true);
     const decoded = JSON.parse(target.slice('vscode:mcp/install?'.length));
     expect(decoded).toEqual({
-      name: 'prior-art',
+      name: 'ya-existe',
       type: 'stdio',
       command: 'npx',
-      args: ['-y', 'prior-art-check', 'mcp'],
+      args: ['-y', 'ya-existe', 'mcp'],
     });
   });
 
   test('Codex and Gemini CLI one-step commands are present', () => {
-    expect(readme).toContain('codex mcp add prior-art -- npx -y prior-art-check mcp');
-    expect(readme).toContain('gemini mcp add --scope user prior-art -- npx -y prior-art-check mcp');
+    expect(readme).toContain('codex mcp add ya-existe -- npx -y ya-existe mcp');
+    expect(readme).toContain('gemini mcp add --scope user ya-existe -- npx -y ya-existe mcp');
   });
 });

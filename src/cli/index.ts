@@ -38,11 +38,11 @@ type Opts = { also?: string[]; kind?: Kind[]; limit?: number; json?: boolean };
 const asked = (idea: string, o: Opts) => ({ lang: langOf(idea, systemLang()), rephrased: !!o.also });
 const toOptions = (o: Opts, limit: number) => ({ phrasings: o.also, kinds: o.kind, limit: o.limit ?? limit });
 
-const program = new Command('prior-art').description('Check what already exists before you build').version('0.1.1')
-  .showHelpAfterError('Try: prior-art check "app to split expenses with friends"');
+const program = new Command('ya-existe').description('Check what already exists before you build').version('0.2.0')
+  .showHelpAfterError('Try: ya-existe check "app to split expenses with friends"');
 
 program
-  // The default, so `npx prior-art-check "my idea"` works too.
+  // The default, so `npx ya-existe "my idea"` works too.
   .command('check', { isDefault: true })
   .description('what exists for an idea, plus your own reusable parts')
   .argument('<brief>', 'one sentence describing what you want to build', phrase)
@@ -88,7 +88,7 @@ library.command('add').argument('<path>', 'project folder').description('index a
 });
 library.command('list').description('what is indexed').action(() => {
   const all = new Library().list();
-  console.log(all.map((b) => `${b.id}  ${b.modules.length} parts  ${b.path}\n  ${b.summary}`).join('\n') || 'Empty. Add one with: prior-art library add <path>');
+  console.log(all.map((b) => `${b.id}  ${b.modules.length} parts  ${b.path}\n  ${b.summary}`).join('\n') || 'Empty. Add one with: ya-existe library add <path>');
 });
 library.command('search').argument('<query>').description('search your own parts').action(async (query: string) => {
   const { matches, warning } = await new Library().search(query);
@@ -122,7 +122,7 @@ program
 
 program.parseAsync().catch((e: Error) => {
   const locked = /database is locked|unable to open database/.test(e.message);
-  const advice = locked ? '. Close other prior-art processes, or set PRIOR_ART_HOME to another folder.' : '';
+  const advice = locked ? '. Close other ya-existe processes, or set PRIOR_ART_HOME to another folder.' : '';
   console.error(`Error: ${e.message}${advice}`);
   process.exitCode = 1;
 });

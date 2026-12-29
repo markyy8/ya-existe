@@ -11,7 +11,7 @@ export const hasLocalModel = () => existsSync(join(homeDir(), 'models', MODEL));
 
 let loading: Promise<Embed> | undefined;
 
-/** Local sentence model. Downloads once (about 120 MB) into the prior-art home, then runs offline. */
+/** Local sentence model. Downloads once (about 120 MB) into the ya-existe home, then runs offline. */
 export function localEmbedder(): Promise<Embed> {
   loading ??= (async () => {
     const hf = await import('@huggingface/transformers');

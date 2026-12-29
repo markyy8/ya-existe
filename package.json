@@ -1,6 +1,6 @@
 {
-  "name": "prior-art-check",
-  "version": "0.1.1",
+  "name": "ya-existe",
+  "version": "0.2.0",
   "description": "Check what already exists (MCP servers, CLIs, skills, libraries, repos and your own projects) before you build.",
   "keywords": [
     "mcp",
@@ -20,7 +20,7 @@
   },
   "type": "module",
   "bin": {
-    "prior-art": "dist/cli/index.js"
+    "ya-existe": "dist/cli/index.js"
   },
   "files": [
     "dist",

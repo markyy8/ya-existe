@@ -43,7 +43,7 @@ export function createFetcher(cache: Cache = new HttpCache(), doFetch: typeof fe
       let res: Response;
       try {
         res = await doFetch(url, {
-          headers: { 'user-agent': 'prior-art-check/0.1', accept: read ? '*/*' : 'application/json', ...headers },
+          headers: { 'user-agent': 'ya-existe/0.2', accept: read ? '*/*' : 'application/json', ...headers },
           signal: AbortSignal.timeout(12_000),
         });
       } catch (e) {

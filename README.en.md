@@ -14,18 +14,18 @@
 
 **Let's stop reinventing the wheel separately; we get further together.**
 
-**¿Ya existe?** (npm: `prior-art-check`) queries GitHub, npm, PyPI, skills.sh, and the official MCP Registry —and soon projects from [Reto X](https://elretox.com) and a community catalogue in `community/tools.json`— from one place so you or your coding agent can check what already exists before building. Free and open source.
+**¿Ya existe?** (“Does it already exist?”) queries GitHub, npm, PyPI, skills.sh, the official MCP Registry, projects from [Reto X](https://elretox.com) (a Spanish building contest) and a [community list](community/README.md) from one place so you or your coding agent can check what already exists before building. Free and open source.
 
 ### Try it in 10 seconds
 
 - **On the web** (Spanish UI, no install): [yaexiste.markyy.dev](https://yaexiste.markyy.dev)
-- **With Claude Code** (local MCP, Node 22.13+):
+- **With Claude Code** (nothing else to install):
   ```bash
-  claude mcp add --scope user prior-art -- npx -y prior-art-check mcp
+  claude mcp add --scope user --transport http ya-existe https://yaexiste.markyy.dev/mcp
   ```
-- **In your terminal**:
+- **In your terminal** (Node 22.13+):
   ```bash
-  npx prior-art-check check "app to split expenses with friends"
+  npx ya-existe "app to split expenses with friends"
   ```
 
 <div align="center">
@@ -34,47 +34,42 @@
 
 ## With your agent
 
-The [`prior-art-check`](https://www.npmjs.com/package/prior-art-check) package runs a local MCP server over `stdio` (requires [Node.js](https://nodejs.org) 22.13+ and no API keys).
+Two ways to connect, both free and without an account:
 
-<!-- mcp-remoto -->
-> **Remote MCP (coming soon):** once live at `https://yaexiste.markyy.dev/mcp`, you will be able to connect without Node. Client commands are prepared below.
-<!-- /mcp-remoto -->
+- **Remote MCP**, `https://yaexiste.markyy.dev/mcp`: nothing to install. Searches go through our server.
+- **Local MCP**, the [`ya-existe`](https://www.npmjs.com/package/ya-existe) package: runs on your computer (requires [Node.js](https://nodejs.org) 22.13+) and also searches your own projects.
 
 ### Claude Code
 
 ```bash
-claude mcp add --scope user prior-art -- npx -y prior-art-check mcp
+claude mcp add --scope user ya-existe -- npx -y ya-existe mcp
 ```
 
-<!-- mcp-remoto -->
 <details>
-<summary>Remote MCP (coming soon)</summary>
+<summary>Remote MCP</summary>
 
 ```bash
-claude mcp add --transport http --scope user prior-art https://yaexiste.markyy.dev/mcp
+claude mcp add --transport http --scope user ya-existe https://yaexiste.markyy.dev/mcp
 ```
 
 </details>
-<!-- /mcp-remoto -->
 
 ### Codex
 
 ```bash
-codex mcp add prior-art -- npx -y prior-art-check mcp
+codex mcp add ya-existe -- npx -y ya-existe mcp
 ```
 
-Codex stores this in `~/.codex/config.toml` under `[mcp_servers.prior-art]` and shares it across the CLI and IDE extensions.
+Codex stores this in `~/.codex/config.toml` under `[mcp_servers.ya-existe]` and shares it across the CLI and IDE extensions.
 
-<!-- mcp-remoto -->
 <details>
-<summary>Remote MCP (coming soon)</summary>
+<summary>Remote MCP</summary>
 
 ```bash
-codex mcp add prior-art --url https://yaexiste.markyy.dev/mcp
+codex mcp add ya-existe --url https://yaexiste.markyy.dev/mcp
 ```
 
 </details>
-<!-- /mcp-remoto -->
 
 ### Cursor
 
@@ -83,22 +78,21 @@ Add this to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (current project
 ```json
 {
   "mcpServers": {
-    "prior-art": {
+    "ya-existe": {
       "command": "npx",
-      "args": ["-y", "prior-art-check", "mcp"]
+      "args": ["-y", "ya-existe", "mcp"]
     }
   }
 }
 ```
 
-<!-- mcp-remoto -->
 <details>
-<summary>Remote MCP (coming soon)</summary>
+<summary>Remote MCP</summary>
 
 ```json
 {
   "mcpServers": {
-    "prior-art": {
+    "ya-existe": {
       "url": "https://yaexiste.markyy.dev/mcp"
     }
   }
@@ -106,26 +100,23 @@ Add this to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (current project
 ```
 
 </details>
-<!-- /mcp-remoto -->
 
 ### Gemini CLI
 
 ```bash
-gemini mcp add -s user prior-art npx -- -y prior-art-check mcp
+gemini mcp add -s user ya-existe npx -- -y ya-existe mcp
 ```
 
 Or add the `mcpServers` entry directly in `~/.gemini/settings.json`.
 
-<!-- mcp-remoto -->
 <details>
-<summary>Remote MCP (coming soon)</summary>
+<summary>Remote MCP</summary>
 
 ```bash
-gemini mcp add --transport http --scope user prior-art https://yaexiste.markyy.dev/mcp
+gemini mcp add --transport http --scope user ya-existe https://yaexiste.markyy.dev/mcp
 ```
 
 </details>
-<!-- /mcp-remoto -->
 
 <details>
 <summary>VS Code (GitHub Copilot), Claude Desktop, and other MCP clients</summary>
@@ -135,68 +126,70 @@ gemini mcp add --transport http --scope user prior-art https://yaexiste.markyy.d
 ```json
 {
   "servers": {
-    "prior-art": {
+    "ya-existe": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "prior-art-check", "mcp"]
+      "args": ["-y", "ya-existe", "mcp"]
     }
   }
 }
 ```
 
-<!-- mcp-remoto -->
-Remote MCP (coming soon) in `.vscode/mcp.json`:
+Remote MCP in `.vscode/mcp.json`:
 
 ```json
 {
   "servers": {
-    "prior-art": {
+    "ya-existe": {
       "type": "http",
       "url": "https://yaexiste.markyy.dev/mcp"
     }
   }
 }
 ```
-<!-- /mcp-remoto -->
 
 **Claude Desktop** (`claude_desktop_config.json`, via *Settings → Developer → Edit Config*):
 
 ```json
 {
   "mcpServers": {
-    "prior-art": {
+    "ya-existe": {
       "command": "npx",
-      "args": ["-y", "prior-art-check", "mcp"]
+      "args": ["-y", "ya-existe", "mcp"]
     }
   }
 }
 ```
 
-**Any other MCP client:** run `npx -y prior-art-check mcp` over `stdio`.
+**Any other MCP client:** run `npx -y ya-existe mcp` over `stdio`.
 
 </details>
 
 ### Make your agent check automatically (skill)
 
-Copy [`skill/prior-art-check`](skill/prior-art-check) into `~/.claude/skills/prior-art-check` (or your agent's skills folder) so it checks before writing code, presents evidence, and writes a report to `docs/prior-art.md` (see [docs/ejemplo-informe.md](docs/ejemplo-informe.md)).
+Copy [`skill/ya-existe`](skill/ya-existe) into `~/.claude/skills/ya-existe` (or your agent's skills folder) so it checks before writing code, presents evidence, and writes a report to `docs/prior-art.md` (see [docs/ejemplo-informe.md](docs/ejemplo-informe.md)).
 
-### Terminal and local JSON API
+### More integrations
+
+[`integrations/`](integrations/README.md) has the Claude Code plugin, install links for Cursor and VS Code, a browser extension and a GitHub Action that comments on idea issues with what already exists.
+
+### Terminal and JSON API
 
 ```bash
 # Check what exists before starting a new project
-npx prior-art-check check "app to split expenses with friends"
+npx ya-existe "app to split expenses with friends"
 
 # Find an existing tool to do a task right now
-npx prior-art-check find "book a Renfe train"
+npx ya-existe find "book a Renfe train"
 
 # Index your own local projects to reuse modules
-npx prior-art-check library add ./path-to-your-project
+npx ya-existe library add ./path-to-your-project
 
 # Start a read-only local JSON API on http://127.0.0.1:4177
-npx prior-art-check serve
+npx ya-existe serve
 ```
 
-The local API serves `GET /check?q=`, `GET /find?q=`, and `GET /blocks?q=` on `127.0.0.1` only.
+The local API serves `GET /check?q=`, `GET /find?q=`, and `GET /blocks?q=` on `127.0.0.1` only. There is also a public API: see [docs/api.md](docs/api.md).
 
 ## Four outcomes
 
@@ -223,7 +216,7 @@ The local API serves `GET /check?q=`, `GET /find?q=`, and `GET /blocks?q=` on `1
   </picture>
 </div>
 
-- **No LLM calls inside the core.** `prior-art-check` generates queries per source, queries catalogues in parallel, caches responses locally for 24 hours, and ranks candidates by relevance, usage, freshness, and licence. The calling agent (or you) does the reasoning.
+- **No LLM calls inside the core.** `ya-existe` generates queries per source, queries catalogues in parallel, caches responses locally for 24 hours, and ranks candidates by relevance, usage, freshness, and licence. The calling agent (or you) does the reasoning.
 - **Evidence on every result.** Direct URL, source, stars or weekly downloads, last activity, and licence.
 - **Good to know:**
   - Results are not security-audited: inspect repositories before installing anything.

@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "prior-art": {
+    "ya-existe": {
       "command": "npx",
       "args": [
         "-y",
-        "prior-art-check",
+        "ya-existe",
         "mcp"
       ]
     }

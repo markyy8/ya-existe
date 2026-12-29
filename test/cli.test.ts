@@ -26,7 +26,7 @@ test('an idea without a command is a check, and answers in its language', () => 
 test('a mistake says what to type instead', () => {
   const r = run('ab');
   expect(r.status).not.toBe(0);
-  expect(r.stderr).toMatch(/in quotes[\s\S]*Try: prior-art check/);
+  expect(r.stderr).toMatch(/in quotes[\s\S]*Try: ya-existe check/);
 }, 30_000);
 
 test('language of an idea', () => {

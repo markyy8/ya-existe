@@ -1,5 +1,5 @@
 ---
-name: prior-art-check
+name: ya-existe
 description: Before starting a new project, feature, tool, MCP server, CLI or app, check what already exists and decide: use it as it is, reuse a part, fork it, or build only the gap. Also finds a tool that can do a task now. Use when the user describes something to build, asks "does this exist?", starts a new repo, wants something done that you have no tool for (book a train, order groceries), or half-remembers a tool they saw somewhere. Also for ideas in Spanish ("quiero crear una app…", "¿ya existe…?").
 ---
 
@@ -9,7 +9,7 @@ description: Before starting a new project, feature, tool, MCP server, CLI or ap
 
 For "book me a Renfe train" or "what was that CLI I saw for…", skip the report:
 
-1. Call `find_tool` with the task and 3-5 phrasings (synonyms, brand names, local language). Without the MCP tool, run `npx -y prior-art-check find "<task>"` or search by hand.
+1. Call `find_tool` with the task and 3-5 phrasings (synonyms, brand names, local language). Without the MCP tool, run `npx -y ya-existe find "<task>"` or search by hand.
 2. Offer the best 1-3 with what each does, whether it is maintained, its licence and its link. Check that it covers the actual task: a timetable tool cannot book.
 3. **Ask before installing or running anything.** Results are not security-checked, and few stars means few people have looked at the code. Take extra care with tools that need a login or payment.
 
@@ -24,7 +24,7 @@ Run this **before writing code** for anything new. The goal is to avoid rebuildi
 3. **Search**:
    - If the `prior_art_check` MCP tool is available, call it with the brief and your phrasings.
    - Also run your own **web search** for apps and SaaS (they are usually not on GitHub or npm), and check Product Hunt and app stores for consumer ideas.
-   - Without the MCP tool, run `npx -y prior-art-check "<brief>" --also "<phrasing>"`, or search by hand: MCP registries (official, GitHub, MCP Harbor), skills.sh, npm, PyPI, GitHub.
+   - Without the MCP tool, run `npx -y ya-existe "<brief>" --also "<phrasing>"`, or search by hand: MCP registries (official, GitHub, MCP Harbor), skills.sh, npm, PyPI, GitHub.
    - If `incomplete` lists a source, say that it did not answer.
 4. **Check the user's own blocks**: call `search_blocks` if available, or read the `AGENTS.md` / `docs/` of the user's other projects.
 5. **Judge** each strong candidate: does it do the core job? Is it maintained (activity in the last 6 months)? Licence compatible? What's missing?

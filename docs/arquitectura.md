@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   A[Agent in T3 Code / Claude Code / Codex] -->|skill says: check first| T[MCP server: prior_art_check]
-  U[You in a terminal] --> C[CLI: prior-art check]
+  U[You in a terminal] --> C[CLI: ya-existe check]
   H[Any MCP client, by URL] --> W[Worker: /mcp and /api/idea]
   W --> CORE
   T --> CORE[core: query plan · adapters · scoring · cache]
@@ -66,7 +66,7 @@ src/
   mcp/server.ts   tool definitions
   http/server.ts  local read-only JSON API
   cli/index.ts    commands
-skill/prior-art-check/SKILL.md
+skill/ya-existe/SKILL.md
 web/              site in Spanish, on the same core. server.ts runs it with local models; worker.ts on Cloudflare with Workers AI (m2m100, bge-m3)
                   mcp.ts is the remote MCP, translate.ts the way ideas are translated
 community/        tools.json, the list anyone can add to

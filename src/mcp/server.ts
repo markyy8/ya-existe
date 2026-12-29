@@ -17,7 +17,7 @@ const json = (data: unknown) => ({ content: [{ type: 'text' as const, text: JSON
 
 /** Without a library (the public server), only the tools that need nothing of the user's are offered. */
 export function createServer(deps: Deps): McpServer {
-  const about = { name: 'prior-art', title: '¿Ya existe?', version: '0.1.1' };
+  const about = { name: 'ya-existe', title: '¿Ya existe?', version: '0.2.0' };
   const server = new McpServer(about, { instructions: INSTRUCTIONS });
   const { library } = deps;
   const remote = { readOnlyHint: true, openWorldHint: true };
@@ -89,7 +89,7 @@ export function createServer(deps: Deps): McpServer {
   server.registerTool(
     'save_report',
     {
-      description: 'Save the finished prior-art report to docs/prior-art.md in a project.',
+      description: 'Save the finished ya-existe report to docs/prior-art.md in a project.',
       inputSchema: {
         project_path: z.string().min(1),
         markdown: z.string().min(1).max(200_000),

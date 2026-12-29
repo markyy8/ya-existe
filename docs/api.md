@@ -5,7 +5,7 @@ Cuatro formas de conectar un agente o un programa. Todas buscan en los mismos ca
 | Quieres | Usa |
 | --- | --- |
 | Que tu agente compruebe antes de crear, sin instalar nada | [MCP remoto](#mcp-remoto) |
-| Lo mismo, con tus propios proyectos incluidos | MCP en tu ordenador: `npx -y prior-art-check mcp` |
+| Lo mismo, con tus propios proyectos incluidos | MCP en tu ordenador: `npx -y ya-existe mcp` |
 | Llamarlo desde tu código o tu web | [API pública](#api-pública) |
 | Llamarlo desde programas de tu ordenador | [API local](#api-local) |
 
@@ -119,7 +119,7 @@ No guardamos registros de las ideas, pero las palabras de búsqueda se envían a
 ## API local
 
 ```bash
-npx prior-art-check serve
+npx ya-existe serve
 ```
 
 Escucha solo en tu ordenador, en http://127.0.0.1:4177, y responde en JSON:

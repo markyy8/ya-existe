@@ -1,5 +1,5 @@
 ---
-name: prior-art-check
+name: comprobar
 description: Comprueba qué existe ya antes de empezar un proyecto, herramienta, servidor MCP, CLI o función nueva, o cuando el usuario busca una herramienta que ya haga una tarea.
 ---
 
