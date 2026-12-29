@@ -4,6 +4,7 @@ import { createFetcher, type FetchJson } from '../src/core/http.ts';
 import type { VectorStore } from '../src/core/vectors.ts';
 import { TOOLS_FILE } from '../src/sources/community.ts';
 import { ownUrl } from '../src/sources/ownFile.ts';
+import { GITHUB_SEARCH, searchByGraphQL } from './github-graphql.ts';
 import type { Models } from './idea.ts';
 
 export type Ai = { run(model: string, input: unknown): Promise<unknown> };
@@ -54,14 +55,20 @@ export const edgeVectors: VectorStore = {
   },
 };
 
+/** Somebody is looking at the page: better to say that a source is missing than to insist for long. */
+const MAX_WAIT = 1_500;
 const NO_CACHE = { get: () => undefined, set: () => {} };
 /** Seconds to keep each answer. -1 is never: an error may be gone a moment later. */
 const KEEP = { cacheEverything: true, cacheTtlByStatus: { '200-299': DAY, '404': HOUR, '400-403': -1, '405-599': -1 } };
-const viaEdge = (url: string, init?: RequestInit) => fetch(url, { ...init, cf: KEEP } as RequestInit);
+const viaEdge = async (url: string, init?: RequestInit) => {
+  const res = await fetch(url, { ...init, cf: KEEP } as RequestInit);
+  const limited = res.status === 403 || res.status === 429;
+  return limited && url.startsWith(GITHUB_SEARCH) ? ((await searchByGraphQL(url, init).catch(() => undefined)) ?? res) : res;
+};
 
 /** Asks the catalogues through Cloudflare's cache, so visitors share the answers. */
 export function edgeFetcher(): FetchJson {
-  const get = createFetcher(NO_CACHE, viaEdge as typeof fetch);
+  const get = createFetcher(NO_CACHE, viaEdge as typeof fetch, MAX_WAIT);
   return async (url, headers, read) => {
     if (url !== ownUrl(TOOLS_FILE)) return get(url, headers, read);
     // There is no disk here, so the copy of the community list travels inside the Worker.

@@ -1,6 +1,8 @@
 import type { AddressInfo } from 'node:net';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { FetchJson } from '../src/core/http.ts';
+import { adapters } from '../src/sources/index.ts';
+import { GITHUB_SEARCH, searchByGraphQL } from '../web/github-graphql.ts';
 import { lookUp, type Models } from '../web/idea.ts';
 import { createSite, type SiteOptions } from '../web/server.ts';
 import { needsTranslation, translateIdea } from '../web/translate.ts';
@@ -170,4 +172,20 @@ test('reporting a failed search only fills in the form', async () => {
   expect(url.origin + url.pathname).toBe('https://github.com/markyy8/ya-existe/issues/new');
   expect(url.searchParams.get('template')).toBe('busqueda-que-falla.yml');
   expect(url.searchParams.get('idea')).toBe('pádel & "más" <b>');
+});
+
+test('GitHub answers through GraphQL in the shape of its normal search', async () => {
+  const node = {
+    name: 'split', nameWithOwner: 'a/split', url: 'https://github.com/a/split', homepageUrl: null, description: 'Split expenses',
+    stargazerCount: 5, pushedAt: '2026-12-01T00:00:00Z', isArchived: false, licenseInfo: { spdxId: 'MIT' }, primaryLanguage: { name: 'Go' },
+    issues: { totalCount: 2 }, repositoryTopics: { nodes: [{ topic: { name: 'expenses' } }] },
+  };
+  const ask = vi.fn(async (_url: unknown, _init?: RequestInit) => Response.json({ data: { search: { nodes: [node, null] } } }));
+  const url = `${GITHUB_SEARCH}q=${encodeURIComponent('split is:public')}&per_page=40`;
+
+  expect(await searchByGraphQL(url, {}, ask as typeof fetch)).toBeUndefined(); // no token, nothing to ask with
+  const res = await searchByGraphQL(url, { headers: { authorization: 'Bearer test' } }, ask as typeof fetch);
+  expect(JSON.parse(String(ask.mock.calls[0]![1]!.body)).variables).toEqual({ q: 'split is:public' });
+  const [found] = await adapters.github('split', async () => res!.json());
+  expect(found).toMatchObject({ name: 'a/split', evidence: { stars: 5, license: 'MIT', language: 'Go', openIssues: 2 } });
 });
