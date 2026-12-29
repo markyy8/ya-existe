@@ -1,0 +1,112 @@
+import { readFileSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
+import { pathToFileURL } from 'node:url';
+import { createFetcher, type FetchJson } from '../src/core/http.ts';
+import { localEmbedder } from '../src/library/embed.ts';
+import { type IdeaResult, lookUp, type Models } from './idea.ts';
+import { localTranslator } from './translate.ts';
+
+const FILES: Record<string, [file: string, type: string]> = {
+  '/': ['index.html', 'text/html; charset=utf-8'],
+  '/style.css': ['style.css', 'text/css; charset=utf-8'],
+  '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/bricolage.woff2': ['bricolage.woff2', 'font/woff2'],
+};
+const HEADERS = {
+  'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+};
+
+export const MAX_IDEA = 200;
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+
+export type SiteOptions = {
+  fetchJson: FetchJson;
+  models: Models;
+  /** Searches per visitor and minute. */
+  perMinute?: number;
+  /** Searches running at once, for all visitors. */
+  atOnce?: number;
+  /** Set only behind a proxy that writes x-forwarded-for itself. */
+  trustProxy?: boolean;
+};
+
+/** Public site: one page and one endpoint. It never touches the personal block library. */
+export function createSite({ fetchJson, models, perMinute = 10, atOnce = 6, trustProxy = false }: SiteOptions): Server {
+  const visits = new Map<string, { count: number; until: number }>();
+  const answers = new Map<string, { result: IdeaResult; until: number }>();
+  let running = 0;
+
+  const allowed = (visitor: string) => {
+    const now = Date.now();
+    if (visits.size > 5000) for (const [k, v] of visits) if (v.until < now) visits.delete(k);
+    const seen = visits.get(visitor);
+    if (!seen || seen.until < now) {
+      visits.set(visitor, { count: 1, until: now + MINUTE });
+      return true;
+    }
+    return ++seen.count <= perMinute;
+  };
+
+  async function answer(idea: string): Promise<IdeaResult> {
+    const result = await lookUp(idea, fetchJson, models);
+    // A partial answer is worth showing once, not remembering.
+    if (!result.incomplete.length) {
+      if (answers.size >= 500) answers.delete(answers.keys().next().value!);
+      answers.set(idea.toLowerCase(), { result, until: Date.now() + HOUR });
+    }
+    return result;
+  }
+
+  return createServer(async (req, res) => {
+    const json = (status: number, body: unknown) =>
+      void res.writeHead(status, { ...HEADERS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }).end(JSON.stringify(body));
+    if (req.method !== 'GET') return json(405, { error: 'method' });
+    let url: URL;
+    try {
+      url = new URL(req.url ?? '/', 'http://site');
+    } catch {
+      return json(400, { error: 'url' });
+    }
+    const file = Object.hasOwn(FILES, url.pathname) ? FILES[url.pathname] : undefined;
+    if (file) {
+      const body = readFileSync(new URL(`./public/${file[0]}`, import.meta.url));
+      return void res.writeHead(200, { ...HEADERS, 'content-type': file[1], 'cache-control': 'no-cache' }).end(body);
+    }
+    if (url.pathname !== '/api/idea') return json(404, { error: 'not-found' });
+
+    const idea = (url.searchParams.get('q') ?? '').replace(/\s+/g, ' ').trim();
+    if (idea.length < 3 || idea.length > MAX_IDEA) return json(400, { error: 'length' });
+    const known = answers.get(idea.toLowerCase());
+    if (known && known.until > Date.now()) return json(200, known.result);
+
+    const forwarded = trustProxy ? String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)?.trim() : '';
+    if (!allowed(forwarded || req.socket.remoteAddress || '')) return json(429, { error: 'too-many' });
+    if (running >= atOnce) return json(503, { error: 'busy' });
+    running++;
+    try {
+      json(200, await answer(idea));
+    } catch (e) {
+      console.error(e);
+      json(500, { error: 'failed' });
+    } finally {
+      running--;
+    }
+  });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const models: Models = { translate: localTranslator, embed: localEmbedder };
+  // Load both models now, so the first visitor does not wait for them.
+  Promise.all([models.translate(), models.embed()]).then(
+    () => console.log('Modelos cargados'),
+    (e: Error) => console.warn(`Sin modelos locales, la busqueda sera peor: ${e.message}`),
+  );
+  const port = Number(process.env.PORT ?? 4178);
+  const host = process.env.HOST ?? '127.0.0.1';
+  createSite({ fetchJson: createFetcher(), models, trustProxy: process.env.TRUST_PROXY === '1' })
+    .listen(port, host, () => console.log(`http://${host}:${port}`));
+  if (!process.env.GITHUB_TOKEN) console.log('Sin GITHUB_TOKEN: GitHub permite unas 3 busquedas por minuto');
+}

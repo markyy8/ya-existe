@@ -1,0 +1,55 @@
+{
+  "name": "prior-art-check",
+  "version": "0.1.1",
+  "description": "Check what already exists (MCP servers, CLIs, skills, libraries, repos and your own projects) before you build.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "cli",
+    "agent-skills",
+    "prior-art",
+    "discovery",
+    "claude-code"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/markyy8/ya-existe#readme",
+  "bugs": "https://github.com/markyy8/ya-existe/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/markyy8/ya-existe.git"
+  },
+  "type": "module",
+  "bin": {
+    "prior-art": "dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "skill"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src test scripts web",
+    "test": "vitest run",
+    "web": "node web/server.ts",
+    "record": "node scripts/record.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "commander": "^15.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "optionalDependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  }
+}

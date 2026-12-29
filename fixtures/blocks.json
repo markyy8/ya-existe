@@ -1,0 +1,16 @@
+[
+  {
+    "id": "meal-planner",
+    "name": "Meal planner",
+    "summary": "Weekly menu planner that finds the cheapest shopping basket for a protein target.",
+    "tags": ["nutrition", "groceries", "linear-programming"],
+    "modules": [{ "name": "basket solver", "path": "src/basket.ts", "summary": "Integer linear program: minimise cost subject to nutrient bounds" }]
+  },
+  {
+    "id": "home-works",
+    "name": "Home works",
+    "summary": "Renovation cost estimate from room dimensions, materials and labour hours.",
+    "tags": ["renovation", "construction", "estimating"],
+    "modules": [{ "name": "budget", "path": "src/budget.ts", "summary": "Materials and labour to a price range with VAT" }]
+  }
+]

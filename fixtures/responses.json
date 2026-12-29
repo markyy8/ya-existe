@@ -1,0 +1,3538 @@
+{
+ "https://api.github.com/search/repositories?q=mercadona%20mcp%20is%3Apublic&per_page=15": {
+  "total_count": 12,
+  "incomplete_results": false,
+  "items": [
+   {
+    "id": 1158177596,
+    "node_id": "R_kgDORQhjPA",
+    "name": "open-supermarkets",
+    "full_name": "abracadabra50/open-supermarkets",
+    "private": false,
+    "html_url": "https://github.com/abracadabra50/open-supermarkets",
+    "description": "CLI, MCP and Skills for the world's supermarkets. Search, compare, basket and checkout across 9 providers in 6 countries — UK, Netherlands, Belgium, Spain, US, Canada. Built for AI agents.",
+    "fork": false,
+    "url": "https://api.github.com/repos/abracadabra50/open-supermarkets",
+    "created_at": "2026-02-14T23:16:53Z",
+    "updated_at": "2026-12-21T12:48:05Z",
+    "pushed_at": "2026-12-24T00:47:04Z",
+    "homepage": "",
+    "size": 692,
+    "stargazers_count": 161,
+    "watchers_count": 161,
+    "language": "TypeScript",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": false,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 41,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 6,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "ai-agents",
+     "albert-heijn",
+     "automation",
+     "canada",
+     "cli",
+     "groceries",
+     "grocery-shopping",
+     "instacart",
+     "kroger",
+     "mcp",
+     "mercadona",
+     "model-context-protocol",
+     "ocado",
+     "sainsburys",
+     "shopping",
+     "supermarket",
+     "tesco",
+     "typescript",
+     "united-states"
+    ],
+    "visibility": "public",
+    "forks": 41,
+    "open_issues": 6,
+    "watchers": 161,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1142647376,
+    "node_id": "R_kgDORBtqUA",
+    "name": "mercadona-mcp",
+    "full_name": "aganoob/mercadona-mcp",
+    "private": false,
+    "html_url": "https://github.com/aganoob/mercadona-mcp",
+    "description": null,
+    "fork": false,
+    "url": "https://api.github.com/repos/aganoob/mercadona-mcp",
+    "created_at": "2026-01-26T17:20:01Z",
+    "updated_at": "2026-10-30T20:03:49Z",
+    "pushed_at": "2026-03-09T16:56:39Z",
+    "homepage": null,
+    "size": 58,
+    "stargazers_count": 5,
+    "watchers_count": 5,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 1,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": null,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 1,
+    "open_issues": 0,
+    "watchers": 5,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1509173945,
+    "node_id": "R_kgDOWfQquQ",
+    "name": "mercadona-mcp",
+    "full_name": "ppicom/mercadona-mcp",
+    "private": false,
+    "html_url": "https://github.com/ppicom/mercadona-mcp",
+    "description": "Local Go MCP server for shopping through Mercadona’s unofficial API",
+    "fork": false,
+    "url": "https://api.github.com/repos/ppicom/mercadona-mcp",
+    "created_at": "2026-12-23T19:59:35Z",
+    "updated_at": "2026-12-23T20:46:18Z",
+    "pushed_at": "2026-12-24T13:15:07Z",
+    "homepage": null,
+    "size": 182,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "Go",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1423556460,
+    "node_id": "R_kgDOVNm_bA",
+    "name": "mercadona-mcp",
+    "full_name": "datracka/mercadona-mcp",
+    "private": false,
+    "html_url": "https://github.com/datracka/mercadona-mcp",
+    "description": null,
+    "fork": false,
+    "url": "https://api.github.com/repos/datracka/mercadona-mcp",
+    "created_at": "2026-10-17T17:05:31Z",
+    "updated_at": "2026-10-18T16:05:19Z",
+    "pushed_at": "2026-10-18T16:05:16Z",
+    "homepage": null,
+    "size": 23,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "JavaScript",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": null,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1306436474,
+    "node_id": "R_kgDOTd6jeg",
+    "name": "mercadona-mcp",
+    "full_name": "kidandcat/mercadona-mcp",
+    "private": false,
+    "html_url": "https://github.com/kidandcat/mercadona-mcp",
+    "description": "Unofficial MCP server for Mercadona: search products and manage the online cart (stdio)",
+    "fork": false,
+    "url": "https://api.github.com/repos/kidandcat/mercadona-mcp",
+    "created_at": "2026-07-20T09:25:33Z",
+    "updated_at": "2026-08-05T13:04:56Z",
+    "pushed_at": "2026-07-20T13:34:04Z",
+    "homepage": null,
+    "size": 60,
+    "stargazers_count": 1,
+    "watchers_count": 1,
+    "language": "Go",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 1,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 1,
+    "open_issues": 0,
+    "watchers": 1,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1415420397,
+    "node_id": "R_kgDOVF2Z7Q",
+    "name": "mercadona-mcp",
+    "full_name": "jjolmo/mercadona-mcp",
+    "private": false,
+    "html_url": "https://github.com/jjolmo/mercadona-mcp",
+    "description": "Cliente no oficial de tienda.mercadona.es: carrito, edición de pedidos y checkout, como CLI y servidor MCP",
+    "fork": false,
+    "url": "https://api.github.com/repos/jjolmo/mercadona-mcp",
+    "created_at": "2026-10-12T10:15:44Z",
+    "updated_at": "2026-10-23T11:48:25Z",
+    "pushed_at": "2026-11-23T12:12:10Z",
+    "homepage": null,
+    "size": 92,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "JavaScript",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1371330319,
+    "node_id": "R_kgDOUbzXDw",
+    "name": "mcp-mercadona",
+    "full_name": "keess0/mcp-mercadona",
+    "private": false,
+    "html_url": "https://github.com/keess0/mcp-mercadona",
+    "description": "Servidor MCP no oficial para la API de tienda.mercadona.es: catalogo, busqueda, carrito y pedidos.",
+    "fork": false,
+    "url": "https://api.github.com/repos/keess0/mcp-mercadona",
+    "created_at": "2026-09-15T11:20:39Z",
+    "updated_at": "2026-09-17T05:45:32Z",
+    "pushed_at": "2026-10-22T06:14:14Z",
+    "homepage": null,
+    "size": 33,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 4,
+    "license": {
+     "key": "other",
+     "name": "Other",
+     "spdx_id": "NOASSERTION",
+     "url": null,
+     "node_id": "MDc6TGljZW5zZTA="
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 4,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1197766108,
+    "node_id": "R_kgDOR2R13A",
+    "name": "MCP-Mercadona",
+    "full_name": "ComputingVictor/MCP-Mercadona",
+    "private": false,
+    "html_url": "https://github.com/ComputingVictor/MCP-Mercadona",
+    "description": "Servidor MCP para consultar el catálogo de Mercadona: busca productos, precios, novedades y estima el coste de tu lista de la compra desde Claude.",
+    "fork": false,
+    "url": "https://api.github.com/repos/ComputingVictor/MCP-Mercadona",
+    "created_at": "2026-03-31T21:39:33Z",
+    "updated_at": "2026-04-02T15:51:38Z",
+    "pushed_at": "2026-04-02T12:48:53Z",
+    "homepage": "",
+    "size": 66,
+    "stargazers_count": 1,
+    "watchers_count": 1,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": null,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "api",
+     "chatgpt",
+     "claude",
+     "mcp",
+     "mercadona",
+     "spain"
+    ],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 1,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1479934955,
+    "node_id": "R_kgDOWDYD6w",
+    "name": "mercadona-mcp",
+    "full_name": "Syuf1514/mercadona-mcp",
+    "private": false,
+    "html_url": "https://github.com/Syuf1514/mercadona-mcp",
+    "description": "Unofficial MCP server for tienda.mercadona.es: search products, read orders and history, and fill your cart from Claude or ChatGPT. Never checks out.",
+    "fork": false,
+    "url": "https://api.github.com/repos/Syuf1514/mercadona-mcp",
+    "created_at": "2026-12-01T22:06:36Z",
+    "updated_at": "2026-12-02T04:22:53Z",
+    "pushed_at": "2026-12-11T19:57:59Z",
+    "homepage": null,
+    "size": 105,
+    "stargazers_count": 1,
+    "watchers_count": 1,
+    "language": "JavaScript",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 1,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1153002136,
+    "node_id": "R_kgDORLlqmA",
+    "name": "mcp-personal",
+    "full_name": "afoone/mcp-personal",
+    "private": false,
+    "html_url": "https://github.com/afoone/mcp-personal",
+    "description": "MCP server exposing Gmail, Outlook and Mercadona tools for Cursor and LangChain",
+    "fork": false,
+    "url": "https://api.github.com/repos/afoone/mcp-personal",
+    "created_at": "2026-02-08T18:51:29Z",
+    "updated_at": "2026-02-08T18:51:35Z",
+    "pushed_at": "2026-02-08T18:51:31Z",
+    "homepage": null,
+    "size": 34,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "TypeScript",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": null,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "master",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1283168289,
+    "node_id": "R_kgDOTHuYIQ",
+    "name": "mercadona-claude-extension",
+    "full_name": "igor-safonov-git/mercadona-claude-extension",
+    "private": false,
+    "html_url": "https://github.com/igor-safonov-git/mercadona-claude-extension",
+    "description": "Shop at Mercadona from Claude — an MCP server/extension that searches the catalog, fills and reorders your real cart, and shows products as a photo grid. You pay in the Mercadona app.",
+    "fork": false,
+    "url": "https://api.github.com/repos/igor-safonov-git/mercadona-claude-extension",
+    "created_at": "2026-06-28T16:13:04Z",
+    "updated_at": "2026-12-21T07:48:16Z",
+    "pushed_at": "2026-06-28T16:20:22Z",
+    "homepage": null,
+    "size": 43,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "JavaScript",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "claude",
+     "claude-desktop",
+     "grocery",
+     "mcp",
+     "mercadona",
+     "model-context-protocol",
+     "spain"
+    ],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1281212923,
+    "node_id": "R_kgDOTF3B-w",
+    "name": "mercadona-skill",
+    "full_name": "Luispitik/mercadona-skill",
+    "private": false,
+    "html_url": "https://github.com/Luispitik/mercadona-skill",
+    "description": "Agente de compra de Mercadona para Claude Code (MCP): pedido desde lenguaje natural, prioriza Nutri-Score, avisa de alergenos y lo deja en tu carrito real. Nunca paga. API publica de solo lectura + Open Food Facts.",
+    "fork": false,
+    "url": "https://api.github.com/repos/Luispitik/mercadona-skill",
+    "created_at": "2026-06-26T10:28:16Z",
+    "updated_at": "2026-07-07T15:10:15Z",
+    "pushed_at": "2026-06-29T11:02:22Z",
+    "homepage": null,
+    "size": 21,
+    "stargazers_count": 1,
+    "watchers_count": 1,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 1,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 1,
+    "open_issues": 0,
+    "watchers": 1,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   }
+  ]
+ },
+ "https://api.github.com/search/repositories?q=renfe%20cli%20is%3Apublic&per_page=15": {
+  "total_count": 12,
+  "incomplete_results": false,
+  "items": [
+   {
+    "id": 1459092849,
+    "node_id": "R_kgDOVvf9cQ",
+    "name": "renfe-cli",
+    "full_name": "luisgonzaleznf/renfe-cli",
+    "private": false,
+    "html_url": "https://github.com/luisgonzaleznf/renfe-cli",
+    "description": "JSON-first CLI for Renfe train timetables and fares. No account needed.",
+    "fork": false,
+    "url": "https://api.github.com/repos/luisgonzaleznf/renfe-cli",
+    "created_at": "2026-11-15T18:05:15Z",
+    "updated_at": "2026-12-22T19:39:32Z",
+    "pushed_at": "2026-12-04T19:30:02Z",
+    "homepage": null,
+    "size": 336,
+    "stargazers_count": 123,
+    "watchers_count": 123,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": false,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 7,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 6,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "cli",
+     "json",
+     "python",
+     "renfe",
+     "spain",
+     "trains"
+    ],
+    "visibility": "public",
+    "forks": 7,
+    "open_issues": 6,
+    "watchers": 123,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1378713168,
+    "node_id": "R_kgDOUi1-UA",
+    "name": "renfecli",
+    "full_name": "seifreed/renfecli",
+    "private": false,
+    "html_url": "https://github.com/seifreed/renfecli",
+    "description": "CLI no oficial de Renfe, pensada también para agentes — horarios y tarifas reales de tren desde la terminal",
+    "fork": false,
+    "url": "https://api.github.com/repos/seifreed/renfecli",
+    "created_at": "2026-09-20T19:38:26Z",
+    "updated_at": "2026-12-25T14:51:13Z",
+    "pushed_at": "2026-11-11T18:06:35Z",
+    "homepage": "",
+    "size": 257,
+    "stargazers_count": 48,
+    "watchers_count": 48,
+    "language": "Go",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": false,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 5,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 5,
+    "open_issues": 0,
+    "watchers": 48,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 182556089,
+    "node_id": "MDEwOlJlcG9zaXRvcnkxODI1NTYwODk=",
+    "name": "renfe-cli",
+    "full_name": "gerardcl/renfe-cli",
+    "private": false,
+    "html_url": "https://github.com/gerardcl/renfe-cli",
+    "description": "Python CLI written in Rust for fast Renfe search website trains timetables retrieval",
+    "fork": false,
+    "url": "https://api.github.com/repos/gerardcl/renfe-cli",
+    "created_at": "2019-04-21T16:20:19Z",
+    "updated_at": "2026-11-19T20:11:52Z",
+    "pushed_at": "2026-11-03T06:29:25Z",
+    "homepage": "",
+    "size": 287,
+    "stargazers_count": 48,
+    "watchers_count": 48,
+    "language": "Rust",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 3,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 3,
+    "license": {
+     "key": "bsd-3-clause",
+     "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+     "spdx_id": "BSD-3-Clause",
+     "url": "https://api.github.com/licenses/bsd-3-clause",
+     "node_id": "MDc6TGljZW5zZTU="
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "cli",
+     "ffi",
+     "gtfs",
+     "horarios",
+     "horaris",
+     "maturin",
+     "pyo3",
+     "python",
+     "python-cli",
+     "renfe",
+     "renfe-cli",
+     "rust",
+     "stations",
+     "timetable",
+     "timetable-defaults",
+     "train-stations",
+     "trains",
+     "trenes",
+     "trens"
+    ],
+    "visibility": "public",
+    "forks": 3,
+    "open_issues": 3,
+    "watchers": 48,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1465837583,
+    "node_id": "R_kgDOV17oDw",
+    "name": "renfe-tui",
+    "full_name": "Sn4pe/renfe-tui",
+    "private": false,
+    "html_url": "https://github.com/Sn4pe/renfe-tui",
+    "description": "Renfe train times, fares and live delays in your terminal. A TUI for renfe-cli.",
+    "fork": false,
+    "url": "https://api.github.com/repos/Sn4pe/renfe-tui",
+    "created_at": "2026-11-20T19:45:57Z",
+    "updated_at": "2026-11-21T19:03:03Z",
+    "pushed_at": "2026-11-20T19:53:57Z",
+    "homepage": null,
+    "size": 3479,
+    "stargazers_count": 3,
+    "watchers_count": 3,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "cli",
+     "python",
+     "renfe",
+     "spain",
+     "terminal",
+     "textual",
+     "trains",
+     "tui"
+    ],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 3,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1281129703,
+    "node_id": "R_kgDOTFx85w",
+    "name": "renfe-cli",
+    "full_name": "ser356/renfe-cli",
+    "private": false,
+    "html_url": "https://github.com/ser356/renfe-cli",
+    "description": null,
+    "fork": false,
+    "url": "https://api.github.com/repos/ser356/renfe-cli",
+    "created_at": "2026-06-26T08:48:13Z",
+    "updated_at": "2026-06-27T15:19:29Z",
+    "pushed_at": "2026-06-27T15:19:25Z",
+    "homepage": null,
+    "size": 75,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "Rust",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": false,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": null,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1400002269,
+    "node_id": "R_kgDOU3JW3Q",
+    "name": "renfe-cli",
+    "full_name": "mejiasd3v/renfe-cli",
+    "private": false,
+    "html_url": "https://github.com/mejiasd3v/renfe-cli",
+    "description": "Unofficial Renfe CLI: search Spanish trains and book them by Bizum, with an agent skill for Claude Code and Codex",
+    "fork": false,
+    "url": "https://api.github.com/repos/mejiasd3v/renfe-cli",
+    "created_at": "2026-10-01T13:02:33Z",
+    "updated_at": "2026-11-25T22:11:41Z",
+    "pushed_at": "2026-10-01T13:41:07Z",
+    "homepage": null,
+    "size": 65,
+    "stargazers_count": 1,
+    "watchers_count": 1,
+    "language": "Go",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "agent-skills",
+     "bizum",
+     "claude-code",
+     "cli",
+     "codex",
+     "golang",
+     "renfe",
+     "spain",
+     "trains"
+    ],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 1,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 405413336,
+    "node_id": "MDEwOlJlcG9zaXRvcnk0MDU0MTMzMzY=",
+    "name": "Renfepy",
+    "full_name": "tekofx/Renfepy",
+    "private": false,
+    "html_url": "https://github.com/tekofx/Renfepy",
+    "description": "🚂 Train search CLI program and library written in Python",
+    "fork": false,
+    "url": "https://api.github.com/repos/tekofx/Renfepy",
+    "created_at": "2021-09-11T15:23:54Z",
+    "updated_at": "2024-08-15T11:16:46Z",
+    "pushed_at": "2023-02-03T12:53:47Z",
+    "homepage": "https://pypi.org/project/renfepy/",
+    "size": 869,
+    "stargazers_count": 1,
+    "watchers_count": 1,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": null,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "crawl",
+     "python"
+    ],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 1,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1469290491,
+    "node_id": "R_kgDOV5OX-w",
+    "name": "software-factory",
+    "full_name": "BorjaGM1/software-factory",
+    "private": false,
+    "html_url": "https://github.com/BorjaGM1/software-factory",
+    "description": "A small software factory, demoed on renfe-cli.",
+    "fork": false,
+    "url": "https://api.github.com/repos/BorjaGM1/software-factory",
+    "created_at": "2026-11-23T20:46:27Z",
+    "updated_at": "2026-11-23T20:50:31Z",
+    "pushed_at": "2026-11-23T20:46:33Z",
+    "homepage": null,
+    "size": 2258,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": false,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1501041853,
+    "node_id": "R_kgDOWXgUvQ",
+    "name": "trenes-cli",
+    "full_name": "pdsdm/trenes-cli",
+    "private": false,
+    "html_url": "https://github.com/pdsdm/trenes-cli",
+    "description": "Busca, planifica y compra trenes en España desde la terminal: Renfe, Ouigo e Iryo",
+    "fork": false,
+    "url": "https://api.github.com/repos/pdsdm/trenes-cli",
+    "created_at": "2026-12-17T18:04:57Z",
+    "updated_at": "2026-12-17T19:47:25Z",
+    "pushed_at": "2026-12-21T17:05:15Z",
+    "homepage": null,
+    "size": 4442,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 1,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 1,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1185500849,
+    "node_id": "R_kgDORqlOsQ",
+    "name": "renfe-skill",
+    "full_name": "eskerda/renfe-skill",
+    "private": false,
+    "html_url": "https://github.com/eskerda/renfe-skill",
+    "description": "RENFE Cercanías and Rodalies schedule, alerts, and delay queries via GTFS. Auto-classifies trains as express or all-stops. Works as a CLI and as an agent skill for pi/Claude Code. Supports all Spanish  commuter rail networks.",
+    "fork": false,
+    "url": "https://api.github.com/repos/eskerda/renfe-skill",
+    "created_at": "2026-03-18T16:43:18Z",
+    "updated_at": "2026-06-05T10:31:22Z",
+    "pushed_at": "2026-05-08T20:23:41Z",
+    "homepage": "",
+    "size": 63,
+    "stargazers_count": 1,
+    "watchers_count": 1,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "gtfs",
+     "gtfs-rt",
+     "renfe"
+    ],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 1,
+    "default_branch": "master",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1470367372,
+    "node_id": "R_kgDOV6QGjA",
+    "name": "API-Renfe-Uptime",
+    "full_name": "aam9063/API-Renfe-Uptime",
+    "private": false,
+    "html_url": "https://github.com/aam9063/API-Renfe-Uptime",
+    "description": "status page pública y no oficial que mide el uptime de las APIs de Renfe con los estándares de un SaaS y lo expresa en número de nueves (99,9 % = 3 nueves) se miden exactamente los servicios que usa `renfe-cli` de Luis González (MIT)",
+    "fork": false,
+    "url": "https://api.github.com/repos/aam9063/API-Renfe-Uptime",
+    "created_at": "2026-11-24T15:35:56Z",
+    "updated_at": "2026-11-24T17:24:50Z",
+    "pushed_at": "2026-11-24T18:39:26Z",
+    "homepage": null,
+    "size": 436,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": null,
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   },
+   {
+    "id": 1466654399,
+    "node_id": "R_kgDOV2tevw",
+    "name": "ouigo-iryo",
+    "full_name": "zheng2026/ouigo-iryo",
+    "private": false,
+    "html_url": "https://github.com/zheng2026/ouigo-iryo",
+    "description": "Ouigo España fares in your terminal and AI agent (CLI + MCP), plus ready-made Iryo booking links. Same JSON as renfe-cli. Unofficial; no login, no credentials.",
+    "fork": false,
+    "url": "https://api.github.com/repos/zheng2026/ouigo-iryo",
+    "created_at": "2026-11-21T15:00:42Z",
+    "updated_at": "2026-11-21T15:01:21Z",
+    "pushed_at": "2026-11-21T15:06:02Z",
+    "homepage": null,
+    "size": 3696,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "language": "Python",
+    "has_issues": true,
+    "has_projects": true,
+    "has_downloads": false,
+    "has_wiki": true,
+    "has_pages": false,
+    "has_discussions": false,
+    "forks_count": 0,
+    "archived": false,
+    "disabled": false,
+    "open_issues_count": 0,
+    "license": {
+     "key": "mit",
+     "name": "MIT License",
+     "spdx_id": "MIT",
+     "url": "https://api.github.com/licenses/mit",
+     "node_id": "MDc6TGljZW5zZTEz"
+    },
+    "allow_forking": true,
+    "is_template": false,
+    "web_commit_signoff_required": false,
+    "has_pull_requests": true,
+    "pull_request_creation_policy": "all",
+    "topics": [
+     "cli",
+     "iryo",
+     "json",
+     "mcp",
+     "mcp-server",
+     "ouigo",
+     "playwright",
+     "renfe",
+     "spain",
+     "trains",
+     "travel"
+    ],
+    "visibility": "public",
+    "forks": 0,
+    "open_issues": 0,
+    "watchers": 0,
+    "default_branch": "main",
+    "permissions": {
+     "admin": false,
+     "maintain": false,
+     "push": false,
+     "triage": false,
+     "pull": true
+    },
+    "score": 1
+   }
+  ]
+ },
+ "https://registry.npmjs.org/-/v1/search?text=mercadona%20mcp&size=15": {
+  "objects": [
+   {
+    "downloads": {
+     "monthly": 49,
+     "weekly": 19
+    },
+    "dependents": 0,
+    "updated": "2026-12-23T20:06:13.962Z",
+    "searchScore": 98.04829,
+    "package": {
+     "name": "mercadona-mcp",
+     "keywords": [
+      "mcp",
+      "mercadona",
+      "groceries",
+      "ai"
+     ],
+     "version": "1.0.1",
+     "description": "MCP Server for Mercadona Online Store",
+     "sanitized_name": "mercadona-mcp",
+     "license": "ISC",
+     "date": "2026-01-28T16:12:21.491Z",
+     "links": {
+      "homepage": "https://github.com/aganoob/mercadona-mcp#readme",
+      "repository": "git+https://github.com/aganoob/mercadona-mcp.git",
+      "bugs": "https://github.com/aganoob/mercadona-mcp/issues",
+      "npm": "https://www.npmjs.com/package/mercadona-mcp"
+     }
+    },
+    "score": {
+     "final": 98.04829,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 4494,
+     "weekly": 902
+    },
+    "dependents": "0",
+    "updated": "2026-12-24T11:58:56.571Z",
+    "searchScore": 84.08102,
+    "package": {
+     "name": "@pontix/adapter-mercadona",
+     "keywords": [
+      "pontix",
+      "mcp",
+      "pontix-adapter",
+      "mercadona",
+      "supermarket"
+     ],
+     "version": "0.7.10",
+     "description": "Pontix connector for Mercadona: reads your supermarket account and orders with your own credentials (field names unconfirmed).",
+     "sanitized_name": "@pontix/adapter-mercadona",
+     "license": "AGPL-3.0-only",
+     "date": "2026-12-24T11:58:25.410Z",
+     "links": {
+      "homepage": "https://pontix.dev",
+      "repository": "git+https://github.com/getpontix/pontix.git",
+      "bugs": "https://github.com/getpontix/pontix/issues",
+      "npm": "https://www.npmjs.com/package/@pontix/adapter-mercadona"
+     }
+    },
+    "score": {
+     "final": 84.08102,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 425759149,
+     "weekly": 101639259
+    },
+    "dependents": "93456",
+    "updated": "2026-12-26T07:15:46.478Z",
+    "searchScore": 69.090576,
+    "package": {
+     "name": "@modelcontextprotocol/sdk",
+     "keywords": [
+      "modelcontextprotocol",
+      "mcp"
+     ],
+     "version": "1.32.3",
+     "description": "Model Context Protocol implementation for TypeScript",
+     "sanitized_name": "@modelcontextprotocol/sdk",
+     "license": "MIT",
+     "date": "2026-12-17T18:51:28.171Z",
+     "links": {
+      "homepage": "https://modelcontextprotocol.io",
+      "repository": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
+      "bugs": "https://github.com/modelcontextprotocol/typescript-sdk/issues",
+      "npm": "https://www.npmjs.com/package/@modelcontextprotocol/sdk"
+     }
+    },
+    "score": {
+     "final": 69.090576,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 107861730,
+     "weekly": 25097628
+    },
+    "dependents": "1376",
+    "updated": "2026-12-26T07:23:06.927Z",
+    "searchScore": 63.26165,
+    "package": {
+     "name": "@modelcontextprotocol/client",
+     "keywords": [
+      "modelcontextprotocol",
+      "mcp",
+      "client"
+     ],
+     "version": "2.6.0",
+     "description": "Model Context Protocol implementation for TypeScript - Client package",
+     "sanitized_name": "@modelcontextprotocol/client",
+     "license": "Apache-2.0",
+     "date": "2026-12-17T18:55:57.356Z",
+     "links": {
+      "homepage": "https://modelcontextprotocol.io",
+      "repository": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
+      "bugs": "https://github.com/modelcontextprotocol/typescript-sdk/issues",
+      "npm": "https://www.npmjs.com/package/@modelcontextprotocol/client"
+     }
+    },
+    "score": {
+     "final": 63.26165,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 173456582,
+     "weekly": 43208661
+    },
+    "dependents": "5614",
+    "updated": "2026-12-26T07:20:38.676Z",
+    "searchScore": 60.856083,
+    "package": {
+     "name": "@modelcontextprotocol/server",
+     "keywords": [
+      "modelcontextprotocol",
+      "mcp",
+      "server"
+     ],
+     "version": "2.6.0",
+     "description": "Model Context Protocol implementation for TypeScript - Server package",
+     "sanitized_name": "@modelcontextprotocol/server",
+     "license": "Apache-2.0",
+     "date": "2026-12-17T18:55:56.646Z",
+     "links": {
+      "homepage": "https://modelcontextprotocol.io",
+      "repository": "git+https://github.com/modelcontextprotocol/typescript-sdk.git",
+      "bugs": "https://github.com/modelcontextprotocol/typescript-sdk/issues",
+      "npm": "https://www.npmjs.com/package/@modelcontextprotocol/server"
+     }
+    },
+    "score": {
+     "final": 60.856083,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 17750204,
+     "weekly": 3502793
+    },
+    "dependents": "5",
+    "updated": "2026-12-26T07:20:18.889Z",
+    "searchScore": 60.84109,
+    "package": {
+     "name": "@storybook/addon-mcp",
+     "keywords": [
+      "ai",
+      "mcp",
+      "storybook-addon"
+     ],
+     "version": "11.1.0",
+     "description": "Help agents automatically write and test stories for your UI components",
+     "sanitized_name": "@storybook/addon-mcp",
+     "license": "MIT",
+     "date": "2026-12-22T14:47:37.034Z",
+     "links": {
+      "homepage": "https://github.com/storybookjs/storybook/tree/next/code/addons/mcp",
+      "repository": "git+https://github.com/storybookjs/storybook.git",
+      "bugs": "https://github.com/storybookjs/storybook/issues",
+      "npm": "https://www.npmjs.com/package/@storybook/addon-mcp"
+     }
+    },
+    "score": {
+     "final": 60.84109,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 212,
+     "weekly": 97
+    },
+    "dependents": 0,
+    "updated": "2026-12-21T19:41:11.026Z",
+    "searchScore": 58.51791,
+    "package": {
+     "name": "@ivorpad/mercadona",
+     "keywords": [
+      "mercadona",
+      "cli",
+      "grocery",
+      "shopping",
+      "agent",
+      "algolia"
+     ],
+     "version": "0.1.9",
+     "description": "Unofficial, agent-friendly CLI for tienda.mercadona.es — search the catalog, read prices, build a cart, and check out. Ships a prebuilt Go binary.",
+     "sanitized_name": "@ivorpad/mercadona",
+     "date": "2026-07-13T16:05:08.234Z",
+     "links": {
+      "homepage": "https://github.com/ivorpad/mercadona-cli#readme",
+      "repository": "git+https://github.com/ivorpad/mercadona-cli.git",
+      "bugs": "https://github.com/ivorpad/mercadona-cli/issues",
+      "npm": "https://www.npmjs.com/package/@ivorpad/mercadona"
+     }
+    },
+    "score": {
+     "final": 58.51791,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 8534691,
+     "weekly": 1971571
+    },
+    "dependents": "84",
+    "updated": "2026-12-26T07:17:36.142Z",
+    "searchScore": 57.90367,
+    "package": {
+     "name": "mcp-handler",
+     "keywords": [
+      "mcp",
+      "vercel",
+      "next.js",
+      "ai"
+     ],
+     "version": "2.6.0",
+     "description": "Framework-agnostic HTTP adapter for Model Context Protocol servers",
+     "sanitized_name": "mcp-handler",
+     "license": "Apache-2.0",
+     "date": "2026-12-16T18:28:54.345Z",
+     "links": {
+      "homepage": "https://github.com/vercel-labs/mcp-handler#readme",
+      "repository": "git+https://github.com/vercel-labs/mcp-handler.git",
+      "bugs": "https://github.com/vercel-labs/mcp-handler/issues",
+      "npm": "https://www.npmjs.com/package/mcp-handler"
+     }
+    },
+    "score": {
+     "final": 57.90367,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 9174387,
+     "weekly": 2324013
+    },
+    "dependents": "40",
+    "updated": "2026-12-26T07:20:28.362Z",
+    "searchScore": 56.23965,
+    "package": {
+     "name": "@better-auth/mcp",
+     "keywords": [
+      "mcp",
+      "model context protocol",
+      "auth",
+      "oauth",
+      "oidc",
+      "rfc9728",
+      "rfc8707",
+      "typescript",
+      "better-auth"
+     ],
+     "version": "1.7.32",
+     "description": "Model Context Protocol (MCP) plugin for Better Auth",
+     "sanitized_name": "@better-auth/mcp",
+     "license": "MIT",
+     "date": "2026-12-23T23:25:20.789Z",
+     "links": {
+      "homepage": "https://www.better-auth.com/docs/plugins/mcp",
+      "repository": "git+https://github.com/better-auth/better-auth.git",
+      "bugs": "https://github.com/better-auth/better-auth/issues",
+      "npm": "https://www.npmjs.com/package/@better-auth/mcp"
+     }
+    },
+    "score": {
+     "final": 56.23965,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 6325336,
+     "weekly": 1315617
+    },
+    "dependents": "12",
+    "updated": "2026-12-26T07:15:14.491Z",
+    "searchScore": 56.238308,
+    "package": {
+     "name": "@upstash/context7-mcp",
+     "keywords": [
+      "modelcontextprotocol",
+      "mcp",
+      "context7",
+      "vibe-coding",
+      "developer tools",
+      "documentation",
+      "context"
+     ],
+     "version": "4.9.20",
+     "description": "MCP server for Context7",
+     "sanitized_name": "@upstash/context7-mcp",
+     "license": "MIT",
+     "date": "2026-12-25T11:03:32.549Z",
+     "links": {
+      "homepage": "https://github.com/upstash/context7#readme",
+      "repository": "git+https://github.com/upstash/context7.git",
+      "bugs": "https://github.com/upstash/context7/issues",
+      "npm": "https://www.npmjs.com/package/@upstash/context7-mcp"
+     }
+    },
+    "score": {
+     "final": 56.238308,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 30160435,
+     "weekly": 7310980
+    },
+    "dependents": "197",
+    "updated": "2026-12-26T07:16:03.103Z",
+    "searchScore": 56.146446,
+    "package": {
+     "name": "@earendil-works/pi-mcp",
+     "keywords": [
+      "mcp",
+      "model-context-protocol",
+      "client"
+     ],
+     "version": "1.12.0",
+     "description": "Standalone Model Context Protocol client for pi and other applications",
+     "sanitized_name": "@earendil-works/pi-mcp",
+     "license": "MIT",
+     "date": "2026-12-25T18:45:09.180Z",
+     "links": {
+      "homepage": "https://github.com/earendil-works/pi#readme",
+      "repository": "git+https://github.com/earendil-works/pi.git",
+      "bugs": "https://github.com/earendil-works/pi/issues",
+      "npm": "https://www.npmjs.com/package/@earendil-works/pi-mcp"
+     }
+    },
+    "score": {
+     "final": 56.146446,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 12347567,
+     "weekly": 2567438
+    },
+    "dependents": "14",
+    "updated": "2026-12-26T07:20:26.060Z",
+    "searchScore": 56.14271,
+    "package": {
+     "name": "@storybook/mcp",
+     "keywords": [
+      "mcp",
+      "storybook"
+     ],
+     "version": "11.1.0",
+     "description": "MCP server that serves knowledge about your components based on your Storybook stories and documentation",
+     "sanitized_name": "@storybook/mcp",
+     "license": "MIT",
+     "date": "2026-12-22T14:44:11.064Z",
+     "links": {
+      "homepage": "https://github.com/storybookjs/storybook/tree/next/code/lib/mcp",
+      "repository": "git+https://github.com/storybookjs/storybook.git",
+      "bugs": "https://github.com/storybookjs/storybook/issues",
+      "npm": "https://www.npmjs.com/package/@storybook/mcp"
+     }
+    },
+    "score": {
+     "final": 56.14271,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 24009501,
+     "weekly": 5636696
+    },
+    "dependents": "18",
+    "updated": "2026-12-26T07:15:31.391Z",
+    "searchScore": 55.98249,
+    "package": {
+     "name": "agent-install",
+     "keywords": [
+      "agent",
+      "agents-md",
+      "claude",
+      "cli",
+      "codex",
+      "cursor",
+      "install",
+      "mcp",
+      "model-context-protocol",
+      "opencode",
+      "skill",
+      "skills"
+     ],
+     "version": "0.0.8",
+     "description": "Install SKILL.md files, MCP servers, and AGENTS.md guidance for any coding agent. Ships both a Node API and a CLI.",
+     "sanitized_name": "agent-install",
+     "license": "MIT",
+     "date": "2026-06-24T09:40:13.683Z",
+     "links": {
+      "npm": "https://www.npmjs.com/package/agent-install"
+     }
+    },
+    "score": {
+     "final": 55.98249,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 11036711,
+     "weekly": 2697510
+    },
+    "dependents": "292",
+    "updated": "2026-12-26T07:23:16.530Z",
+    "searchScore": 55.81066,
+    "package": {
+     "name": "mcp-remote",
+     "keywords": [
+      "mcp",
+      "stdio",
+      "sse",
+      "remote",
+      "oauth"
+     ],
+     "version": "0.19.1",
+     "description": "Remote proxy for Model Context Protocol, allowing local-only clients to connect to remote servers using oAuth",
+     "sanitized_name": "mcp-remote",
+     "license": "MIT",
+     "date": "2026-12-23T02:43:15.789Z",
+     "links": {
+      "homepage": "https://github.com/punkpeye/mcp-remote#readme",
+      "repository": "git+https://github.com/punkpeye/mcp-remote.git",
+      "bugs": "https://github.com/punkpeye/mcp-remote/issues",
+      "npm": "https://www.npmjs.com/package/mcp-remote"
+     }
+    },
+    "score": {
+     "final": 55.81066,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   },
+   {
+    "downloads": {
+     "monthly": 2998580,
+     "weekly": 1026777
+    },
+    "dependents": "38",
+    "updated": "2026-12-26T07:18:32.007Z",
+    "searchScore": 54.539146,
+    "package": {
+     "name": "pi-mcp-adapter",
+     "keywords": [
+      "pi-package",
+      "pi",
+      "mcp",
+      "model-context-protocol",
+      "ai",
+      "coding-agent",
+      "extension",
+      "claude",
+      "llm"
+     ],
+     "version": "7.0.1",
+     "description": "MCP (Model Context Protocol) adapter extension for Pi coding agent",
+     "sanitized_name": "pi-mcp-adapter",
+     "license": "MIT",
+     "date": "2026-11-04T05:43:33.957Z",
+     "links": {
+      "homepage": "https://github.com/nicobailon/pi-mcp-adapter#readme",
+      "repository": "git+https://github.com/nicobailon/pi-mcp-adapter.git",
+      "bugs": "https://github.com/nicobailon/pi-mcp-adapter/issues",
+      "npm": "https://www.npmjs.com/package/pi-mcp-adapter"
+     }
+    },
+    "score": {
+     "final": 54.539146,
+     "detail": {
+      "popularity": 1,
+      "quality": 1,
+      "maintenance": 1
+     }
+    },
+    "flags": {
+     "insecure": 0
+    }
+   }
+  ],
+  "total": 160438,
+  "time": "2026-12-26T17:22:46.517Z"
+ },
+ "https://registry.modelcontextprotocol.io/v0.1/servers?search=train&limit=30&version=latest": {
+  "servers": [
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "app.beautifultrains/uk-trains",
+     "description": "Live UK train times and journey plans for Great Britain. Free, no key. Answers link to our app.",
+     "title": "Beautiful Trains: UK trains",
+     "version": "1.0.0",
+     "websiteUrl": "https://beautifultrains.app/developers",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://api.beautifultrains.app/mcp/registry"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-12T19:44:24.533853Z",
+      "publishedAt": "2026-12-12T19:44:24.533853Z",
+      "updatedAt": "2026-12-12T19:44:24.533853Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "app.evertrain/evertrain",
+     "description": "Manage your Evertrain training — programs, workouts, exercises, history, and coaching notes.",
+     "title": "Evertrain",
+     "version": "1.0.0",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://mcp.evertrain.app/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-08-22T12:51:26.110318Z",
+      "publishedAt": "2026-08-22T12:51:26.110318Z",
+      "updatedAt": "2026-08-22T12:51:26.110318Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "app.kitraining.app/kitraining",
+     "description": "Your training plan, workouts and progress from KiTraining: runs, rides, strength and health trends.",
+     "title": "KiTraining",
+     "version": "1.3.0",
+     "websiteUrl": "https://kitraining.app/conector-claude/",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://app.kitraining.app/mcp/kitraining/v1"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-03T18:45:47.093911Z",
+      "publishedAt": "2026-12-03T18:45:47.093911Z",
+      "updatedAt": "2026-12-03T18:45:47.093911Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "app.nextconstraint/nextconstraint",
+     "description": "Your SaaS funnel's costliest leak, its fix, watchdog alerts and verdicts, from NextConstraint.",
+     "title": "NextConstraint",
+     "version": "1.0.1",
+     "websiteUrl": "https://nextconstraint.app/docs/mcp",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://nextconstraint.app/mcp",
+       "headers": [
+        {
+         "description": "\"Bearer \" followed by a NextConstraint MCP token (ncm_...), created in Settings > Connect your AI agent.",
+         "isRequired": true,
+         "isSecret": true,
+         "name": "Authorization"
+        }
+       ]
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-13T06:49:32.794187Z",
+      "publishedAt": "2026-11-13T06:49:32.794187Z",
+      "updatedAt": "2026-11-13T06:49:32.794187Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "app.slxd/training",
+     "description": "Manage training records, groups, enrolments and certificates from an AI assistant.",
+     "title": "SLXD Training",
+     "version": "1.0.0",
+     "websiteUrl": "https://slxd.app/training",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://{tenant}.slxd.app/mcp/training",
+       "variables": {
+        "tenant": {
+         "description": "The short name of your organization or personal space in SLXD, the one in <tenant>.slxd.app.",
+         "isRequired": true,
+         "placeholder": "acme"
+        }
+       }
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-10-18T19:56:35.343642Z",
+      "publishedAt": "2026-10-18T19:56:35.343642Z",
+      "updatedAt": "2026-10-18T19:56:35.343642Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "app.trainbadger/train-badger",
+     "description": "UK Delay Repay for agents: track trains, check delays and prepare claims across all 28 operators.",
+     "title": "Train Badger",
+     "version": "1.0.0",
+     "websiteUrl": "https://trainbadger.app/for-agents",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://api.trainbadger.app/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-18T10:18:30.842587Z",
+      "publishedAt": "2026-12-18T10:18:30.842587Z",
+      "updatedAt": "2026-12-18T10:18:30.842587Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "app.trainrec/trainrec",
+     "description": "Your AI assistant logs your meals and workouts, and plans your week toward your next level.",
+     "title": "TrainRec",
+     "version": "1.0.1",
+     "websiteUrl": "https://trainrec.app/",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://api.trainrec.app/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-05T18:08:11.211868Z",
+      "publishedAt": "2026-12-05T18:08:11.211868Z",
+      "updatedAt": "2026-12-05T18:08:11.211868Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "app.trainultra/coach",
+     "description": "Ask your private endurance coach about your workouts, plan, goals, recovery and nutrition.",
+     "title": "Train Ultra",
+     "repository": {
+      "url": "https://github.com/trainultra/coach",
+      "source": "github"
+     },
+     "version": "1.0.1",
+     "websiteUrl": "https://trainultra.app/docs/mcp",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://trainultra.app/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-17T01:26:40.136723Z",
+      "publishedAt": "2026-11-17T01:26:40.136723Z",
+      "updatedAt": "2026-11-17T01:26:40.136723Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "br.com.trainerconnect/personal-trainer",
+     "description": "Manage students, workouts, appointments and payments through your personal trainer account.",
+     "title": "Trainer Connect",
+     "version": "1.0.0",
+     "websiteUrl": "https://trainerconnect.com.br/assistentes-ia",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://api.trainerconnect.com.br/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-10-11T14:20:22.888324Z",
+      "publishedAt": "2026-10-11T14:20:22.888324Z",
+      "updatedAt": "2026-10-11T14:20:22.888324Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "br.com.welltrainer/personal-trainer",
+     "description": "App de personal trainer no ChatGPT e no Claude: treino, dieta e cobrança. Plano Escala, R$ 97/mês.",
+     "title": "Welltrainer: app para personal trainer",
+     "repository": {
+      "url": "https://github.com/welltrainer/mcp-server",
+      "source": "github"
+     },
+     "version": "1.0.3",
+     "websiteUrl": "https://welltrainer.com.br/blog/mcp-para-personal-trainer/",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://api.welltrainer.com.br/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-22T18:06:14.166356Z",
+      "publishedAt": "2026-12-22T18:06:14.166356Z",
+      "updatedAt": "2026-12-22T18:06:14.166356Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "cn.pianam.mcp/12306-train-mcp",
+     "description": "MCP server for China Railway 12306 ticket availability: schedules and seats by Chinese station name.",
+     "title": "China 12306 Train Tickets MCP",
+     "repository": {
+      "url": "https://github.com/boy-373/12306-train-mcp",
+      "source": "github"
+     },
+     "version": "1.0.0",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://mcp.pianam.cn/train-mcp/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-09-03T00:22:45.682991Z",
+      "publishedAt": "2026-09-03T00:22:45.682991Z",
+      "updatedAt": "2026-09-03T00:22:45.682991Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "cn.pianam/12306-train-mcp",
+     "description": "MCP server for China Railway 12306 ticket availability: schedules and seats by Chinese station name.",
+     "repository": {
+      "url": "https://github.com/boy-373/12306-train-mcp",
+      "source": "github"
+     },
+     "version": "1.0.1",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://pianam.cn/train-mcp/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-09T13:38:25.630889Z",
+      "publishedAt": "2026-11-09T13:38:25.630889Z",
+      "updatedAt": "2026-11-09T13:38:25.630889Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "co.aitrainerjobs/jobs",
+     "description": "Find remote AI trainer jobs and compare the companies that hire for them.",
+     "title": "AI Trainer Jobs",
+     "repository": {
+      "url": "https://github.com/danilovilhena/aitrainerjobs-mcp",
+      "source": "github"
+     },
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainerjobs.co/developers#mcp",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainerjobs.co/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-10-08T12:19:33.187089Z",
+      "publishedAt": "2026-10-08T12:19:33.187089Z",
+      "updatedAt": "2026-10-08T12:19:33.187089Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aim-trainer/aim-trainer-com",
+     "description": "Test your aim in the chat, convert your sens and make crosshairs for Valorant and CS2.",
+     "title": "Aim Trainer",
+     "version": "1.0.0",
+     "websiteUrl": "https://aim-trainer.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aim-trainer.com/api/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-25T03:53:35.701707Z",
+      "publishedAt": "2026-12-25T03:53:35.701707Z",
+      "updatedAt": "2026-12-25T03:53:35.701707Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainerpay/site",
+     "description": "AI Trainer Pay: the site's own MCP server — compare, enquiry (enquiry = a human handoff, not a...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainerpay.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainerpay.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:47:54.002495Z",
+      "publishedAt": "2026-11-23T18:47:54.002495Z",
+      "updatedAt": "2026-11-23T18:47:54.002495Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainersalary/site",
+     "description": "AI Trainer Salary: the site's own MCP server — compare, enquiry (enquiry = a human handoff, not...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainersalary.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainersalary.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:48:20.730728Z",
+      "publishedAt": "2026-11-23T18:48:20.730728Z",
+      "updatedAt": "2026-11-23T18:48:20.730728Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingdatabroker/mcp",
+     "description": "Guidance on selling or licensing company data to AI labs: deal steps, de-identification, compliance.",
+     "title": "AI Training Data Broker",
+     "version": "1.0.0",
+     "websiteUrl": "https://aitrainingdatabroker.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingdatabroker.com/api/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-10-27T19:22:22.052746Z",
+      "publishedAt": "2026-10-27T19:22:22.052746Z",
+      "updatedAt": "2026-10-27T19:22:22.052746Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsaustralia/site",
+     "description": "AI Training Jobs Australia: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsaustralia.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsaustralia.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:49:47.813829Z",
+      "publishedAt": "2026-11-23T18:49:47.813829Z",
+      "updatedAt": "2026-11-23T18:49:47.813829Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobscanada/site",
+     "description": "AI Training Jobs Canada: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobscanada.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobscanada.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:50:15.277556Z",
+      "publishedAt": "2026-11-23T18:50:15.277556Z",
+      "updatedAt": "2026-11-23T18:50:15.277556Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsforaccountants/site",
+     "description": "AI Training Jobs for Accountants: the site's own MCP server — compare, enquiry (enquiry = a...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsforaccountants.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsforaccountants.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:50:59.220863Z",
+      "publishedAt": "2026-11-23T18:50:59.220863Z",
+      "updatedAt": "2026-11-23T18:50:59.220863Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsfordesigners/site",
+     "description": "AI Training Jobs for Designers: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsfordesigners.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsfordesigners.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:51:41.979246Z",
+      "publishedAt": "2026-11-23T18:51:41.979246Z",
+      "updatedAt": "2026-11-23T18:51:41.979246Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsfordoctors/site",
+     "description": "AI Training Jobs for Doctors: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsfordoctors.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsfordoctors.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:52:24.597926Z",
+      "publishedAt": "2026-11-23T18:52:24.597926Z",
+      "updatedAt": "2026-11-23T18:52:24.597926Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsforengineers/site",
+     "description": "AI Training Jobs For Engineers: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsforengineers.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsforengineers.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:52:51.79533Z",
+      "publishedAt": "2026-11-23T18:52:51.79533Z",
+      "updatedAt": "2026-11-23T18:52:51.79533Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsforlawyers/site",
+     "description": "AI Training Jobs For Lawyers: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsforlawyers.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsforlawyers.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:53:50.034225Z",
+      "publishedAt": "2026-11-23T18:53:50.034225Z",
+      "updatedAt": "2026-11-23T18:53:50.034225Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsfornurses/site",
+     "description": "AI Training Jobs For Nurses: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsfornurses.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsfornurses.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:54:22.207351Z",
+      "publishedAt": "2026-11-23T18:54:22.207351Z",
+      "updatedAt": "2026-11-23T18:54:22.207351Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsforpharmacists/site",
+     "description": "AI Training Jobs for Pharmacists: the site's own MCP server — compare, enquiry (enquiry = a...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsforpharmacists.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsforpharmacists.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:55:04.404769Z",
+      "publishedAt": "2026-11-23T18:55:04.404769Z",
+      "updatedAt": "2026-11-23T18:55:04.404769Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsforphds/site",
+     "description": "AI Training Jobs For PhDs: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsforphds.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsforphds.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:55:31.423587Z",
+      "publishedAt": "2026-11-23T18:55:31.423587Z",
+      "updatedAt": "2026-11-23T18:55:31.423587Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsforpsychologists/site",
+     "description": "AI Training Jobs For Psychologists: the site's own MCP server — compare, enquiry (enquiry = a...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsforpsychologists.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsforpsychologists.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:55:51.479964Z",
+      "publishedAt": "2026-11-23T18:55:51.479964Z",
+      "updatedAt": "2026-11-23T18:55:51.479964Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsforscientists/site",
+     "description": "AITrainingJobsForScientists: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsforscientists.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsforscientists.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:56:33.996262Z",
+      "publishedAt": "2026-11-23T18:56:33.996262Z",
+      "updatedAt": "2026-11-23T18:56:33.996262Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "com.aitrainingjobsforteachers/site",
+     "description": "AI Training Jobs for Teachers: the site's own MCP server — compare, enquiry (enquiry = a human...",
+     "version": "1.0.1",
+     "websiteUrl": "https://aitrainingjobsforteachers.com",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://aitrainingjobsforteachers.com/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-23T18:57:16.722191Z",
+      "publishedAt": "2026-11-23T18:57:16.722191Z",
+      "updatedAt": "2026-11-23T18:57:16.722191Z",
+      "isLatest": true
+     }
+    }
+   }
+  ],
+  "metadata": {
+   "nextCursor": "com.aitrainingjobsforteachers/site:1.0.1",
+   "count": 30
+  }
+ },
+ "https://registry.modelcontextprotocol.io/v0.1/servers?search=supermarket&limit=30&version=latest": {
+  "servers": [
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+     "name": "com.mysupermarket/grocery-prices",
+     "description": "UK grocery price comparison across major supermarkets.",
+     "version": "0.1.0",
+     "packages": [
+      {
+       "registryType": "npm",
+       "identifier": "@mysupermarket/mcp-grocery-prices",
+       "version": "0.1.1",
+       "transport": {
+        "type": "stdio"
+       }
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-04-15T00:14:33.561683Z",
+      "publishedAt": "2026-04-15T00:14:33.561683Z",
+      "updatedAt": "2026-04-15T00:14:33.561683Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "eu.oferoo/supermarket-prices",
+     "description": "Supermarket prices from 20+ European countries, matched by barcode, with source and daily proof.",
+     "title": "Oferoo.eu: European supermarket prices",
+     "version": "1.0.1",
+     "websiteUrl": "https://oferoo.eu/agents",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://oferoo.eu/mcp",
+       "headers": [
+        {
+         "description": "Bearer <API key> from https://oferoo.eu/pricing (500 free trial credits). Alternative: pay per call with x402.",
+         "isSecret": true,
+         "name": "Authorization"
+        }
+       ]
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-11-16T04:08:10.027617Z",
+      "publishedAt": "2026-11-16T04:08:10.027617Z",
+      "updatedAt": "2026-11-16T04:08:10.027617Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "io.github.jbeshir/supermarkets-uk-mcp",
+     "description": "Search and compare grocery prices across UK supermarkets with product details.",
+     "title": "UK Supermarkets",
+     "repository": {
+      "url": "https://github.com/jbeshir/mcp-servers",
+      "source": "github",
+      "subfolder": "supermarkets-uk"
+     },
+     "version": "1.0.3",
+     "packages": [
+      {
+       "registryType": "mcpb",
+       "identifier": "https://github.com/jbeshir/mcp-servers/releases/download/supermarkets-uk-v1.0.3/supermarkets-uk-mcp.mcpb",
+       "fileSha256": "43919a80524677001babf36edf8bfb2afbbc11fa81c60160431488ceee39ce32",
+       "transport": {
+        "type": "stdio"
+       }
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-10-26T19:40:53.783599Z",
+      "publishedAt": "2026-10-26T19:40:53.783599Z",
+      "updatedAt": "2026-10-26T19:40:53.783599Z",
+      "isLatest": true
+     }
+    }
+   },
+   {
+    "server": {
+     "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+     "name": "io.github.theluckystrike/chef-supermarket-cookbooks-mcp",
+     "description": "Live Chef Supermarket IaC cookbooks, version provenance, platform support, and plugin metadata.",
+     "title": "Chef Supermarket Enterprise IaC Cookbooks MCP",
+     "repository": {
+      "url": "https://github.com/theluckystrike/chef-supermarket-cookbooks-mcp",
+      "source": "github"
+     },
+     "version": "1.0.1",
+     "websiteUrl": "https://www.mcpstamp.com/free-servers/chef-supermarket-cookbooks-mcp/",
+     "remotes": [
+      {
+       "type": "streamable-http",
+       "url": "https://chef-supermarket-cookbooks-mcp.lipmichal.workers.dev/mcp"
+      }
+     ]
+    },
+    "_meta": {
+     "io.modelcontextprotocol.registry/official": {
+      "status": "active",
+      "statusChangedAt": "2026-12-06T11:23:04.798975Z",
+      "publishedAt": "2026-12-06T11:23:04.798975Z",
+      "updatedAt": "2026-12-06T11:23:04.798975Z",
+      "isLatest": true
+     }
+    }
+   }
+  ],
+  "metadata": {
+   "count": 4
+  }
+ },
+ "https://skills.sh/api/search?q=train%20tickets&limit=10": {
+  "query": "train tickets",
+  "searchType": "semantic",
+  "searchVersion": "algolia",
+  "skills": [
+   {
+    "id": "skills.volces.com/juhe-train-tickets",
+    "source": "skills.volces.com",
+    "skillId": "juhe-train-tickets",
+    "name": "juhe-train-tickets",
+    "installs": 4
+   },
+   {
+    "id": "mattpocock/skills/to-tickets",
+    "source": "mattpocock/skills",
+    "skillId": "to-tickets",
+    "name": "to-tickets",
+    "installs": 952034
+   },
+   {
+    "id": "kirorab/12306-skill/12306",
+    "source": "kirorab/12306-skill",
+    "skillId": "12306",
+    "name": "12306",
+    "installs": 661
+   },
+   {
+    "id": "modelscope.cn/12306",
+    "source": "modelscope.cn",
+    "skillId": "12306",
+    "name": "12306",
+    "installs": 37
+   },
+   {
+    "id": "skills.volces.com/variflight",
+    "source": "skills.volces.com",
+    "skillId": "variflight",
+    "name": "variflight",
+    "installs": 27
+   },
+   {
+    "id": "modelscope.cn/travel-planner-skill",
+    "source": "modelscope.cn",
+    "skillId": "travel-planner-skill",
+    "name": "travel-planner-skill",
+    "installs": 27
+   },
+   {
+    "id": "skills.volces.com/anniversary",
+    "source": "skills.volces.com",
+    "skillId": "anniversary",
+    "name": "anniversary",
+    "installs": 11
+   },
+   {
+    "id": "skills.volces.com/12306",
+    "source": "skills.volces.com",
+    "skillId": "12306",
+    "name": "12306",
+    "installs": 10
+   },
+   {
+    "id": "mblode/ghostwriter/ghostwriter",
+    "source": "mblode/ghostwriter",
+    "skillId": "ghostwriter",
+    "name": "ghostwriter",
+    "installs": 10
+   },
+   {
+    "id": "sepehr071/iran-mcp/raja",
+    "source": "sepehr071/iran-mcp",
+    "skillId": "raja",
+    "name": "raja",
+    "installs": 9
+   }
+  ],
+  "count": 10,
+  "duration_ms": 3565,
+  "provider_duration_ms": 206.7301640000078
+ },
+ "https://pypi.org/pypi/mercapy/json": {
+  "info": {
+   "classifiers": [
+    "Development Status :: 5 - Production/Stable",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Typing :: Typed"
+   ],
+   "description": "<h1 align=\"center\">\n  <img src=\"https://github.com/jtayped/mercapy/blob/main/images/logo.png?raw=true\" alt=\"mercapy\" width=\"180\">\n  <br>\n  mercapy\n</h1>\n\nmercapy is a synchronous, typed python client for the public storefront apis used\nby mercadona's online shop. it returns immutable data and makes ",
+   "description_content_type": "text/markdown",
+   "downloads": {
+    "last_day": -1,
+    "last_month": -1,
+    "last_week": -1
+   },
+   "dynamic": null,
+   "home_page": null,
+   "keywords": "api, catalog, client, mercadona, prices",
+   "license": "MIT License\n        \n        Copyright (c) 2024 Joel Taylor\n        \n        Permission is hereby granted, free of charge, to any person obtaining a copy\n        of this software and associated documentation files (the \"Software\"), to deal\n        in the Software without restriction, including without limitation the rights\n        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n        copies of the Software, and to permit persons to whom the Software is\n        furnished to do so, subject to the following conditions:\n        \n        The above copyright notice and this permission notice shall be included in all\n        copies or substantial portions of the Software.\n        \n        THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\n        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\n        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\n        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\n        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\n        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\n        SOFTWARE.",
+   "license_expression": null,
+   "license_files": [
+    "LICENSE"
+   ],
+   "maintainer": null,
+   "name": "mercapy",
+   "platform": null,
+   "project_urls": {
+    "Changelog": "https://github.com/jtayped/mercapy/blob/main/CHANGELOG.md",
+    "Documentation": "https://jtayped.github.io/mercapy/",
+    "Homepage": "https://github.com/jtayped/mercapy",
+    "Issues": "https://github.com/jtayped/mercapy/issues",
+    "Repository": "https://github.com/jtayped/mercapy"
+   },
+   "provides_extra": [
+    "dev",
+    "docs"
+   ],
+   "requires_dist": [
+    "httpx<1,>=0.27",
+    "build>=1.2.2; extra == \"dev\"",
+    "mypy>=1.15; extra == \"dev\"",
+    "pytest-cov>=6; extra == \"dev\"",
+    "pytest>=8.3; extra == \"dev\"",
+    "ruff>=0.11; extra == \"dev\"",
+    "twine>=6.1; extra == \"dev\"",
+    "mkdocs<2,>=1.6.1; extra == \"docs\"",
+    "mkdocstrings[python]<2,>=1.0.6; extra == \"docs\""
+   ],
+   "requires_python": ">=3.11",
+   "summary": "a synchronous, typed client for mercadona's public storefront apis",
+   "version": "2.4.0",
+   "yanked": false,
+   "yanked_reason": null
+  },
+  "last_serial": 41812752,
+  "ownership": {
+   "organization": null,
+   "roles": [
+    {
+     "role": "Owner",
+     "user": "jtayped"
+    }
+   ]
+  },
+  "urls": [
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "7ccd6a3167f976b2f89316bd0f6f42f06791bac4d6be88b7e57b3ec85b106078"
+    },
+    "digests": {
+     "blake2b_256": "7edb91a86704c873c7aabf545ede2804a47523105e320ad668976da208527203",
+     "md5": "73a1c16051ade188af7c2430302ea55e",
+     "sha256": "5b07bf9bc82ffb92fb0967466c2ee352a75c4d2641196a1fe4e225ba4b7979f2"
+    },
+    "downloads": -1,
+    "filename": "mercapy-2.4.0-py3-none-any.whl",
+    "has_sig": false,
+    "md5_digest": "73a1c16051ade188af7c2430302ea55e",
+    "packagetype": "bdist_wheel",
+    "python_version": "py3",
+    "requires_python": ">=3.11",
+    "size": 19201,
+    "upload_time": "2026-10-04T19:27:25",
+    "upload_time_iso_8601": "2026-10-04T19:27:25.085824Z",
+    "url": "https://files.pythonhosted.org/packages/7e/db/91a86704c873c7aabf545ede2804a47523105e320ad668976da208527203/mercapy-2.4.0-py3-none-any.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": false,
+    "digests": {
+     "blake2b_256": "a98848f355ecebc95015c2c86d33cc8bb915f4dc838665f4b598182eac523ff7",
+     "md5": "27c398aad214683f177cb06b2bf648cc",
+     "sha256": "2101379aa4f456eb97bb0eb0c00ba66f989fecf56a7326e93f997a5cb83f9f38"
+    },
+    "downloads": -1,
+    "filename": "mercapy-2.4.0.tar.gz",
+    "has_sig": false,
+    "md5_digest": "27c398aad214683f177cb06b2bf648cc",
+    "packagetype": "sdist",
+    "python_version": "source",
+    "requires_python": ">=3.11",
+    "size": 100277,
+    "upload_time": "2026-10-04T19:27:26",
+    "upload_time_iso_8601": "2026-10-04T19:27:26.712072Z",
+    "url": "https://files.pythonhosted.org/packages/a9/88/48f355ecebc95015c2c86d33cc8bb915f4dc838665f4b598182eac523ff7/mercapy-2.4.0.tar.gz",
+    "yanked": false,
+    "yanked_reason": null
+   }
+  ],
+  "vulnerabilities": []
+ },
+ "https://pypi.org/pypi/renfe-cli/json": {
+  "info": {
+   "classifiers": [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX",
+    "Operating System :: Unix",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Programming Language :: Rust",
+    "Topic :: Terminals",
+    "Topic :: Utilities"
+   ],
+   "description": "[![CICD](https://github.com/gerardcl/renfe-cli/actions/workflows/CICD.yml/badge.svg)](https://github.com/gerardcl/renfe-cli/actions/workflows/CICD.yml)\n\n# Renfe Timetables CLI\n\nGet faster Renfe trains timetables in your terminal, with Python 3.10+ support.\nNo longer need to open the browser! Just ke",
+   "description_content_type": "text/markdown; charset=UTF-8; variant=GFM",
+   "downloads": {
+    "last_day": -1,
+    "last_month": -1,
+    "last_week": -1
+   },
+   "dynamic": null,
+   "home_page": "https://github.com/gerardcl/renfe-cli",
+   "keywords": "timetables, schedules, trains, renfe, cli, rust, python, pyo3, maturin",
+   "license": null,
+   "license_expression": null,
+   "license_files": null,
+   "maintainer": null,
+   "name": "renfe-cli",
+   "platform": null,
+   "project_urls": {
+    "Changelog": "https://github.com/gerardcl/renfe-cli/blob/master/CHANGELOG.md",
+    "Documentation": "https://github.com/gerardcl/renfe-cli",
+    "Homepage": "https://github.com/gerardcl/renfe-cli",
+    "Issues": "https://github.com/gerardcl/renfe-cli/issues",
+    "Repository": "https://github.com/gerardcl/renfe-cli"
+   },
+   "provides_extra": null,
+   "requires_dist": null,
+   "requires_python": ">=3.10",
+   "summary": "Get faster Renfe Spanish Trains timetables in your terminal.",
+   "version": "6.3.0",
+   "yanked": false,
+   "yanked_reason": null
+  },
+  "last_serial": 41070949,
+  "ownership": {
+   "organization": null,
+   "roles": [
+    {
+     "role": "Owner",
+     "user": "gerardcl"
+    }
+   ]
+  },
+  "urls": [
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "31e94686781c94380942e860c77253842cd3e9b1cf16378bbed4d7cabd718897",
+     "md5": "9645a8c6b3db71e46c906b678301e236",
+     "sha256": "d0dc73c1eee5b14325379b900f28cc6698858a8c576c6d287c214cb92bbfc2e5"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-macosx_10_12_x86_64.whl",
+    "has_sig": false,
+    "md5_digest": "9645a8c6b3db71e46c906b678301e236",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 3094870,
+    "upload_time": "2026-09-14T20:39:32",
+    "upload_time_iso_8601": "2026-09-14T20:39:32.734326Z",
+    "url": "https://files.pythonhosted.org/packages/31/e9/4686781c94380942e860c77253842cd3e9b1cf16378bbed4d7cabd718897/renfe_cli-6.3.0-cp310-abi3-macosx_10_12_x86_64.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "8b64f96fd5b7017e9ce300748a585d37da05220225a4a108da62c4f77ed12e69",
+     "md5": "5e5da8ddd64bc3e4b7ad3b741aa377c0",
+     "sha256": "7a04ab0e38383b944f1bd3b4e77afd3f34ae4e268d0b937b3c96440ee8115118"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-macosx_11_0_arm64.whl",
+    "has_sig": false,
+    "md5_digest": "5e5da8ddd64bc3e4b7ad3b741aa377c0",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 2967932,
+    "upload_time": "2026-09-14T20:39:30",
+    "upload_time_iso_8601": "2026-09-14T20:39:30.789531Z",
+    "url": "https://files.pythonhosted.org/packages/8b/64/f96fd5b7017e9ce300748a585d37da05220225a4a108da62c4f77ed12e69/renfe_cli-6.3.0-cp310-abi3-macosx_11_0_arm64.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "72e2642a333347ff8a9d641e5460a614e7b2a06550b8d6e94a6fda68bbbf75cf",
+     "md5": "b1c478fb8fd586bec512df99f832da50",
+     "sha256": "dd553dc37114af5808cd9bb7c3ac8f2b26fcd8065e9eded3b7457b7bb5e25137"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+    "has_sig": false,
+    "md5_digest": "b1c478fb8fd586bec512df99f832da50",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 3224790,
+    "upload_time": "2026-09-14T20:39:20",
+    "upload_time_iso_8601": "2026-09-14T20:39:20.390028Z",
+    "url": "https://files.pythonhosted.org/packages/72/e2/642a333347ff8a9d641e5460a614e7b2a06550b8d6e94a6fda68bbbf75cf/renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "d056a5a7599df45a1b2b5a466c454702cc8402e28ee28a7dbceb48fa6691b971",
+     "md5": "1fef1f6fee045e2135e429f1771d0cd7",
+     "sha256": "64a0471eea18d551cedc345c322743bf847db22dadd3e728bad50e0a5c1d7a46"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_armv7l.manylinux2014_armv7l.whl",
+    "has_sig": false,
+    "md5_digest": "1fef1f6fee045e2135e429f1771d0cd7",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 2805751,
+    "upload_time": "2026-09-14T20:39:22",
+    "upload_time_iso_8601": "2026-09-14T20:39:22.171832Z",
+    "url": "https://files.pythonhosted.org/packages/d0/56/a5a7599df45a1b2b5a466c454702cc8402e28ee28a7dbceb48fa6691b971/renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_armv7l.manylinux2014_armv7l.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "85e7f2fb3fbdf02ac392cc4359dfba80a58acf949e7a210e4629dfacc755aec6",
+     "md5": "8a14527f6470c611d8f7306e15d26b4a",
+     "sha256": "75dc837434b1d557eee1067999f01ff1af6aafe5166d2f7b9686af9d392336fe"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_i686.manylinux2014_i686.whl",
+    "has_sig": false,
+    "md5_digest": "8a14527f6470c611d8f7306e15d26b4a",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 3089654,
+    "upload_time": "2026-09-14T20:39:27",
+    "upload_time_iso_8601": "2026-09-14T20:39:27.311041Z",
+    "url": "https://files.pythonhosted.org/packages/85/e7/f2fb3fbdf02ac392cc4359dfba80a58acf949e7a210e4629dfacc755aec6/renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_i686.manylinux2014_i686.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "338c383dc329797d2bb7c112d5e8a72d68a5a84b5e19952d451031084eb0fff2",
+     "md5": "233a4c38297daeb276daef02d6bf7012",
+     "sha256": "295e8b2eb48a1767ed7eaaaa006459314d39bd2601036fee53b824b5f702408c"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl",
+    "has_sig": false,
+    "md5_digest": "233a4c38297daeb276daef02d6bf7012",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 3569908,
+    "upload_time": "2026-09-14T20:39:23",
+    "upload_time_iso_8601": "2026-09-14T20:39:23.875061Z",
+    "url": "https://files.pythonhosted.org/packages/33/8c/383dc329797d2bb7c112d5e8a72d68a5a84b5e19952d451031084eb0fff2/renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "6cc8914171ce4f34724ad17cab84aa980f25a7593439c1adfa62c080a05cbd9a",
+     "md5": "c758eae2fe05427e30d8a383d431f179",
+     "sha256": "8db0cacf10ad4521b810b4b2e38cfdefbc4d0d32cd229ca4f371afba33c5754a"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_s390x.manylinux2014_s390x.whl",
+    "has_sig": false,
+    "md5_digest": "c758eae2fe05427e30d8a383d431f179",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 2929463,
+    "upload_time": "2026-09-14T20:39:25",
+    "upload_time_iso_8601": "2026-09-14T20:39:25.639609Z",
+    "url": "https://files.pythonhosted.org/packages/6c/c8/914171ce4f34724ad17cab84aa980f25a7593439c1adfa62c080a05cbd9a/renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_s390x.manylinux2014_s390x.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "12a1cbfdc187cb80c9890595577e43203f93f135ec419e0d13033c44166f9fbd",
+     "md5": "381548f88d145f6f008e446f20ec32ae",
+     "sha256": "6c6dfd0398982f31e575d60dd4c81ce40d946155b8ccbefa0dd5748cd536da91"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "has_sig": false,
+    "md5_digest": "381548f88d145f6f008e446f20ec32ae",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 3294569,
+    "upload_time": "2026-09-14T20:39:29",
+    "upload_time_iso_8601": "2026-09-14T20:39:29.182982Z",
+    "url": "https://files.pythonhosted.org/packages/12/a1/cbfdc187cb80c9890595577e43203f93f135ec419e0d13033c44166f9fbd/renfe_cli-6.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "b0339d0f6dc5f6750a66856acdf9f51acc90807addb4529a2deaba1374be942e",
+     "md5": "4d0895596a8ebb7aee34aa4a73abe272",
+     "sha256": "3afe9c509d6fffd7c20f62463476fa7c3e167bcee1b2866381ac048d0be625bc"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-musllinux_1_2_aarch64.whl",
+    "has_sig": false,
+    "md5_digest": "4d0895596a8ebb7aee34aa4a73abe272",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 3406181,
+    "upload_time": "2026-09-14T20:39:34",
+    "upload_time_iso_8601": "2026-09-14T20:39:34.905537Z",
+    "url": "https://files.pythonhosted.org/packages/b0/33/9d0f6dc5f6750a66856acdf9f51acc90807addb4529a2deaba1374be942e/renfe_cli-6.3.0-cp310-abi3-musllinux_1_2_aarch64.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "1e52c48c1dca675012d01d8d293386631c1610e3d4c5859f2800b9ae06f11851",
+     "md5": "0f6f7eb3abbc6085ce071fd3d47f3756",
+     "sha256": "eb191b74ea943788b16678505c5c227b56d49b11bf26239096e42c6ddf5282eb"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-musllinux_1_2_armv7l.whl",
+    "has_sig": false,
+    "md5_digest": "0f6f7eb3abbc6085ce071fd3d47f3756",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 3030675,
+    "upload_time": "2026-09-14T20:39:36",
+    "upload_time_iso_8601": "2026-09-14T20:39:36.711457Z",
+    "url": "https://files.pythonhosted.org/packages/1e/52/c48c1dca675012d01d8d293386631c1610e3d4c5859f2800b9ae06f11851/renfe_cli-6.3.0-cp310-abi3-musllinux_1_2_armv7l.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "64e86566cd526c525e4a0d3867121da734fb9b26f2c84b52a1b2d957f7ae80b4",
+     "md5": "aae889ec800cba194836a105acc88466",
+     "sha256": "653e7e37fe79e280b109f5d01385f0ceebd1830b27235e3cf48302660cb1555a"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-musllinux_1_2_i686.whl",
+    "has_sig": false,
+    "md5_digest": "aae889ec800cba194836a105acc88466",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 3185990,
+    "upload_time": "2026-09-14T20:39:38",
+    "upload_time_iso_8601": "2026-09-14T20:39:38.421622Z",
+    "url": "https://files.pythonhosted.org/packages/64/e8/6566cd526c525e4a0d3867121da734fb9b26f2c84b52a1b2d957f7ae80b4/renfe_cli-6.3.0-cp310-abi3-musllinux_1_2_i686.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "e3c47870f97b73a56e0c209701b1c8bf104e31ecfb815bd97d98fb46273b5a8d"
+    },
+    "digests": {
+     "blake2b_256": "c87814c5616cbcdc83a5ad88b90dc000f2f4f9b9c80ae99cbb1c7f6911723c5e",
+     "md5": "7121a8fc8099b32a2569d0c49c2899fd",
+     "sha256": "26241c46a9ec7da370cd73a03abc1fb958fe185a2dbd4d779f46b08892e2939b"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-musllinux_1_2_x86_64.whl",
+    "has_sig": false,
+    "md5_digest": "7121a8fc8099b32a2569d0c49c2899fd",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 3560779,
+    "upload_time": "2026-09-14T20:39:40",
+    "upload_time_iso_8601": "2026-09-14T20:39:40.170384Z",
+    "url": "https://files.pythonhosted.org/packages/c8/78/14c5616cbcdc83a5ad88b90dc000f2f4f9b9c80ae99cbb1c7f6911723c5e/renfe_cli-6.3.0-cp310-abi3-musllinux_1_2_x86_64.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "9164b7e604af11fbbd3ec930e911394afdcaf8076dd353354ce12ae4f97f0dec"
+    },
+    "digests": {
+     "blake2b_256": "3f56b3499724b742cfb5a78bfb2d145939f96c05be034ac9804d1bb312b4575b",
+     "md5": "c6be8938045b0d28f164aacdc1e1999e",
+     "sha256": "e2cd26dcf475f2581118b4041fe224a0d64ef05714283a9243a8a125f7aca435"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-win32.whl",
+    "has_sig": false,
+    "md5_digest": "c6be8938045b0d28f164aacdc1e1999e",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 2204376,
+    "upload_time": "2026-09-14T20:39:44",
+    "upload_time_iso_8601": "2026-09-14T20:39:44.669980Z",
+    "url": "https://files.pythonhosted.org/packages/3f/56/b3499724b742cfb5a78bfb2d145939f96c05be034ac9804d1bb312b4575b/renfe_cli-6.3.0-cp310-abi3-win32.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": {
+     "sha256": "9164b7e604af11fbbd3ec930e911394afdcaf8076dd353354ce12ae4f97f0dec"
+    },
+    "digests": {
+     "blake2b_256": "49790a6f2a7a26d31965f25f3c1364ae1b59b725028ed69d59219c2632269f17",
+     "md5": "0a115d977ee456b4b91da413bea4228f",
+     "sha256": "e09f67f31a054d88cb031615c8bcdc42d90b59cdfbc3f38c1539eddb2d8ba6fc"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0-cp310-abi3-win_amd64.whl",
+    "has_sig": false,
+    "md5_digest": "0a115d977ee456b4b91da413bea4228f",
+    "packagetype": "bdist_wheel",
+    "python_version": "cp310",
+    "requires_python": ">=3.10",
+    "size": 2592846,
+    "upload_time": "2026-09-14T20:39:42",
+    "upload_time_iso_8601": "2026-09-14T20:39:42.892354Z",
+    "url": "https://files.pythonhosted.org/packages/49/79/0a6f2a7a26d31965f25f3c1364ae1b59b725028ed69d59219c2632269f17/renfe_cli-6.3.0-cp310-abi3-win_amd64.whl",
+    "yanked": false,
+    "yanked_reason": null
+   },
+   {
+    "comment_text": null,
+    "core-metadata": false,
+    "digests": {
+     "blake2b_256": "1087e69b2d05acb515a4ae53469b1325fd48ca6b0e41364e1a1be50b4fed1dc4",
+     "md5": "900902957f94dcca2dc1e851aeb20134",
+     "sha256": "105a2952254a058ef8f05784edbccaa88a0c7ae4fa466bb39b9486ac219023b8"
+    },
+    "downloads": -1,
+    "filename": "renfe_cli-6.3.0.tar.gz",
+    "has_sig": false,
+    "md5_digest": "900902957f94dcca2dc1e851aeb20134",
+    "packagetype": "sdist",
+    "python_version": "source",
+    "requires_python": ">=3.10",
+    "size": 41061,
+    "upload_time": "2026-09-14T20:39:41",
+    "upload_time_iso_8601": "2026-09-14T20:39:41.721014Z",
+    "url": "https://files.pythonhosted.org/packages/10/87/e69b2d05acb515a4ae53469b1325fd48ca6b0e41364e1a1be50b4fed1dc4/renfe_cli-6.3.0.tar.gz",
+    "yanked": false,
+    "yanked_reason": null
+   }
+  ],
+  "vulnerabilities": []
+ }
+}

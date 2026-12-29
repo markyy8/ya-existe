@@ -1,0 +1,74 @@
+# ¿Ya existe?
+
+**Escribe tu idea y mira qué hay ya hecho, para no empezar de cero.**
+
+Mucha gente está creando lo mismo a la vez, cada uno por su lado. Esta herramienta busca en GitHub, npm, PyPI, skills.sh y el registro oficial de MCP, y te enseña qué puedes usar ya, qué puedes ampliar y qué falta por hacer.
+
+La idea es sencilla: reutilizar piezas, apoyarnos en el código abierto y dedicar el tiempo a lo que de verdad es nuevo.
+
+Nació en el [Reto X](https://elretox.com) y es de código abierto. [Ayúdanos a mejorarla](CONTRIBUTING.md).
+
+## Pruébala
+
+Necesitas [Node](https://nodejs.org) 22.18 o posterior.
+
+### La web, en tu ordenador
+
+```bash
+git clone https://github.com/markyy8/ya-existe.git
+cd ya-existe
+npm install
+npm run web
+```
+
+Abre http://127.0.0.1:4178 y escribe tu idea en español. La primera búsqueda tarda más porque descarga los modelos de idioma, que funcionan en tu ordenador.
+
+### Con tu agente
+
+Para que Claude Code mire qué existe antes de ponerse a programar:
+
+```bash
+claude mcp add --scope user prior-art -- npx -y prior-art-check mcp
+```
+
+En cualquier otro cliente de MCP, usa el comando `npx -y prior-art-check mcp`.
+
+Si copias la carpeta `skill/prior-art-check` en `~/.claude/skills/`, el agente lo hará sin que se lo pidas.
+
+### En la terminal
+
+Aquí funciona mejor en inglés, porque casi todos los catálogos están en inglés.
+
+```bash
+npx prior-art-check check "app to split expenses with friends"   # antes de crear algo
+npx prior-art-check find "book a Renfe train"                    # algo que lo haga ya
+```
+
+## Qué debes saber
+
+- Los resultados son una ayuda. Tú decides, y siempre tienes el enlace para comprobarlo.
+- No revisamos la seguridad de lo que aparece. Míralo antes de instalarlo.
+- No cubre las apps comerciales.
+- No usa ningún modelo de pago ni necesita claves. Tu idea se envía a los buscadores de esos catálogos, así que no escribas nada confidencial.
+- GitHub limita las búsquedas. Con un `GITHUB_TOKEN` permite más. Solo se envía a GitHub.
+
+## Cómo está hecho
+
+| Carpeta | Qué hay |
+| --- | --- |
+| `src/core` | Preparar la búsqueda, puntuar y ordenar |
+| `src/sources` | Un archivo por cada catálogo |
+| `src/library` | Índice de tus propios proyectos, guardado en tu ordenador |
+| `src/cli`, `src/mcp`, `src/http` | Terminal, agentes y API local |
+| `web` | La web en español |
+| `skill` | Instrucciones para el agente |
+
+Más detalle en [docs/arquitectura.md](docs/arquitectura.md).
+
+## In English
+
+Check what already exists before you build. Searches GitHub, npm, PyPI, skills.sh and the MCP Registry, from your agent (MCP), your terminal or a local website. Run `npx prior-art-check --help` to start. Issues and pull requests in English are welcome.
+
+## Licencia
+
+[MIT](LICENSE). La letra de la web, Bricolage Grotesque, tiene [su propia licencia](web/public/bricolage-LICENSE.txt).
