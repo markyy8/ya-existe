@@ -1,13 +1,13 @@
 import { type Term, terms, tokens } from './text.ts';
 
-/** Same word in another form: "estudiar" and "estudio", but not "compra" and "comprueba". */
+/** Same word in another form: "estudiar" and "estudio", but not "compra" and "comprueba", nor "plan" and "planta". */
 function akin(a: string, b: string): boolean {
   let same = 0;
   while (same < a.length && a[same] === b[same]) same++;
   const longer = Math.max(a.length, b.length);
   const shorter = Math.min(a.length, b.length);
   if (same === shorter && longer === shorter) return true;
-  if (same === shorter && shorter >= 4 && longer - shorter <= 2) return true;
+  if (same === shorter && shorter >= 4 && longer - shorter <= (shorter > 4 ? 2 : 1)) return true;
   return same >= 5 && same / longer >= 0.72;
 }
 

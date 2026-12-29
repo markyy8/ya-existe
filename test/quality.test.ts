@@ -3,6 +3,7 @@ import { ecosystemOf } from '../src/core/ecosystem.ts';
 import { planQueries } from '../src/core/plan.ts';
 import { rivalOf } from '../src/core/rival.ts';
 import { dedupe } from '../src/core/score.ts';
+import { sharedWords } from '../src/core/sharedWords.ts';
 import { plainText, terms } from '../src/core/text.ts';
 import type { Candidate, Evidence } from '../src/core/types.ts';
 import { readQuestion } from '../web/idea.ts';
@@ -37,6 +38,11 @@ test('GitHub is asked for known projects too, and for alternatives when somebody
   expect(planQueries('clon de notion para mi equipo', [], [], 3).github).toContain('notion alternative stars:>10');
   expect(rivalOf(['encuestas tipo Typeform'])).toBe('typeform');
   expect(rivalOf(['preguntas tipo test'])).toBeUndefined();
+});
+
+test('"plan" is not a "planta"', () => {
+  expect(sharedWords(['regar las plantas'], ['Tu plan de estudio', 'Cuida cada planta'])).toEqual([0, expect.any(Number)]);
+  expect(sharedWords(['regar las plantas'], ['Cuida cada planta', 'Otra cosa'])[0]).toBeGreaterThan(0);
 });
 
 test('pasted markup is taken off', () => {
