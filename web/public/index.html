@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Ya existe?</title>
 <meta name="description" content="Escribe tu idea y mira qué hay ya hecho para no empezar de cero.">
+<meta property="og:title" content="¿Ya existe?">
+<meta property="og:description" content="Escribe tu idea y mira qué hay ya hecho para no empezar de cero. Gratis y de código abierto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yaexiste.markyy.dev/">
+<meta property="og:image" content="https://yaexiste.markyy.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffd400'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23141414' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preload" href="/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -12,6 +18,12 @@
 <body>
 <header>
   <div class="wrap">
+    <nav aria-label="Principal">
+      <a href="/#usala">Úsala</a>
+      <a href="/#funciona">Cómo funciona</a>
+      <a href="/#dentro">Por dentro</a>
+      <a class="gh" href="https://github.com/markyy8/ya-existe">GitHub</a>
+    </nav>
     <h1><a href="/">¿Ya existe?</a></h1>
     <p>Cuéntanos qué quieres crear. Te enseñamos lo que otros ya han hecho para que empieces desde ahí.</p>
     <form id="form" action="/" role="search">
@@ -21,27 +33,158 @@
         <button>Buscar</button>
       </div>
     </form>
+    <p id="examples">Prueba con
+      <a href="/?idea=reservar+billetes+de+Renfe">reservar billetes de Renfe</a>,
+      <a href="/?idea=hacer+la+compra+en+Mercadona+con+IA">hacer la compra en Mercadona con IA</a> o
+      <a href="/?idea=dividir+gastos+entre+amigos">dividir gastos entre amigos</a>.
+    </p>
     <div class="road" aria-hidden="true">
-      <svg class="wheel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="9"/><path d="M50 7v34M50 59v34M7 50h34M59 50h34M19.600 19.600l24 24M56.400 56.400l24 24M80.400 19.600l-24 24M43.600 56.400l-24 24"/></svg>
+      <svg class="wheel" viewBox="0 0 100 100"><g id="rueda"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="9"/><path d="M50 7v34M50 59v34M7 50h34M59 50h34M19.600 19.600l24 24M56.400 56.400l24 24M80.400 19.600l-24 24M43.600 56.400l-24 24"/></g></svg>
     </div>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="answer">
   <p id="status" role="status"></p>
-  <section id="examples">
-    <h2>Prueba con una de estas</h2>
-    <ul>
-      <li><a href="/?idea=reservar+billetes+de+Renfe">reservar billetes de Renfe</a></li>
-      <li><a href="/?idea=hacer+la+compra+en+Mercadona+con+IA">hacer la compra en Mercadona con IA</a></li>
-      <li><a href="/?idea=dividir+gastos+entre+amigos">dividir gastos entre amigos</a></li>
-    </ul>
-  </section>
   <div id="results"></div>
 </main>
+<div id="home">
+  <section class="wrap part" id="usala">
+    <h2>Pregunta antes de construir</h2>
+    <p class="lead">Desde tu agente de IA, en esta web o en la terminal. Es gratis y no necesitas ninguna clave.</p>
+    <div class="tabs" role="tablist" aria-label="Formas de usarla">
+      <button role="tab" id="t-agente" aria-controls="p-agente" aria-selected="true">Con tu agente</button>
+      <button role="tab" id="t-web" aria-controls="p-web" aria-selected="false" tabindex="-1">En la web</button>
+      <button role="tab" id="t-terminal" aria-controls="p-terminal" aria-selected="false" tabindex="-1">En la terminal</button>
+    </div>
+
+    <div class="way" role="tabpanel" id="p-agente" aria-labelledby="t-agente">
+      <div class="stage chat">
+        <p class="me" data-step><span data-type>Hazme una app para dividir gastos con mis amigos</span></p>
+        <p class="call" data-step><svg class="wheel" viewBox="0 0 100 100" aria-hidden="true"><use href="#rueda"/></svg><code>prior_art_check</code></p>
+        <div class="found" data-step>
+          <p><b>shynewt/kostos</b> <span>66 estrellas · AGPL-3.0</span></p>
+          <p><b>HorusGoul/trizum</b> <span>11 estrellas · MIT</span></p>
+          <p><b>splitwise-mcp</b> <span>1700 descargas/semana · MIT</span></p>
+        </div>
+        <p class="it" data-step>Antes de empezar: esto ya existe. Kostos y Trizum dividen gastos, funcionan sin conexión y son de código abierto.</p>
+        <p class="it" data-step>Podemos partir de Trizum y añadir lo que le falte. ¿Qué necesitas que no haga?</p>
+      </div>
+      <div class="how">
+        <h3>Que lo mire antes de programar</h3>
+        <p>Añádela a Claude Code con este comando. A partir de ahí puede consultar qué existe cada vez que le pides algo nuevo.</p>
+        <div class="copy"><code>claude mcp add --scope user prior-art -- npx -y prior-art-check mcp</code></div>
+        <p>¿Usas otro agente compatible con MCP? El comando es <code>npx -y prior-art-check mcp</code>. Necesitas Node 22.13 o posterior.</p>
+      </div>
+    </div>
+
+    <div class="way" role="tabpanel" id="p-web" aria-labelledby="t-web" hidden>
+      <div class="stage site">
+        <div class="top">
+          <div class="box"><span data-type>dividir gastos entre amigos</span><i>Buscar</i></div>
+          <div class="road"><svg class="wheel" viewBox="0 0 100 100" aria-hidden="true"><use href="#rueda"/></svg></div>
+        </div>
+        <p class="big" data-step>Hay 12 proyectos muy parecidos.</p>
+        <div class="found" data-step><p><b>bartromgens/care</b> <span>Licencia MIT</span></p><p>Share expenses with friends in this Django and Bootstrap based web application</p></div>
+        <div class="found" data-step><p><b>gaston-perez-art/cuentas-claras</b> <span>Sin licencia indicada</span></p><p>Dividir gastos entre amigos, sin backend</p></div>
+        <div class="found" data-step><p><b>spliit-app/spliit</b> <span>3164 estrellas · MIT</span></p><p>Free and Open Source Alternative to Splitwise</p></div>
+      </div>
+      <div class="how">
+        <h3>Escribe tu idea con tus palabras</h3>
+        <p>En español y sin instalar nada. Separamos lo más parecido de lo que puedes usar ya, lo que te sirve de base y lo que te puede enseñar algo.</p>
+        <p><a class="go" href="#idea">Probar con mi idea</a></p>
+      </div>
+    </div>
+
+    <div class="way" role="tabpanel" id="p-terminal" aria-labelledby="t-terminal" hidden>
+      <div class="stage term">
+        <p><span class="ps" aria-hidden="true">$ </span><span data-type>npx prior-art-check check "app to split expenses with friends"</span></p>
+        <p data-step>Already out there:</p>
+        <p data-step><b> 1. splitwise-mcp</b>  [mcp, library]  0.80<br>    1.7K downloads/week · active 2026-12-23 · MIT<br>    npx -y splitwise-mcp</p>
+        <p data-step><b> 2. HorusGoul/trizum</b>  [repo]  0.74<br>    11 stars · active 2026-12-29 · MIT<br>    https://github.com/HorusGoul/trizum</p>
+        <p data-step><b> 3. shynewt/kostos</b>  [repo]  0.73<br>    66 stars · active 2026-12-17 · AGPL-3.0<br>    https://github.com/shynewt/kostos</p>
+      </div>
+      <div class="how">
+        <h3>Una línea y listo</h3>
+        <p>Con <code>check</code> ves qué hay antes de crear algo. Con <code>find</code> buscas algo que haga el trabajo ya. Aquí funciona mejor en inglés.</p>
+        <div class="copy"><code>npx prior-art-check check "app to split expenses with friends"</code></div>
+        <div class="copy"><code>npx prior-art-check find "book a Renfe train"</code></div>
+      </div>
+    </div>
+    <p class="play"><button type="button" id="play" hidden>Pausar</button> <span>Los resultados son reales, del 29 de diciembre de 2026, y están acortados. La conversación con el agente es un ejemplo.</span></p>
+  </section>
+
+  <section class="wrap part" id="funciona">
+    <h2>Cómo funciona</h2>
+    <div class="two">
+      <ol class="steps">
+        <li><h3>Entiende tu idea</h3><p>La traducimos al inglés, porque casi todo está publicado en ese idioma, y buscamos también con tus palabras.</p></li>
+        <li><h3>Pregunta a cinco catálogos a la vez</h3><p>En el momento, así que ves lo que hay hoy y no una lista antigua.</p></li>
+        <li><h3>Se queda con lo que se parece</h3><p>Compara el significado, no solo las palabras. Después tiene en cuenta si se usa, si sigue activo y qué licencia tiene.</p></li>
+      </ol>
+      <dl class="sources">
+        <div><dt>GitHub</dt><dd>Proyectos y su código</dd></div>
+        <div><dt>npm</dt><dd>Paquetes de JavaScript</dd></div>
+        <div><dt>PyPI</dt><dd>Paquetes de Python</dd></div>
+        <div><dt>skills.sh</dt><dd>Habilidades para agentes de IA</dd></div>
+        <div><dt>Registro oficial de MCP</dt><dd>Herramientas que un agente puede usar</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ink" id="dentro">
+    <div class="wrap">
+      <h2>Mira lo que hay dentro</h2>
+      <p class="lead">Todo el código es público, con licencia MIT: puedes leerlo, usarlo y cambiarlo.</p>
+      <ul class="tree">
+        <li><a href="https://github.com/markyy8/ya-existe/tree/main/web"><code>web/</code> <span>La página que estás viendo</span></a></li>
+        <li><a href="https://github.com/markyy8/ya-existe/tree/main/src/sources"><code>src/sources/</code> <span>Un archivo por cada catálogo</span></a></li>
+        <li><a href="https://github.com/markyy8/ya-existe/tree/main/src/core"><code>src/core/</code> <span>Cómo se busca, se puntúa y se ordena</span></a></li>
+        <li><a href="https://github.com/markyy8/ya-existe/tree/main/src/mcp"><code>src/mcp/</code> <span>Lo que puede usar tu agente</span></a></li>
+        <li><a href="https://github.com/markyy8/ya-existe/tree/main/skill/prior-art-check"><code>skill/</code> <span>Las instrucciones que sigue el agente</span></a></li>
+        <li><a href="https://github.com/markyy8/ya-existe/tree/main/test"><code>test/</code> <span>Las pruebas</span></a></li>
+      </ul>
+      <p><a class="go" href="https://github.com/markyy8/ya-existe">Ver el código en GitHub</a></p>
+      <div class="two facts2">
+        <div>
+          <h3>Qué pasa con tu idea</h3>
+          <ul>
+            <li>En esta web, Cloudflare la traduce y compara los resultados con sus modelos.</li>
+            <li>Las palabras de búsqueda se envían a los catálogos.</li>
+            <li>La respuesta se guarda en caché hasta un día, para no repetir la misma búsqueda.</li>
+            <li>No hay cuentas ni anuncios, y no llevamos un registro de las ideas.</li>
+            <li>Con tu agente o en la terminal no pasa por nuestra web: se busca desde tu ordenador.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lo que no hace</h3>
+          <ul>
+            <li>No busca apps comerciales, como las de la App Store.</li>
+            <li>No revisa si algo es seguro. Míralo antes de instalarlo.</li>
+            <li>No lo encuentra todo, y a veces traduce mal un término. Prueba con otras palabras.</li>
+            <li>No decide por ti. Te enseña lo que hay, con su enlace.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="join">
+    <div class="wrap">
+      <h2>No la mejoremos por separado</h2>
+      <p class="lead">Lo que más ayuda es contarnos una búsqueda que falle. No hace falta saber programar.</p>
+      <p class="actions">
+        <a href="https://github.com/markyy8/ya-existe/issues/new">Contar una búsqueda que falla</a>
+        <a href="https://github.com/markyy8/ya-existe/blob/main/CONTRIBUTING.md">Cómo colaborar</a>
+      </p>
+      <div class="road" aria-hidden="true"><svg class="wheel" viewBox="0 0 100 100"><use href="#rueda"/></svg></div>
+    </div>
+  </section>
+</div>
 <footer class="wrap">
-  <p>Buscamos tu idea en GitHub, npm, PyPI, skills.sh y el registro oficial de MCP. No cubrimos las apps comerciales. No escribas nada confidencial.</p>
-  <p>Es de código abierto. <a href="https://github.com/markyy8/ya-existe">Ayúdanos a mejorarla en GitHub</a>.</p>
+  <p>Buscamos en GitHub, npm, PyPI, skills.sh y el registro oficial de MCP. No escribas nada confidencial.</p>
+  <p>Es de código abierto. <a href="https://github.com/markyy8/ya-existe">Ayúdanos a mejorarla en GitHub</a>. Nació en el <a href="https://elretox.com">Reto X</a>, hecha por <a href="https://x.com/markyyFN">@markyyFN</a>.</p>
 </footer>
 <script src="/app.js" type="module"></script>
+<script src="/demo.js" type="module"></script>
 </body>
 </html>

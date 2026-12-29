@@ -85,11 +85,14 @@ function show({ idea, matches, incomplete }) {
 }
 
 let latest = 0;
+let shown;
 async function search(idea) {
   const mine = ++latest;
-  input.value = idea;
+  shown = input.value = idea;
   document.title = idea ? `${idea} · ¿Ya existe?` : '¿Ya existe?';
-  $('examples').hidden = Boolean(idea);
+  $('home').hidden = Boolean(idea);
+  $('answer').hidden = !idea;
+  document.body.classList.toggle('asked', Boolean(idea));
   results.replaceChildren();
   status.textContent = '';
   if (!idea) return;
@@ -120,5 +123,6 @@ form.onsubmit = (e) => {
   if (idea !== fromUrl()) history.pushState({}, '', `/?idea=${encodeURIComponent(idea)}`);
   search(idea);
 };
-addEventListener('popstate', () => search(fromUrl()));
+addEventListener('popstate', () => { if (fromUrl() !== shown) search(fromUrl()); });
+for (const box of document.querySelectorAll('.copy')) box.append(copyButton(box.textContent, 'Copiar'));
 search(fromUrl());

@@ -16,5 +16,6 @@
     { "pattern": "yaexiste.markyy.dev/*", "zone_name": "markyy.dev" }
   ],
   "workers_dev": false,
-  "observability": { "enabled": true }
+  // Request logs would hold what people type, so they stay off.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
 }

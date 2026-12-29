@@ -10,6 +10,8 @@ const FILES: Record<string, [file: string, type: string]> = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/demo.js': ['demo.js', 'text/javascript; charset=utf-8'],
+  '/og.png': ['og.png', 'image/png'],
   '/bricolage.woff2': ['bricolage.woff2', 'font/woff2'],
 };
 const HEADERS = {

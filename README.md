@@ -51,7 +51,8 @@ npx prior-art-check find "book a Renfe train"                    # algo que lo h
 - Los resultados son una ayuda. Tú decides, y siempre tienes el enlace para comprobarlo.
 - No revisamos la seguridad de lo que aparece. Míralo antes de instalarlo.
 - No cubre las apps comerciales.
-- No usa ningún modelo de pago ni necesita claves. Tu idea se envía a los buscadores de esos catálogos, así que no escribas nada confidencial.
+- No necesita claves. Las palabras de búsqueda se envían a los catálogos, así que no escribas nada confidencial.
+- En yaexiste.markyy.dev, la traducción y la comparación las hacen modelos de Cloudflare. Si abres la web en tu ordenador, las hacen modelos locales. Con tu agente o en la terminal se busca directamente desde tu ordenador.
 - GitHub limita las búsquedas. Con un `GITHUB_TOKEN` permite más. Solo se envía a GitHub.
 
 ## Cómo está hecho
