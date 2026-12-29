@@ -1,6 +1,6 @@
 {
   "name": "ya-existe",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Comprueba qué existe ya antes de construir: servidor MCP y skill.",
   "author": {
     "name": "markyy8"
