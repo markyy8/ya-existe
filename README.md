@@ -8,7 +8,7 @@
 
 </div>
 
-Escribes lo que quieres crear y te enseña lo que otros ya han hecho: qué puedes usar, qué te sirve de base y de qué puedes aprender. Es gratis y de código abierto.
+**No reinventes la rueda.** Escribes lo que quieres crear y te enseña lo que otros ya han hecho: qué puedes usar, qué te sirve de base y de qué puedes aprender. Es gratis y de código abierto.
 
 ![Un agente recibe el encargo de hacer una app para dividir gastos, consulta cinco catálogos, enseña lo que ya existe y propone partir de un proyecto en vez de empezar de cero](docs/img/demo.gif)
 
