@@ -3,7 +3,7 @@
 **Brief:** "Pull my saved posts from Instagram, X, TikTok, YouTube and WhatsApp into one searchable library; transcribe videos; let agents query it and resurface saves when relevant."
 **Date:** 2026-12-04
 
-## Verdict: REUSE
+## Verdict: USE
 
 The consumer product exists several times over, including the agent and resurfacing angle. Idea shelved.
 
