@@ -7,6 +7,10 @@ on:
 permissions:
   issues: write
 
+# A labelled issue fires both events at once: one at a time, so there is a single comment.
+concurrency:
+  group: ya-existe-${{ github.event.issue.number }}
+
 jobs:
   ya-existe:
     if: >-
