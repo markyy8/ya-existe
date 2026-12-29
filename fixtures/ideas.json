@@ -15,5 +15,17 @@
   { "idea": "generar facturas en PDF", "about": ["invoice", "factura"] },
   { "idea": "app que traduzca subtítulos de vídeos", "about": ["subtitle", "subtítulo", "caption", "srt"], "retoX": [] },
   { "idea": "billetes de Renfe", "about": ["renfe"] },
-  { "idea": "comparar precios de Mercadona", "about": ["mercadona"] }
+  { "idea": "comparar precios de Mercadona", "about": ["mercadona"] },
+  { "idea": "una app para llevar las cuentas de mi piso compartido", "about": ["expense", "gasto", "roommate", "bill", "split"] },
+  { "idea": "una web para que mis amigos voten qué película ver esta noche", "about": ["movie", "film", "pelicula"] },
+  { "idea": "comprar un billete de Renfe", "about": ["renfe"] },
+  { "idea": "plataforma open source para crear encuestas tipo Typeform", "about": ["survey", "form", "encuesta"] },
+  { "idea": "hazme una app para controlar suscripciones y avisarme antes de que me cobren", "about": ["subscription", "suscripci"] },
+  { "idea": "librería de TypeScript para validar CIF y NIF españoles", "about": ["nif", "cif", "dni"] },
+  { "idea": "paquete de Python para leer facturas Facturae en XML", "about": ["facturae"] },
+  { "idea": "hacer la compra en Mercadona", "about": ["mercadona"] },
+  { "idea": "organizar una cena con amigos y que confirmen asistencia", "about": ["dinner", "rsvp", "invit", "cena", "party"] },
+  { "idea": "clon de Notion autoalojado para tomar notas en equipo", "about": ["alternative", "self-hosted", "workspace"] },
+  { "idea": "busco gente para montar una app de rutas de senderismo en España", "about": ["hik", "trail", "sender"] },
+  { "idea": "encontrar gente haciendo una app para estudiar oposiciones", "about": ["oposici", "opposition"] }
 ]

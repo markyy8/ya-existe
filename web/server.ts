@@ -3,7 +3,7 @@ import { createServer, type Server } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { createFetcher, type FetchJson } from '../src/core/http.ts';
 import { localEmbedder } from '../src/library/embed.ts';
-import { type IdeaResult, lookUp, type Models, readIdea } from './idea.ts';
+import { type IdeaResult, lookUp, type Models, type Question, questionKey, readQuestion } from './idea.ts';
 import { localTranslator } from './translate.ts';
 
 const PUBLIC = new URL('./public/', import.meta.url);
@@ -70,12 +70,12 @@ export function createSite({ fetchJson, models, perMinute = 10, atOnce = 6, trus
     return ++seen.count <= perMinute;
   };
 
-  async function answer(idea: string): Promise<IdeaResult> {
-    const result = await lookUp(idea, { fetchJson, meaning }, models);
+  async function answer(question: Question): Promise<IdeaResult> {
+    const result = await lookUp(question, { fetchJson, meaning }, models);
     // A partial answer is worth showing once, not remembering.
     if (!result.incomplete.length) {
       if (answers.size >= 500) answers.delete(answers.keys().next().value!);
-      answers.set(idea.toLowerCase(), { result, until: Date.now() + HOUR });
+      answers.set(questionKey(question), { result, until: Date.now() + HOUR });
     }
     return result;
   }
@@ -100,9 +100,9 @@ export function createSite({ fetchJson, models, perMinute = 10, atOnce = 6, trus
     }
     if (url.pathname !== '/api/idea') return json(404, { error: 'not-found' });
 
-    const idea = readIdea(url);
-    if (!idea) return json(400, { error: 'length' });
-    const known = answers.get(idea.toLowerCase());
+    const question = readQuestion(url);
+    if (!question) return json(400, { error: 'length' });
+    const known = answers.get(questionKey(question));
     if (known && known.until > Date.now()) return json(200, known.result);
 
     const forwarded = trustProxy ? String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)?.trim() : '';
@@ -110,7 +110,7 @@ export function createSite({ fetchJson, models, perMinute = 10, atOnce = 6, trus
     if (running >= atOnce) return json(503, { error: 'busy' });
     running++;
     try {
-      json(200, await answer(idea));
+      json(200, await answer(question));
     } catch (e) {
       console.error(e);
       json(500, { error: 'failed' });

@@ -29,6 +29,9 @@ export type Deps = {
   /** Longest wait for one query, in milliseconds. */
   patience?: number;
 };
+/** Without a token GitHub allows ten searches a minute, so three checks and not two. */
+const queriesPerSource = () => (process.env.GITHUB_TOKEN ? 5 : 3);
+
 /** What failed, by source. */
 type Trouble = Map<string, string>;
 
@@ -74,13 +77,13 @@ export async function check(brief: string, options: CheckOptions, deps: Deps): P
   const phrasings = [...(english ? [english] : []), ...(options.phrasings ?? [])].slice(0, 5);
   const trouble: Trouble = new Map();
   const warnings = new Set<string>();
-  const queries = planQueries(brief, phrasings, kinds, perSource);
+  const queries = planQueries(brief, phrasings, kinds, perSource ?? queriesPerSource());
   const [similar, ...lists] = await Promise.all([
     retoX ? findRetoX([brief, ...phrasings], deps, trouble) : undefined,
     ...SOURCES.map((s) => runSource(s, queries[s], deps, trouble)),
   ]);
   const found = lists.flat();
-  const onPypi = await pypiFor(rankedGithub(found, brief, phrasings), deps, trouble);
+  const onPypi = !queries.pypi.length ? [] : await pypiFor(rankedGithub(found, brief, phrasings), deps, trouble);
   const ranked = rank([...found, ...onPypi], brief, phrasings);
   const wanted = kinds.length ? ranked.filter((c) => c.kinds.some((k) => kinds.includes(k))) : ranked;
 

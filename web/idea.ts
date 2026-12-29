@@ -1,8 +1,10 @@
 import { check, type Deps, findRetoX } from '../src/core/check.ts';
-import { terms, tokens } from '../src/core/text.ts';
-import type { Candidate, Kind, RetoXProject, Way } from '../src/core/types.ts';
+import { rivalOf } from '../src/core/rival.ts';
+import { isShouted, plainText, terms } from '../src/core/text.ts';
+import type { Candidate, Evidence, Kind, RetoXProject, SourceName, Way } from '../src/core/types.ts';
 import { dot } from '../src/core/vectors.ts';
 import type { Embed } from '../src/library/embed.ts';
+import { LOCAL, order, type Scored } from './order.ts';
 import { needsTranslation, type Translate, translateIdea, withoutVerbs } from './translate.ts';
 
 export type Models = { translate: () => Promise<Translate>; embed: () => Promise<Embed> };
@@ -13,7 +15,8 @@ const USE: Record<Kind, Use> = {
   mcp: 'run', cli: 'run', skill: 'run', library: 'build', api: 'build', repo: 'learn', app: 'learn',
 };
 
-export type Match = {
+/** The evidence comes as each source gives it: what is missing is unknown, and 0 is 0. */
+export type Match = Evidence & {
   name: string;
   url: string;
   description: string;
@@ -21,15 +24,14 @@ export type Match = {
   use: Use;
   /** What its kind, licence and state allow. */
   ways: Way[];
+  source: SourceName;
+  /** On the list anyone can add to, community/tools.json. */
+  community: boolean;
   close: boolean;
   similarity: number;
+  /** Its own site, when it is not the code. */
+  homepage?: string;
   install?: string;
-  stars?: number;
-  weeklyDownloads?: number;
-  lastActivity?: string;
-  license?: string;
-  /** When someone from the community last tried it. */
-  checked?: string;
 };
 export type IdeaResult = {
   idea: string;
@@ -40,74 +42,80 @@ export type IdeaResult = {
   incomplete: string[];
 };
 
-/** Lowest similarity to show a result, and to call it close. Each sentence model needs its own. */
-export type Cutoffs = {
-  related: number;
-  close: number;
-  /** Naming the same brand is already half the match. */
-  brand: number;
-};
-/** For the local model. Calibrated by hand on Spanish ideas. */
-export const LOCAL: Cutoffs = { related: 0.42, close: 0.6, brand: 0.35 };
-
 /** npm sometimes returns a README's first badge as the description. */
 const plain = (s: string) => s.replace(/!?\[[^\]]*\]\([^)]*\)?/g, '').replace(/[[\]]/g, '').trim();
+/** skills.sh gives no description, only the author. */
+const onlyName = (c: Candidate) => c.source === 'skills' && c.description.startsWith('Agent skill from');
 const textOf = (c: Candidate) => {
   const name = c.name.replace(/^.*\//, '').replace(/[-_]/g, ' ');
-  // skills.sh gives no description, only the author.
-  return c.source === 'skills' && c.description.startsWith('Agent skill from') ? name : `${name}. ${c.description}`;
+  return onlyName(c) ? name : `${name}. ${c.description}`;
 };
+/** Two or three words that repeat the idea look closer than a whole description, and say less. */
+const NAME_ONLY = 0.9;
 
 const MAX_IDEA = 200;
+const param = (url: URL, name: string) => plainText(url.searchParams.get(name) ?? '');
+const fits = (text: string) => text.length >= 3 && text.length <= MAX_IDEA;
 
-/** The idea in ?q=, or undefined if it is too short or too long to search. */
-export function readIdea(url: URL): string | undefined {
-  const idea = (url.searchParams.get('q') ?? '').replace(/\s+/g, ' ').trim();
-  return idea.length >= 3 && idea.length <= MAX_IDEA ? idea : undefined;
+/** What to search: the idea and, if the reader corrected the translation, their own English. */
+export type Question = { idea: string; english?: string };
+
+/** Reads ?q= and the optional ?en=. Undefined if one is too short or too long to search. */
+export function readQuestion(url: URL): Question | undefined {
+  const idea = param(url, 'q');
+  const english = param(url, 'en');
+  if (!fits(idea) || (url.searchParams.has('en') && !fits(english))) return undefined;
+  return { idea, ...(english && { english }) };
 }
 
-export async function lookUp(idea: string, deps: Deps, models: Models, cut = LOCAL): Promise<IdeaResult> {
-  const retoX = findRetoX([idea], deps);
-  let english = idea;
-  if (needsTranslation(idea)) {
-    english = await models.translate().then((t) => translateIdea(idea, t)).catch(() => idea);
-  }
-  const phrasings = english.toLowerCase() === idea.toLowerCase() ? [] : [withoutVerbs(idea)];
-  // "Renfe" or "Mercadona": people look for tools that work with it, and those call themselves "renfe-cli".
-  const brand = terms(idea).find((t) => t.proper);
-  if (brand) phrasings.push(`${brand.word} cli`);
-  // Already translated here, and Reto X is asked above with the idea as it was written.
-  const searching = { ...deps, translate: undefined };
-  const found = await check(english, { phrasings, limit: 40, perSource: brand ? 4 : 3, retoX: false }, searching);
-  const onBrand = (c: Candidate) => {
-    const words = tokens([c.name, c.description, ...(c.keywords ?? [])].join(' '));
-    return brand !== undefined && words.some((w) => w.includes(brand.stem));
+/** The same question always gets the same key, whatever its capitals. */
+export const questionKey = ({ idea, english = '' }: Question) =>
+  new URLSearchParams({ q: idea.toLowerCase(), en: english.toLowerCase() }).toString();
+
+const toMatch = ({ candidate: c, similarity, close }: Scored): Match => {
+  const { installs, licenseIdentified, ...evidence } = c.evidence;
+  return {
+    ...evidence,
+    name: c.name,
+    url: c.url,
+    description: plain(c.description),
+    kind: c.kind,
+    use: USE[c.kind],
+    ways: c.ways,
+    source: c.source,
+    community: evidence.checked !== undefined,
+    close,
+    similarity: Math.round(similarity * 100) / 100,
+    ...(c.homepage && { homepage: c.homepage }),
+    ...(c.install && { install: c.install }),
+    ...(installs !== undefined && { installs }),
+    ...(licenseIdentified === false && { licenseIdentified }),
   };
-  // A capital letter is not always a brand, so only insist on it when several results agree.
-  const insist = found.candidates.filter(onBrand).length >= 3;
+};
+
+export async function lookUp(question: Question, deps: Deps, models: Models, cut = LOCAL): Promise<IdeaResult> {
+  const { idea } = question;
+  const retoX = findRetoX([idea], deps);
+  const translate = () => models.translate().then((t) => translateIdea(idea, t)).catch(() => idea);
+  const english = question.english ?? (needsTranslation(idea) ? await translate() : idea);
+
+  const said = terms(isShouted(idea) ? idea.toLowerCase() : idea);
+  const brand = said.find((t) => t.proper);
+  // A name such as "Renfe" finds more alone. Then English, for most catalogues, and the idea as it was written.
+  const phrasings = [...(brand ? [brand.word] : []), english, withoutVerbs(idea)];
+  // Already translated here, and Reto X is asked above with the idea as it was written.
+  const found = await check(english, { phrasings, limit: 100, retoX: false }, { ...deps, translate: undefined });
 
   // Words get candidates in; meaning decides which ones stay and in what order.
-  const vectors = await models.embed()
+  const similarities = await models.embed()
     .then((embed) => embed([english, idea, ...found.candidates.map(textOf)]))
-    .catch(() => undefined);
-  const scored = found.candidates.map((c, i) => {
-    const v = vectors?.[i + 2];
-    const similarity = v ? Math.max(dot(vectors![0]!, v), dot(vectors![1]!, v)) : c.relevance * 0.6;
-    const rank = 0.5 * similarity + 0.3 * c.relevance + 0.2 * c.quality;
-    return { c, similarity, rank, keep: insist ? onBrand(c) && similarity >= cut.brand : similarity >= cut.related };
-  });
-  const matches = scored
-    .filter((s) => s.keep)
-    .sort((a, b) => b.rank - a.rank)
-    .slice(0, 15)
-    .map(({ c, similarity }): Match => {
-      const { stars, weeklyDownloads, lastActivity, license, checked } = c.evidence;
-      return {
-        name: c.name, url: c.url, description: plain(c.description), kind: c.kind, use: USE[c.kind], ways: c.ways,
-        close: similarity >= cut.close, similarity: Math.round(similarity * 100) / 100,
-        install: c.install, stars, weeklyDownloads, lastActivity, license, checked,
-      };
-    });
+    .then(([inEnglish, asWritten, ...own]) => own.map((v, i) => {
+      const similarity = Math.max(dot(inEnglish!, v), dot(asWritten!, v));
+      return onlyName(found.candidates[i]!) ? similarity * NAME_ONLY : similarity;
+    }))
+    .catch(() => found.candidates.map((c) => c.relevance * 0.6));
+  const wanted = { idea, brand: brand?.stem, rival: rivalOf([idea, english]) !== undefined, kinds: said.map((t) => t.stem) };
+  const matches = order(found.candidates, similarities, cut, wanted).slice(0, 15).map(toMatch);
 
   const people = await retoX;
   return { idea, english, matches, ...(people && { retoX: people }), incomplete: found.incomplete };

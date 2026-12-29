@@ -1,8 +1,9 @@
 /** The site on Cloudflare Workers. Same search as server.ts, with Cloudflare's translation and sentence models. */
 import type { Deps } from '../src/core/check.ts';
 import { type Ai, cloudModels, DAY, edgeCache, edgeFetcher, edgeVectors, HOUR } from './cloudflare.ts';
-import { type Cutoffs, lookUp, readIdea } from './idea.ts';
+import { lookUp, questionKey, readQuestion } from './idea.ts';
 import { CORS, handleMcp } from './mcp.ts';
+import type { Cutoffs } from './order.ts';
 import { needsTranslation, translateIdea } from './translate.ts';
 
 type Env = { AI: Ai; VISITS: { limit(o: { key: string }): Promise<{ success: boolean }> } };
@@ -33,18 +34,18 @@ function searchDeps(env: Env): Deps {
 }
 
 async function answerIdea(url: URL, env: Env, ctx: Context, allowed: () => Promise<boolean>): Promise<Response> {
-  const idea = readIdea(url);
-  if (!idea) return json(400, { error: 'length' });
+  const question = readQuestion(url);
+  if (!question) return json(400, { error: 'length' });
 
   const cache = edgeCache();
   // Change the version when the answer gets new fields, or old answers live on for a day.
-  const key = `${url.origin}/api/idea?v=2&q=${encodeURIComponent(idea.toLowerCase())}`;
+  const key = `${url.origin}/api/idea?v=2&${questionKey(question)}`;
   const known = await cache.match(key);
   if (known) return json(200, await known.json());
 
   if (!(await allowed())) return json(429, { error: 'too-many' });
   try {
-    const result = await lookUp(idea, searchDeps(env), cloudModels(env.AI), CUTOFFS);
+    const result = await lookUp(question, searchDeps(env), cloudModels(env.AI), CUTOFFS);
     // A partial answer is worth showing once, not remembering.
     if (!result.incomplete.length) ctx.waitUntil(cache.put(key, json(200, result, result.retoX ? DAY : HOUR)));
     return json(200, result);

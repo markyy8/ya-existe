@@ -1,3 +1,4 @@
+import { purchaseBonus } from './purchase.ts';
 import { type Term, terms, tokens } from './text.ts';
 import type { Candidate, Evidence, RawCandidate, Way } from './types.ts';
 
@@ -54,12 +55,15 @@ const slug = (s: string) => s.toLowerCase().replace(/^.*\//, '').replace(/[^a-z0
 /** The same project often appears as a repo, a package and a registry entry. Fold those into one. */
 export function dedupe(raw: RawCandidate[]): (RawCandidate & { alsoAt: string[] })[] {
   const byKey = new Map<string, RawCandidate & { alsoAt: string[] }>();
-  for (const c of raw) {
+  const ordered = raw.toSorted((a, b) => (b.evidence.installs ?? 0) - (a.evidence.installs ?? 0));
+  for (const c of ordered) {
     // A monorepo holds many separate packages, so the names have to agree as well.
     const repo = c.repoUrl && slug(c.repoUrl);
     const name = slug(c.name);
-    const same = c.source !== 'skills' && repo && name.length > 2 && (repo.includes(name) || name.includes(repo));
-    const key = same ? c.repoUrl! : c.url.toLowerCase();
+    const same = repo && name.length > 2 && (repo.includes(name) || name.includes(repo));
+    // skills.sh lists copies of a skill under other owners. The most installed one comes first.
+    const copy = c.source === 'skills' ? `skill:${name}` : c.url.toLowerCase();
+    const key = same ? c.repoUrl! : copy;
     const old = byKey.get(key);
     if (!old) {
       byKey.set(key, { ...c, evidence: { ...c.evidence }, alsoAt: [] });
@@ -101,7 +105,8 @@ const round = (n: number) => Math.round(n * 100) / 100;
 const saysSomething = (c: RawCandidate) => c.description !== '' || c.source !== 'github' || (c.evidence.stars ?? 0) > 1;
 
 export function rank(raw: RawCandidate[], brief: string, phrasings: string[] = [], minRelevance = 0.3): Candidate[] {
-  const phrases = [brief, ...phrasings].map(terms).filter((p) => p.length);
+  const said = [brief, ...phrasings];
+  const phrases = said.map(terms).filter((p) => p.length);
   return dedupe(raw.filter(saysSomething))
     .map((c) => {
       const r = relevance(c, phrases);
@@ -116,7 +121,9 @@ export function rank(raw: RawCandidate[], brief: string, phrasings: string[] = [
         relevance: round(r),
         quality: round(q),
         freshness: round(f),
-        score: round(WEIGHTS.relevance * r + WEIGHTS.quality * q + WEIGHTS.freshness * f),
+        score: round(
+          WEIGHTS.relevance * r + WEIGHTS.quality * q + WEIGHTS.freshness * f + purchaseBonus(said, c),
+        ),
       };
     })
     .filter((c) => c.relevance >= minRelevance)

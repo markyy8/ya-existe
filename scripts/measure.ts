@@ -1,11 +1,12 @@
 /**
  * How good are the results for Spanish ideas?
  * `npm run measure`, or `npm run measure -- https://…` for a running site.
+ * The site and GitHub limit requests, so expect several minutes.
  * For each idea in fixtures/ideas.json it counts how many of the first five results are about the right thing.
  */
 import { readFileSync } from 'node:fs';
 import { createFetcher } from '../src/core/http.ts';
-import { fold } from '../src/core/text.ts';
+import { fold } from '../src/core/fold.ts';
 import { localEmbedder } from '../src/library/embed.ts';
 import { type IdeaResult, lookUp } from '../web/idea.ts';
 import { localTranslator } from '../web/translate.ts';
@@ -23,7 +24,7 @@ const fetchJson = createFetcher();
 const meaning = async () => ({ embed: await localEmbedder(), model: 'local' as const });
 
 const ask = async (idea: string): Promise<IdeaResult | undefined> => {
-  if (!site) return lookUp(idea, { fetchJson, meaning }, { translate: localTranslator, embed: localEmbedder });
+  if (!site) return lookUp({ idea }, { fetchJson, meaning }, { translate: localTranslator, embed: localEmbedder });
   const res = await fetch(new URL(`/api/idea?q=${encodeURIComponent(idea)}`, site));
   return res.ok ? ((await res.json()) as IdeaResult) : undefined;
 };

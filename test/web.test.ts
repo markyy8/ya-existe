@@ -18,7 +18,7 @@ const models: Models = {
 const broken: Models = { translate: () => Promise.reject(new Error('x')), embed: () => Promise.reject(new Error('x')) };
 
 test('a Spanish idea finds English projects and drops the ones that only share words', async () => {
-  const r = await lookUp('dividir gastos entre amigos', { fetchJson: github }, models);
+  const r = await lookUp({ idea: 'dividir gastos entre amigos' }, { fetchJson: github }, models);
   expect(r.english).toBe('split expenses between friends');
   const names = r.matches.map((m) => m.name);
   expect(names).toContain('a/split');
@@ -39,17 +39,17 @@ test.each([
 test('the Spanish search leaves out the verb', async () => {
   const urls: string[] = [];
   const fetchJson: FetchJson = async (url) => void urls.push(decodeURIComponent(url));
-  await lookUp('encontrar pista de pádel', { fetchJson }, models);
+  await lookUp({ idea: 'encontrar pista de pádel' }, { fetchJson }, models);
   expect(urls.some((u) => u.includes('q=pista padel is:public'))).toBe(true);
 });
 
 test('without local models it still answers by keywords', async () => {
-  const r = await lookUp('split expenses friends', { fetchJson: github }, broken);
+  const r = await lookUp({ idea: 'split expenses friends' }, { fetchJson: github }, broken);
   expect(r.matches[0]!.name).toBe('a/split');
 });
 
 test('a source that fails is reported as incomplete', async () => {
-  const r = await lookUp('dividir gastos', { fetchJson: async () => { throw new Error('down'); } }, models);
+  const r = await lookUp({ idea: 'dividir gastos' }, { fetchJson: async () => { throw new Error('down'); } }, models);
   expect(r.matches.some((m) => m.url.includes('a/split'))).toBe(false);
   expect(r.incomplete).toContain('github');
 });
