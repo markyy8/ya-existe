@@ -43,7 +43,7 @@ async function answerIdea(url: URL, env: Env, ctx: Context, allowed: () => Promi
 
   const cache = edgeCache();
   // Change the version when the answer gets new fields, or old answers live on for a day.
-  const key = `${url.origin}/api/idea?v=5&${questionKey(question)}`;
+  const key = `${url.origin}/api/idea?v=6&${questionKey(question)}`;
   const known = await cache.match(key);
   if (known) return json(200, await known.json());
 

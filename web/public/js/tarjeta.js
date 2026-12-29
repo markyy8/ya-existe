@@ -9,6 +9,8 @@ const SITES = {
   'skills.sh': 'skills.sh',
   'registry.modelcontextprotocol.io': 'Registro de MCP',
 };
+/** As similar as the close ones, with a reason to think twice. */
+const WEAK = { stopped: 'Muy parecido, lleva tiempo parado', 'little-used': 'Muy parecido, aún poco usado' };
 const WAYS = { use: 'usarlo', part: 'coger una parte', fork: 'adaptarlo' };
 
 const compact = new Intl.NumberFormat('es', { notation: 'compact', maximumFractionDigits: 1 });
@@ -29,10 +31,11 @@ function siteOf(url) {
 const tag = (textContent, className = '') => el('span', { className: `tag ${className}`, textContent });
 
 /** Only what somebody from the community tried carries a check date. */
-const tagsOf = ({ url, close, checked, archived }) => [
+const tagsOf = ({ url, close, weak, checked, archived }) => [
   siteOf(url) && tag(siteOf(url)),
   checked && tag('De la comunidad', 'ours'),
   close && tag('Muy parecido', 'close'),
+  weak && tag(WEAK[weak]),
   archived && tag('Archivado', 'old'),
 ];
 

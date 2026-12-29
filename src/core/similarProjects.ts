@@ -58,5 +58,7 @@ export async function similarProjects(
   return scored
     .filter(({ score }) => score >= least)
     .slice(0, max)
-    .map(({ project: { slug: _slug, summaryEn: _summaryEn, tags: _tags, ...shown } }) => shown);
+    .map(({ project: { slug: _slug, summaryEn: _summaryEn, tags: _tags, ...shown }, score }) => (
+      { ...shown, similarity: Math.round(score * 100) / 100 }
+    ));
 }

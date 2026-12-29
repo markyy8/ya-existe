@@ -80,6 +80,8 @@ export type RetoXProject = {
   user: string;
   url: string;
   summary: string;
+  /** How close it is to the idea: 0.65 or more with meaning, and 1 is not the top. */
+  similarity?: number;
   /** The post on X. */
   post: string;
   repo?: string;

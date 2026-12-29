@@ -14,7 +14,9 @@ export type Cutoffs = {
 /** For the local model. Calibrated by hand on Spanish ideas. */
 export const LOCAL: Cutoffs = { related: 0.42, close: 0.6, brand: 0.35 };
 
-export type Scored = { candidate: Candidate; similarity: number; close: boolean };
+/** Why something just as similar is not called close: nobody touches it any more, or hardly anybody uses it. */
+export type Weak = 'stopped' | 'little-used';
+export type Scored = { candidate: Candidate; similarity: number; close: boolean; weak?: Weak };
 /** What the idea says about the result it wants. */
 export type Wanted = {
   idea: string;
@@ -27,6 +29,8 @@ export type Wanted = {
 const ALTERNATIVE = 0.15;
 /** Somebody opened it and wrote down what it does, so it can be called close with less similarity. */
 const VOUCHED = 0.13;
+/** Without a word about what it does, a reader cannot tell if it fits. */
+const SILENT = 0.1;
 
 /**
  * Meaning counts most, but between two that fit, the one people use and somebody maintains goes first.
@@ -38,16 +42,19 @@ function worth(c: Candidate, similarity: number, fit: number, wanted: Wanted): n
   const tried = c.evidence.checked ? 0.05 : 0;
   const merit = 0.5 * similarity + 0.2 * c.relevance + 0.2 * c.quality * fit + 0.1 * c.freshness;
   const another = wanted.rival && isAlternative(c.description) ? ALTERNATIVE : 0;
-  return merit + asked + tried + another + purchaseBonus([wanted.idea], c);
+  const silent = !c.description || c.description.startsWith('Agent skill from') ? SILENT : 0;
+  return merit + asked + tried + another - silent + purchaseBonus([wanted.idea], c);
 }
 
-/** Enough use, or somebody from the community vouching for it, and not abandoned. */
-const isAlive = (c: Candidate) =>
-  !c.evidence.archived && c.freshness >= 0.5 && (c.quality >= 0.15 || c.evidence.checked !== undefined);
+/** Nothing when it is alive: not abandoned, and with enough use or somebody from the community vouching for it. */
+function weakness(c: Candidate): Weak | undefined {
+  if (c.evidence.archived || c.freshness < 0.5) return 'stopped';
+  return c.quality < 0.15 && c.evidence.checked === undefined ? 'little-used' : undefined;
+}
 
 /** "Muy parecido" is a promise. To buy or book, a vouched tool that only looks things up does not keep it. */
 function isClose(c: Candidate, similarity: number, cut: Cutoffs, idea: string): boolean {
-  if (!isAlive(c)) return false;
+  if (weakness(c)) return false;
   const vouched = c.evidence.checked !== undefined && (!wantsToPay(idea) || purchaseBonus([idea], c) > 0);
   return similarity >= cut.close - (vouched ? VOUCHED : 0);
 }
@@ -69,6 +76,8 @@ export function order(candidates: Candidate[], similarities: number[], cut: Cuto
     .filter(({ candidate, similarity }) => fits(candidate, similarity))
     .map((x) => ({
       ...x,
+      // It exists all the same, and saying "nothing like it" would be false.
+      ...(x.similarity >= cut.close && { weak: weakness(x.candidate) }),
       close: isClose(x.candidate, x.similarity, cut, wanted.idea),
       worth: worth(x.candidate, x.similarity, fit(x.similarity), wanted),
     }))

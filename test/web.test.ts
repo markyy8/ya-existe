@@ -1,9 +1,11 @@
 import type { AddressInfo } from 'node:net';
 import { afterEach, expect, test, vi } from 'vitest';
 import type { FetchJson } from '../src/core/http.ts';
+import type { Candidate } from '../src/core/types.ts';
 import { adapters } from '../src/sources/index.ts';
 import { GITHUB_SEARCH, searchByGraphQL } from '../web/github-graphql.ts';
 import { lookUp, type Models } from '../web/idea.ts';
+import { order } from '../web/order.ts';
 import { createSite, type SiteOptions } from '../web/server.ts';
 import { needsTranslation, translateIdea } from '../web/translate.ts';
 
@@ -194,4 +196,15 @@ test('without the models there are still results, and the answer is marked so no
   const r = await lookUp({ idea: 'split expenses with friends' }, { fetchJson: github }, broken, { related: 0.6, close: 0.72, brand: 0.52 });
   expect(r.matches.map((m) => m.name)).toContain('a/split');
   expect(r.degraded).toBe(true);
+});
+
+test('a very similar project that is stopped or hardly used is still told, with the reason', () => {
+  const repo = (name: string, over: object) => ({
+    name, description: 'Calorie counter', kind: 'repo', kinds: ['repo'], relevance: 1, quality: 0.5, freshness: 1, evidence: {}, ...over,
+  }) as unknown as Candidate;
+  const found = [repo('alive', {}), repo('old', { freshness: 0.1 }), repo('tiny', { quality: 0 }), repo('far', {})];
+  const scored = order(found, [0.8, 0.9, 0.9, 0.65], { related: 0.6, close: 0.72, brand: 0.5 }, { idea: 'calorie counter', rival: false, kinds: [] });
+  const said = Object.fromEntries(scored.map((s) => [s.candidate.name, s.close ? 'close' : s.weak]));
+  expect(said).toEqual({ alive: 'close', old: 'stopped', tiny: 'little-used', far: undefined });
+  expect(scored[0]!.candidate.name).toBe('alive');
 });

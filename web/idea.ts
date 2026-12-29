@@ -4,7 +4,7 @@ import { isShouted, plainText, terms } from '../src/core/text.ts';
 import type { Candidate, Evidence, Kind, RetoXProject, SourceName, Way } from '../src/core/types.ts';
 import { dot } from '../src/core/vectors.ts';
 import type { Embed } from '../src/library/embed.ts';
-import { LOCAL, order, type Scored } from './order.ts';
+import { LOCAL, order, type Scored, type Weak } from './order.ts';
 import { needsTranslation, type Translate, translateIdea, withoutVerbs } from './translate.ts';
 
 export type Models = { translate: () => Promise<Translate>; embed: () => Promise<Embed> };
@@ -28,6 +28,8 @@ export type Match = Evidence & {
   /** On the list anyone can add to, community/tools.json. */
   community: boolean;
   close: boolean;
+  /** Just as similar as a close one, but stopped or hardly used. */
+  weak?: Weak;
   similarity: number;
   /** Its own site, when it is not the code. */
   homepage?: string;
@@ -74,7 +76,7 @@ export function readQuestion(url: URL): Question | undefined {
 export const questionKey = ({ idea, english = '' }: Question) =>
   new URLSearchParams({ q: idea.toLowerCase(), en: english.toLowerCase() }).toString();
 
-const toMatch = ({ candidate: c, similarity, close }: Scored): Match => {
+const toMatch = ({ candidate: c, similarity, close, weak }: Scored): Match => {
   const { installs, licenseIdentified, ...evidence } = c.evidence;
   return {
     ...evidence,
@@ -87,6 +89,7 @@ const toMatch = ({ candidate: c, similarity, close }: Scored): Match => {
     source: c.source,
     community: evidence.checked !== undefined,
     close,
+    ...(weak && { weak }),
     similarity: Math.round(similarity * 100) / 100,
     ...(c.homepage && { homepage: c.homepage }),
     ...(c.install && { install: c.install }),

@@ -97,6 +97,7 @@ Respuesta real del 29-12-2026, con un solo elemento por lista.
 | `ways` | Lo que puedes hacer con él, [explicado arriba](#qué-hacer-con-la-respuesta) |
 | `source`, `community` | De qué catálogo sale, y si está en la [lista de la comunidad](../community/README.md) |
 | `similarity`, `close` | Parecido de 0 a 1, y si es muy alto y el proyecto sigue vivo |
+| `weak` | Solo si es igual de parecido pero está parado (`stopped`) o casi nadie lo usa (`little-used`) |
 | `install`, `homepage`, `stars`, `weeklyDownloads`, `installs`, `lastActivity`, `license`, `language`, `openIssues`, `archived`, `checked` | Solo salen si se conocen. `checked` es el día en que alguien de la comunidad lo probó |
 | `licenseIdentified` | Sale como `false` si hay licencia pero el catálogo no sabe cuál. Léela antes de copiar nada |
 | `retoX` | Hasta 5 proyectos parecidos de [El Reto X](https://elretox.com/participantes). Son personas con las que hablar, no cosas que instalar. Si falta, no se pudieron leer |

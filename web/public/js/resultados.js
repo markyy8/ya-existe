@@ -17,6 +17,8 @@ const SOURCES = {
 /** Results in sight before asking for more, so that people from Reto X are not buried. */
 const IN_SIGHT = 4;
 
+/** From here on, somebody in Reto X is doing the same thing, and not just something related. */
+const SAME = 0.85;
 /** `minlength` counts the spaces at the ends, and the API does not. */
 const THREE_LETTERS = '\\s*\\S.+\\S\\s*';
 const and = new Intl.ListFormat('es');
@@ -70,6 +72,15 @@ function summary(idea, matches, silent) {
       advice: 'Pruébalos y dedica tu tiempo a lo que les falta.',
       post: `Mi idea: "${quoted}". Ya hay ${close} proyectos muy parecidos, así que no empiezo de cero.`,
       missing: '¿Falta algo o sobra algo?',
+    };
+  }
+  const weak = matches.filter((m) => m.weak).length;
+  if (weak) {
+    return {
+      verdict: weak === 1 ? 'Ya hay uno muy parecido.' : `Ya hay ${weak} muy parecidos.`,
+      advice: 'Se usan poco o llevan tiempo parados. Quizá puedas retomar uno en vez de empezar otro.',
+      post: `Mi idea: "${quoted}". Ya la ha empezado alguien, así que no empiezo de cero.`,
+      missing: '¿Sabes de alguno mejor?',
     };
   }
   const post = `He comprobado si mi idea ya existe: "${quoted}".`;
@@ -134,6 +145,8 @@ const report = (idea, question) =>
 export function showResults(place, { idea, english, matches, incomplete = [], retoX }, searchAgain) {
   const forAgent = matches.length > 0 && agentText(idea, matches, location.href);
   const anyClose = matches.some((m) => m.close);
+  // With nothing solid to use in the catalogues, the neighbour who has it done is the best answer.
+  const neighbourFirst = !anyClose && (retoX ?? []).some((p) => p.similarity >= SAME);
   const silent = and.format(incomplete.map((source) => SOURCES[source] ?? source));
   const { verdict, advice, post, missing } = summary(idea, matches, silent);
   const heading = el('h2', { className: 'verdict', textContent: verdict, tabIndex: -1 });
@@ -153,8 +166,9 @@ export function showResults(place, { idea, english, matches, incomplete = [], re
     silent && el('p', { className: 'note', textContent: `No ${incomplete.length === 1 ? 'ha' : 'han'} respondido ${silent}. Prueba en un minuto.` }),
     // With nothing close, telling us is the most useful thing left to do, so it goes first.
     !anyClose && report(idea, missing),
+    neighbourFirst && retoBlock(retoX),
     matches.length > 0 && list(matches),
-    retoBlock(retoX),
+    !neighbourFirst && retoBlock(retoX),
     anyClose && report(idea, missing),
   ].filter(Boolean));
   // A screen reader reads the verdict, and the keyboard goes on from here.
