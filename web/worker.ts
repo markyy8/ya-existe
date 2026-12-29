@@ -1,15 +1,13 @@
 /** The site on Cloudflare Workers. Same search as server.ts, with Cloudflare's translation and sentence models. */
-import { createFetcher } from '../src/core/http.ts';
-import { type Cutoffs, type IdeaResult, lookUp, type Models } from './idea.ts';
+import type { Deps } from '../src/core/check.ts';
+import { type Ai, cloudModels, DAY, edgeCache, edgeFetcher, edgeVectors, HOUR } from './cloudflare.ts';
+import { type Cutoffs, lookUp, readIdea } from './idea.ts';
+import { CORS, handleMcp } from './mcp.ts';
+import { needsTranslation, translateIdea } from './translate.ts';
 
-type Env = {
-  AI: { run(model: string, input: unknown): Promise<unknown> };
-  VISITS: { limit(o: { key: string }): Promise<{ success: boolean }> };
-};
+type Env = { AI: Ai; VISITS: { limit(o: { key: string }): Promise<{ success: boolean }> } };
 type Context = { waitUntil(p: Promise<unknown>): void };
-type EdgeCache = { match(key: string): Promise<Response | undefined>; put(key: string, res: Response): Promise<void> };
 
-const DAY = 86_400;
 /** For bge-m3, set by reading the results of ten Spanish ideas. */
 const CUTOFFS: Cutoffs = { related: 0.6, close: 0.72, brand: 0.52 };
 
@@ -17,55 +15,55 @@ const json = (status: number, body: unknown, maxAge = 0) =>
   new Response(JSON.stringify(body), {
     status,
     headers: {
+      ...CORS,
       'content-type': 'application/json; charset=utf-8',
       'cache-control': maxAge ? `public, max-age=${maxAge}` : 'no-store',
       'x-content-type-options': 'nosniff',
     },
   });
 
-const unit = (v: number[]) => {
-  const size = Math.hypot(...v) || 1;
-  return Float32Array.from(v, (x) => x / size);
-};
+function searchDeps(env: Env): Deps {
+  const models = cloudModels(env.AI);
+  return {
+    fetchJson: edgeFetcher(),
+    meaning: async () => ({ embed: await models.embed(), model: 'cloud', store: edgeVectors }),
+    // Agents may send the brief in Spanish only, and most catalogues are in English.
+    translate: async (text) => (needsTranslation(text) ? translateIdea(text, await models.translate()) : undefined),
+  };
+}
 
-export const cloudModels = (ai: Env['AI']): Models => ({
-  translate: async () => async (text) => {
-    const out = (await ai.run('@cf/meta/m2m100-1.2b', { text, source_lang: 'spanish', target_lang: 'english' })) as { translated_text?: string };
-    // The model leaves "IA" as it is, which in English means nothing.
-    return (out.translated_text || text).replace(/\bIA\b/g, 'AI');
-  },
-  embed: async () => async (texts) => {
-    const out = (await ai.run('@cf/baai/bge-m3', { text: texts.map((t) => t.slice(0, 300)) })) as { data: number[][] };
-    return out.data.map(unit);
-  },
-});
+async function answerIdea(url: URL, env: Env, ctx: Context, allowed: () => Promise<boolean>): Promise<Response> {
+  const idea = readIdea(url);
+  if (!idea) return json(400, { error: 'length' });
 
-/** Each request gets its own fetcher; whole answers are cached at the edge instead. */
-const noCache = { get: () => undefined, set: () => {} };
+  const cache = edgeCache();
+  // Change the version when the answer gets new fields, or old answers live on for a day.
+  const key = `${url.origin}/api/idea?v=2&q=${encodeURIComponent(idea.toLowerCase())}`;
+  const known = await cache.match(key);
+  if (known) return json(200, await known.json());
+
+  if (!(await allowed())) return json(429, { error: 'too-many' });
+  try {
+    const result = await lookUp(idea, searchDeps(env), cloudModels(env.AI), CUTOFFS);
+    // A partial answer is worth showing once, not remembering.
+    if (!result.incomplete.length) ctx.waitUntil(cache.put(key, json(200, result, result.retoX ? DAY : HOUR)));
+    return json(200, result);
+  } catch (e) {
+    console.error((e as Error).message);
+    return json(500, { error: 'failed' });
+  }
+}
 
 export default {
   async fetch(req: Request, env: Env, ctx: Context): Promise<Response> {
     const url = new URL(req.url);
+    const visitor = req.headers.get('cf-connecting-ip') ?? '';
+    const allowed = async () => (await env.VISITS.limit({ key: visitor })).success;
+
+    if (url.pathname === '/mcp') return handleMcp(req, searchDeps(env), allowed);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (req.method !== 'GET') return json(405, { error: 'method' });
     if (url.pathname !== '/api/idea') return json(404, { error: 'not-found' });
-    const idea = (url.searchParams.get('q') ?? '').replace(/\s+/g, ' ').trim();
-    if (idea.length < 3 || idea.length > 200) return json(400, { error: 'length' });
-
-    const cache = (globalThis as unknown as { caches: { default: EdgeCache } }).caches.default;
-    const key = `${url.origin}/api/idea?q=${encodeURIComponent(idea.toLowerCase())}`;
-    const known = await cache.match(key);
-    if (known) return json(200, await known.json());
-
-    const visitor = req.headers.get('cf-connecting-ip') ?? '';
-    if (!(await env.VISITS.limit({ key: visitor })).success) return json(429, { error: 'too-many' });
-    try {
-      const result: IdeaResult = await lookUp(idea, createFetcher(noCache), cloudModels(env.AI), CUTOFFS);
-      // A partial answer is worth showing once, not remembering.
-      if (!result.incomplete.length) ctx.waitUntil(cache.put(key, json(200, result, DAY)));
-      return json(200, result);
-    } catch (e) {
-      console.error((e as Error).message);
-      return json(500, { error: 'failed' });
-    }
+    return answerIdea(url, env, ctx, allowed);
   },
 };

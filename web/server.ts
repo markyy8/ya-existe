@@ -1,26 +1,43 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { createFetcher, type FetchJson } from '../src/core/http.ts';
 import { localEmbedder } from '../src/library/embed.ts';
-import { type IdeaResult, lookUp, type Models } from './idea.ts';
+import { type IdeaResult, lookUp, type Models, readIdea } from './idea.ts';
 import { localTranslator } from './translate.ts';
 
-const FILES: Record<string, [file: string, type: string]> = {
-  '/': ['index.html', 'text/html; charset=utf-8'],
-  '/style.css': ['style.css', 'text/css; charset=utf-8'],
-  '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
-  '/demo.js': ['demo.js', 'text/javascript; charset=utf-8'],
-  '/og.png': ['og.png', 'image/png'],
-  '/bricolage.woff2': ['bricolage.woff2', 'font/woff2'],
+const PUBLIC = new URL('./public/', import.meta.url);
+const TYPES: Record<string, string> = {
+  html: 'text/html; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  json: 'application/json; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  webp: 'image/webp',
+  gif: 'image/gif',
+  ico: 'image/x-icon',
+  woff2: 'font/woff2',
+  mp4: 'video/mp4',
 };
+/** Only what is in the folder when the server starts, by exact path. */
+const FILES = new Map(
+  readdirSync(PUBLIC, { recursive: true, encoding: 'utf8' })
+    .map((f) => f.replaceAll('\\', '/'))
+    .flatMap((f): [string, [file: string, type: string]][] => {
+      const type = TYPES[f.split('.').at(-1)!];
+      return type ? [[f === 'index.html' ? '/' : `/${f}`, [f, type]]] : [];
+    }),
+);
 const HEADERS = {
   'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'no-referrer',
 };
+/** Anyone may call the search from their own page. It holds no account and no cookies. */
+const OPEN = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS' };
 
-export const MAX_IDEA = 200;
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 
@@ -39,6 +56,7 @@ export type SiteOptions = {
 export function createSite({ fetchJson, models, perMinute = 10, atOnce = 6, trustProxy = false }: SiteOptions): Server {
   const visits = new Map<string, { count: number; until: number }>();
   const answers = new Map<string, { result: IdeaResult; until: number }>();
+  const meaning = async () => ({ embed: await models.embed(), model: 'local' as const });
   let running = 0;
 
   const allowed = (visitor: string) => {
@@ -53,7 +71,7 @@ export function createSite({ fetchJson, models, perMinute = 10, atOnce = 6, trus
   };
 
   async function answer(idea: string): Promise<IdeaResult> {
-    const result = await lookUp(idea, fetchJson, models);
+    const result = await lookUp(idea, { fetchJson, meaning }, models);
     // A partial answer is worth showing once, not remembering.
     if (!result.incomplete.length) {
       if (answers.size >= 500) answers.delete(answers.keys().next().value!);
@@ -64,7 +82,10 @@ export function createSite({ fetchJson, models, perMinute = 10, atOnce = 6, trus
 
   return createServer(async (req, res) => {
     const json = (status: number, body: unknown) =>
-      void res.writeHead(status, { ...HEADERS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }).end(JSON.stringify(body));
+      void res
+        .writeHead(status, { ...HEADERS, ...OPEN, 'content-type': TYPES.json, 'cache-control': 'no-store' })
+        .end(JSON.stringify(body));
+    if (req.method === 'OPTIONS') return void res.writeHead(204, OPEN).end();
     if (req.method !== 'GET') return json(405, { error: 'method' });
     let url: URL;
     try {
@@ -72,15 +93,15 @@ export function createSite({ fetchJson, models, perMinute = 10, atOnce = 6, trus
     } catch {
       return json(400, { error: 'url' });
     }
-    const file = Object.hasOwn(FILES, url.pathname) ? FILES[url.pathname] : undefined;
+    const file = FILES.get(url.pathname);
     if (file) {
-      const body = readFileSync(new URL(`./public/${file[0]}`, import.meta.url));
+      const body = readFileSync(new URL(file[0], PUBLIC));
       return void res.writeHead(200, { ...HEADERS, 'content-type': file[1], 'cache-control': 'no-cache' }).end(body);
     }
     if (url.pathname !== '/api/idea') return json(404, { error: 'not-found' });
 
-    const idea = (url.searchParams.get('q') ?? '').replace(/\s+/g, ' ').trim();
-    if (idea.length < 3 || idea.length > MAX_IDEA) return json(400, { error: 'length' });
+    const idea = readIdea(url);
+    if (!idea) return json(400, { error: 'length' });
     const known = answers.get(idea.toLowerCase());
     if (known && known.until > Date.now()) return json(200, known.result);
 

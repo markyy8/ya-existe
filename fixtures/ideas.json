@@ -1,0 +1,19 @@
+[
+  { "idea": "app para estudiar con mis apuntes", "about": ["study", "notes", "flashcard", "quiz", "estudi", "apuntes"], "retoX": ["Estudiapp"] },
+  { "idea": "gestionar gastos", "about": ["expense", "gasto", "budget", "spending"], "retoX": ["Sumant"] },
+  { "idea": "noticias diarias", "about": ["news", "noticia"], "retoX": ["Swipe"] },
+  { "idea": "encontrar pista de pádel", "about": ["padel", "pádel"], "retoX": ["PlayHand"] },
+  { "idea": "resumir reuniones con IA", "about": ["meeting", "reunion", "reunión"], "retoX": [] },
+  { "idea": "repetición espaciada", "about": ["spaced", "repetition", "flashcard", "srs", "anki"], "retoX": [] },
+  { "idea": "dividir gastos entre amigos", "about": ["split", "expense", "bill", "gasto"] },
+  { "idea": "lista de la compra", "about": ["shopping", "grocer", "compra"], "retoX": ["Marki"] },
+  { "idea": "consultar retrasos de trenes", "about": ["train", "tren", "rail"], "retoX": ["Trenio", "MiTren"] },
+  { "idea": "reservar cita en la peluquería", "about": ["appointment", "salon", "hair", "barber", "booking", "peluquer"], "retoX": [] },
+  { "idea": "recordar tomar la medicación", "about": ["medic", "pill"] },
+  { "idea": "controlar un acuario", "about": ["aquari", "acuario", "fish"], "retoX": [] },
+  { "idea": "árbol genealógico de mi familia", "about": ["genealog", "family tree", "gedcom"], "retoX": [] },
+  { "idea": "generar facturas en PDF", "about": ["invoice", "factura"] },
+  { "idea": "app que traduzca subtítulos de vídeos", "about": ["subtitle", "subtítulo", "caption", "srt"], "retoX": [] },
+  { "idea": "billetes de Renfe", "about": ["renfe"] },
+  { "idea": "comparar precios de Mercadona", "about": ["mercadona"] }
+]

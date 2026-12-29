@@ -1,0 +1,70 @@
+/** What the site gets from Cloudflare: translation, sentence vectors and a cache shared by all visitors. */
+import bundledTools from '../community/tools.json' with { type: 'json' };
+import { createFetcher, type FetchJson } from '../src/core/http.ts';
+import type { VectorStore } from '../src/core/vectors.ts';
+import { TOOLS_FILE } from '../src/sources/community.ts';
+import { ownUrl } from '../src/sources/ownFile.ts';
+import type { Models } from './idea.ts';
+
+export type Ai = { run(model: string, input: unknown): Promise<unknown> };
+type EdgeCache = {
+  match(key: string): Promise<Response | undefined>;
+  put(key: string, res: Response): Promise<void>;
+};
+
+export const HOUR = 3_600;
+export const DAY = 24 * HOUR;
+
+export const edgeCache = () => (globalThis as unknown as { caches: { default: EdgeCache } }).caches.default;
+
+const unit = (v: number[]) => {
+  const size = Math.hypot(...v) || 1;
+  return Float32Array.from(v, (x) => x / size);
+};
+
+/** The most texts bge-m3 takes in one call. */
+const BATCH = 100;
+
+export const cloudModels = (ai: Ai): Models => ({
+  translate: async () => async (text) => {
+    const input = { text, source_lang: 'spanish', target_lang: 'english' };
+    const out = (await ai.run('@cf/meta/m2m100-1.2b', input)) as { translated_text?: string };
+    return out.translated_text || text;
+  },
+  embed: async () => async (texts) => {
+    const vectors: Float32Array[] = [];
+    for (let i = 0; i < texts.length; i += BATCH) {
+      const text = texts.slice(i, i + BATCH).map((t) => t.slice(0, 300));
+      const out = (await ai.run('@cf/baai/bge-m3', { text })) as { data: number[][] };
+      vectors.push(...out.data.map(unit));
+    }
+    return vectors;
+  },
+});
+
+/** Cloudflare's cache only takes addresses, so each key becomes one that nobody can visit. */
+export const edgeVectors: VectorStore = {
+  async get(key) {
+    const known = await edgeCache().match(`https://cache.invalid/${encodeURIComponent(key)}`);
+    return known && { body: await known.text() };
+  },
+  async set(key, status, body) {
+    const saved = new Response(body, { status, headers: { 'cache-control': `max-age=${DAY}` } });
+    await edgeCache().put(`https://cache.invalid/${encodeURIComponent(key)}`, saved);
+  },
+};
+
+const NO_CACHE = { get: () => undefined, set: () => {} };
+/** Seconds to keep each answer. -1 is never: an error may be gone a moment later. */
+const KEEP = { cacheEverything: true, cacheTtlByStatus: { '200-299': DAY, '404': HOUR, '400-403': -1, '405-599': -1 } };
+const viaEdge = (url: string, init?: RequestInit) => fetch(url, { ...init, cf: KEEP } as RequestInit);
+
+/** Asks the catalogues through Cloudflare's cache, so visitors share the answers. */
+export function edgeFetcher(): FetchJson {
+  const get = createFetcher(NO_CACHE, viaEdge as typeof fetch);
+  return async (url, headers, read) => {
+    if (url !== ownUrl(TOOLS_FILE)) return get(url, headers, read);
+    // There is no disk here, so the copy of the community list travels inside the Worker.
+    return (await get(url, headers, read).catch(() => undefined)) ?? bundledTools;
+  };
+}
