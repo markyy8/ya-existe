@@ -792,5 +792,27 @@
       "mcp"
     ],
     "checked": "2026-12-29"
+  },
+  {
+    "name": "Passanti",
+    "url": "https://passanti.com",
+    "summary": "Convierte tus apuntes en PDF o texto en exámenes de práctica y tarjetas, con juegos en grupo y cursos para clase.",
+    "summaryEn": "Turns PDF or text notes into practice exams and flashcards, with group games and courses for classes.",
+    "kind": "app",
+    "tags": [
+      "estudio",
+      "apuntes",
+      "exámenes",
+      "exámenes de práctica",
+      "tarjetas",
+      "flashcards",
+      "quizzes",
+      "cursos",
+      "profesores",
+      "PDF",
+      "study",
+      "practice exams"
+    ],
+    "checked": "2026-12-31"
   }
 ]
