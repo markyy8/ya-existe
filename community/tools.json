@@ -814,5 +814,29 @@
       "practice exams"
     ],
     "checked": "2026-12-31"
+  },
+  {
+    "name": "InstantClone",
+    "url": "https://s1moscs.dev/instantclone",
+    "repo": "https://github.com/Soulhackzlol/InstantClone",
+    "summary": "Añade retraso a tus streams de OBS y permite cambiarlo o quitarlo en directo en Twitch, YouTube y Kick.",
+    "summaryEn": "Adds a delay to OBS streams and lets you change or remove it while live on Twitch, YouTube and Kick.",
+    "kind": "app",
+    "author": "Soulhackzlol",
+    "tags": [
+      "delay",
+      "delay dinámico",
+      "delay dinámico para streams de Twitch",
+      "retraso",
+      "retrasar stream",
+      "diferido",
+      "Twitch",
+      "OBS",
+      "stream delay",
+      "dynamic delay",
+      "streaming",
+      "directos"
+    ],
+    "checked": "2027-01-01"
   }
 ]
